@@ -231,5 +231,21 @@
     "boat": 5.5,
     "overall": 6.5,
     "note": "teal and blue water with sky reflections and ripples around the island, a dark island with tall palms, a small boat, hazy sun"
+  },
+  "20261204-222346_Qwen4-35B-A3B-UD-Q6_K_XL-strata-medium-SCENE": {
+    "water": 3,
+    "island": 6,
+    "light": 4,
+    "boat": 5,
+    "overall": 4,
+    "note": "the sea reads as sand: a beige, dune-like surface around a dark, low-lit island with palms and a small sailboat; the sky is grey and flat"
+  },
+  "20261204-222823_Qwen4-35B-A3B-UD-Q6_K_XL-strata-xhigh-SCENE": {
+    "water": 8,
+    "island": 7,
+    "light": 7.5,
+    "boat": 7,
+    "overall": 7.5,
+    "note": "turquoise water with wave ridges, foam and sun glints; green island with a sand beach and palms; a clear sailboat"
   }
 }

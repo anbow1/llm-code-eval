@@ -395,7 +395,10 @@ All on the RTX 5090 + 192 GB RAM, one run each. Table: [RESULTS_TABLE_SCENE.md](
 | Inkling-2-Mini SQ-20 · Strata | high (Strata config) | 20% | **1** | 4.5 min | 63.8k (55.0k) | the page does not load: white frames |
 | Inkling-2-Small IQ2_XXS-mix · Maya | default (high) | 0% | **1** | 42.3 min | 41.4k (32.7k) | does not compile |
 | Qwen3.8-Flash-Next NVFP4 GPTQ · Strata | xhigh | 0% | 0 | 60 min (time) | 76.9k (74.3k) | no answer within 60 minutes |
+| Qwen4-35B-A3B UD-Q6_K_XL · Strata | xhigh | 100% | **7.5** | 4.1 min | 67.1k (57.9k) | turquoise water with wave ridges, foam and sun glints; a green island with a sand beach and palms; a clear sailboat |
+| Qwen4-35B-A3B UD-Q6_K_XL · Strata | medium | 91% | **4** | 4.6 min | 74.4k (64.0k) | the sea reads as sand: a beige dune-like surface, a dark low-lit island with palms and a small sailboat; flat grey sky |
 
+- **Qwen4-35B-A3B UD-Q6_K_XL on Strata** is the fastest good scene among the large models: xhigh gives a 7.5 in 4.1 min at 326 tok/s. Medium gives a sea that reads as sand (4), so the effort changes the picture.
 - **Inkling-2-Mini (26 B) in Maya is the fastest good scene so far:** 4.4 min at 241 tok/s for a 7 by eye, as good as the best DeepSeek runs that take 25–45 min. The same model on Strata (SQ-20) wrote a page that does not load.
 - **Ling-3.2-air Maya-L** is unstable: of three runs one is a 7, one a 5 (a tent-shaped island) and one does not compile.
 - **Inkling-2-Small IQ2_XXS-mix** (the 150 GB file, 16 tok/s with most experts in RAM) did not compile its scene.
@@ -478,11 +481,14 @@ The checks were tested with a reference solution ([reference/s1_ocean_island.ts]
 | Ling-3.2-air Maya-L (Maya) / default (high), run 1 | 82% | 5 | 68% | 1 | 38.4 | 71.3 |
 | Ling-3.2-air Maya-L (Maya) / default (high), run 2 | 0% (does not compile) | 1 | 68% | 1.5 | 15.0 | 108.3 |
 | Ling-3.2-air Maya-L (Maya) / default (high), run 3 | 91% | 2.5 | 79% | 1 | 17.1 | 103.0 |
+| Qwen4-35B-A3B UD-Q6_K_XL (Strata) / medium | 82% | **7.5** | 79% | 4 | 6.2 | 315 |
+| Qwen4-35B-A3B UD-Q6_K_XL (Strata) / xhigh | 82% | 6.5 | 74% | 2 | 11.2 | 316 |
 
 - **Inkling-2-Mini is about ten times faster than DeepSeek** (11–20 min for both tasks against 90–110 min) and its watch passes every check in Maya. On Strata (SQ-20) its rocket is the best of the new runs together with DeepSeek's (7, a Falcon 9 on a tower with a flame); in Maya its rocket camera never shows the rocket.
 - **Inkling-2-Small IQ2_XXS-mix drew the richest watch of the new runs** (7 by eye: gold wheels, a balance with a blue hairspring, red jewels), but its rocket camera looks at the ground and the sky; at 16 tok/s it needed 142 min.
 - **Ling-3.2-air Maya-L** is fast (70–110 tok/s) but weak here: none of its three rockets shows the rocket, and one watch does not compile.
 - **DeepSeek EXL3 2.68 bpw** keeps the best rockets (7.5 at high); at `low` the launch frames are white.
+- **Qwen4-35B-A3B UD-Q6_K_XL on Strata** runs at about 315 tok/s and finishes both tasks in 6–11 min. Medium gives the best watch of the new runs (7.5: gilded bridges with Geneva stripes, a readable train), while xhigh's watch is a close-up that hides the mechanism (6.5). Both rockets are weak: at medium the haze hides the rocket (4), and xhigh's frames are black at launch with only a glow at 100 km (2).
 - Effort: the Inkling and Ling runs sent no `reasoning_effort`, so they used the model's default, `high` (Maya). The Strata Inkling runs used `reasoning_effort: "high"` in Strata's run config.
 
 Test fixes on 28 Oct (re-graded with `regrade.py`): the escape wheel was measured at exactly t = 1 s, where 120 summed steps of 1/120 s land just before the 5th beat, so every correct `floor(5*t)` lost a beat (now measured at 1.1 s); the exploded view was read from local positions and right after `explode()`, which missed parts on a moving parent and animated views (now world positions, after the parts stop moving; the prompt now says `explode(f)` applies at once); a blank white frame passed the flame-core and smoke checks (now rejected); the flame check needed a deep orange and the space check a mean brightness, which failed a realistic white-yellow flame and a sun in the frame (now a warm colour and the median); the resize check waited 0.4 s, too short for heavy scenes in the software renderer (now 3 s).
