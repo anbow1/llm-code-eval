@@ -1,0 +1,83 @@
+{
+  "name": "Inkling-2-small-IQ@_XXS-Maya-SCENE",
+  "model": "local",
+  "python": null,
+  "three": 0.0,
+  "tools": null,
+  "overall": 0.0,
+  "summary": {
+    "python": null,
+    "three": 0.0,
+    "tools": null,
+    "overall": 0.0,
+    "answered_score": 0.0,
+    "tasks_total": 1,
+    "tasks_answered": 1,
+    "hit_max_tokens": 0,
+    "timeouts": 0,
+    "broken": 0,
+    "not_run": 0,
+    "tokens_total": 41424,
+    "reasoning_tokens_total": 32732,
+    "tok_per_s": 16.4,
+    "ttft_avg_s": 5.0,
+    "gen_minutes": 42.3
+  },
+  "resources": {
+    "gpu": "RTX 5090 32 GB",
+    "vram_peak_gb": 31.1,
+    "ram_peak_gb": 160.6,
+    "ram_at_start_gb": 156.9,
+    "disk_read_gb": 1.5,
+    "note": null
+  },
+  "settings": {
+    "preset": "",
+    "max_tokens": 98304,
+    "temperature": 1.0,
+    "top_p": null,
+    "top_k": null,
+    "min_p": null,
+    "presence_penalty": null,
+    "repetition_penalty": null,
+    "think": "default",
+    "reasoning_effort": "",
+    "max_completion_tokens": null,
+    "task_timeout_min": 60,
+    "budget_min": 65,
+    "limits": "lenient",
+    "suite": "scene",
+    "external": false
+  },
+  "minutes": 42.7,
+  "results": [
+    {
+      "id": "s1_ocean_island",
+      "kind": "three",
+      "score": 0.0,
+      "checks": {
+        "compiles_strict": false,
+        "loads": false,
+        "renders": false,
+        "resize": false,
+        "no_console_errors": false
+      },
+      "notes": [
+        "src/s1_ocean_island.ts(525,3): error TS2345: Argument of type 'Shape' is not assignable to parameter of type 'BufferGeometry<NormalBufferAttributes, BufferGeometryEventMap>'.",
+        "__ready never became true",
+        "pageerror: Cannot convert undefined or null to object"
+      ],
+      "status": "ok",
+      "finish": "stop",
+      "gen_seconds": 2536.4,
+      "ttft_s": 5.0,
+      "think_seconds": 1936.4,
+      "prompt_tokens": 1135,
+      "tokens": 41424,
+      "reasoning_tokens": 32732,
+      "answer_tokens": 8692,
+      "tokens_approx": false,
+      "tok_per_s": 16.4
+    }
+  ]
+}

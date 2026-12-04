@@ -1,0 +1,82 @@
+{
+  "name": "Inkling-2-mini-sq-20-strata-SCENE",
+  "model": "local",
+  "python": null,
+  "three": 20.0,
+  "tools": null,
+  "overall": 20.0,
+  "summary": {
+    "python": null,
+    "three": 20.0,
+    "tools": null,
+    "overall": 20.0,
+    "answered_score": 20.0,
+    "tasks_total": 1,
+    "tasks_answered": 1,
+    "hit_max_tokens": 0,
+    "timeouts": 0,
+    "broken": 0,
+    "not_run": 0,
+    "tokens_total": 63808,
+    "reasoning_tokens_total": 55034,
+    "tok_per_s": 239.7,
+    "ttft_avg_s": 2.5,
+    "gen_minutes": 4.5
+  },
+  "resources": {
+    "gpu": "RTX 5090 32 GB",
+    "vram_peak_gb": 26.0,
+    "ram_peak_gb": 40.3,
+    "ram_at_start_gb": 38.7,
+    "disk_read_gb": 0.0,
+    "note": null
+  },
+  "settings": {
+    "preset": "",
+    "max_tokens": 98304,
+    "temperature": 1.0,
+    "top_p": null,
+    "top_k": null,
+    "min_p": null,
+    "presence_penalty": null,
+    "repetition_penalty": null,
+    "think": "default",
+    "reasoning_effort": "",
+    "max_completion_tokens": null,
+    "task_timeout_min": 60,
+    "budget_min": 65,
+    "limits": "lenient",
+    "suite": "scene",
+    "external": false
+  },
+  "minutes": 4.9,
+  "results": [
+    {
+      "id": "s1_ocean_island",
+      "kind": "three",
+      "score": 0.2,
+      "checks": {
+        "compiles_strict": true,
+        "loads": false,
+        "renders": false,
+        "resize": false,
+        "no_console_errors": false
+      },
+      "notes": [
+        "__ready never became true",
+        "pageerror: Cannot read properties of undefined (reading 'value')"
+      ],
+      "status": "ok",
+      "finish": "stop",
+      "gen_seconds": 268.8,
+      "ttft_s": 2.5,
+      "think_seconds": 241.6,
+      "prompt_tokens": 1135,
+      "tokens": 63808,
+      "reasoning_tokens": 55034,
+      "answer_tokens": 8774,
+      "tokens_approx": false,
+      "tok_per_s": 239.7
+    }
+  ]
+}
