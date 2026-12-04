@@ -1,0 +1,91 @@
+{
+  "name": "Ling-3.2-air-Maya-L-SCENE",
+  "model": "local",
+  "python": null,
+  "three": 0.0,
+  "tools": null,
+  "overall": 0.0,
+  "summary": {
+    "python": null,
+    "three": 0.0,
+    "tools": null,
+    "overall": 0.0,
+    "answered_score": 0.0,
+    "tasks_total": 1,
+    "tasks_answered": 1,
+    "hit_max_tokens": 0,
+    "timeouts": 0,
+    "broken": 0,
+    "not_run": 0,
+    "tokens_total": 44434,
+    "reasoning_tokens_total": 33441,
+    "tok_per_s": 106.9,
+    "ttft_avg_s": 2.5,
+    "gen_minutes": 7.0
+  },
+  "resources": {
+    "gpu": "RTX 5090 32 GB",
+    "vram_peak_gb": 31.1,
+    "ram_peak_gb": 78.0,
+    "ram_at_start_gb": 72.0,
+    "disk_read_gb": 0.1,
+    "note": null
+  },
+  "settings": {
+    "preset": "",
+    "max_tokens": 98304,
+    "temperature": 1.0,
+    "top_p": null,
+    "top_k": null,
+    "min_p": null,
+    "presence_penalty": null,
+    "repetition_penalty": null,
+    "think": "default",
+    "reasoning_effort": "",
+    "max_completion_tokens": null,
+    "task_timeout_min": 60,
+    "budget_min": 65,
+    "limits": "lenient",
+    "suite": "scene",
+    "external": false
+  },
+  "minutes": 7.0,
+  "results": [
+    {
+      "id": "s1_ocean_island",
+      "kind": "three",
+      "score": 0.0,
+      "checks": {
+        "compiles_strict": false,
+        "loads": false,
+        "no_console_errors": false,
+        "renders": false,
+        "resize": false
+      },
+      "notes": [
+        "src/s1_ocean_island.ts(168,5): error TS1434: Unexpected keyword or identifier.",
+        "src/s1_ocean_island.ts(168,20): error TS1005: ',' expected.",
+        "src/s1_ocean_island.ts(168,24): error TS1005: ',' expected.",
+        "src/s1_ocean_island.ts(168,29): error TS1005: ',' expected.",
+        "src/s1_ocean_island.ts(168,31): error TS1128: Declaration or statement expected.",
+        "src/s1_ocean_island.ts(168,33): error TS1434: Unexpected keyword or identifier.",
+        "src/s1_ocean_island.ts(168,45): error TS1128: Declaration or statement expected.",
+        "src/s1_ocean_island.ts(169,5): error TS1434: Unexpected keyword or identifier.",
+        "src/s1_ocean_island.ts(169,16): error TS1005: ';' expected.",
+        "src/s1_ocean_island.ts(170,5): error TS1434: Unexpected keyword or identifier.",
+        "esbuild: Build failed with 1 error:\nsrc/s1_ocean_island.ts:168:9: ERROR: Expected \";\" but found \"D\""
+      ],
+      "status": "ok",
+      "finish": "stop",
+      "gen_seconds": 418.4,
+      "ttft_s": 2.5,
+      "think_seconds": 313.1,
+      "prompt_tokens": 1073,
+      "tokens": 44434,
+      "reasoning_tokens": 33441,
+      "answer_tokens": 10993,
+      "tokens_approx": false,
+      "tok_per_s": 106.9
+    }
+  ]
+}
