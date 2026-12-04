@@ -90,7 +90,35 @@ def describe(label, model):
         else:
             quant = "?"
         return "Qwen3.8-Flash-Next", quant, backend
+    if "inkling" in m:
+        # Thinking Machines' Inkling 2: Mini (26 B) or Small (594 B); a Maya file, a Strata SQ pack or a GGUF
+        name = "Inkling-2-Small" if re.search(r"[_-]small(?![a-z0-9])", m) else "Inkling-2-Mini"
+        sq = re.search(r"sq-?(\d+)", m)
+        gguf = re.search(r"(ud-)?i?q\d_[a-z0-9]+(_[a-z]{1,2})?", m)
+        maya = re.search(r"maya-([sml])(?![a-z0-9])", m)
+        if sq:
+            quant = f"SQ-{sq.group(1)}"  # Strata's native .strata pack
+        elif gguf:
+            quant = gguf.group(0).upper() + ("-mix" if re.search(r"xxs-mix", m) else "")
+        elif maya:
+            quant = "Maya-" + maya.group(1).upper()  # a file made for Maya
+        else:
+            quant = "?"
+        return name, quant, backend
+    if re.search(r"(?<![a-z])ling-?3", m):
+        # inclusionAI Ling-3.2-air, in one of the files made for Maya
+        maya = re.search(r"maya-([sml])(?![a-z0-9])", m)
+        return "Ling-3.2-air", ("Maya-" + maya.group(1).upper()) if maya else "?", backend
     return label, "?", backend
+
+
+def default_effort(name, backend):
+    """The level a run used when it sent no reasoning_effort (the engine's own default for that model)."""
+    if name.startswith(("Ling", "Inkling")):
+        # Maya: Ling has only Off / High, Inkling defaults to high (0.9). Strata's Inkling runs used a run config
+        # with reasoning_effort "high" (Strata's run config takes none / low / medium / high only)
+        return "high (Strata config)" if backend == "Strata" else "default (high)"
+    return "default (xhigh)"
 
 
 RAM_192_FROM = "20261023-2100"  # PC A got 192 GB RAM (128 GB before); runs from this time on use it
@@ -198,7 +226,7 @@ def load_runs(folder):
         label = re.sub(r"^\d{8}-\d{6}_", "", f.parent.name)
         name, quant, backend = describe(label, d.get("model", ""))
         gen_s = sum(r.get("gen_seconds") or 0 for r in d["results"])
-        effort = s.get("reasoning_effort") or "default (xhigh)"
+        effort = s.get("reasoning_effort") or default_effort(name, backend)
         if name.startswith("GLM") and effort == "medium":
             # GLM-5.3-Flash's chat template has no "medium": the runs labelled medium actually ran at high
             effort = "high"
@@ -452,7 +480,7 @@ def eye_table_engineering(runs):
     out = ["## By eye", "",
            "How real it looks, 1-10 per task (from [ratings_engineering.json](ratings_engineering.json): rated from the "
            "saved pictures, software renderer; 0 = no picture). The automatic checks test the physics and the mechanism; "
-           "this is the rest. Pictures: engineering_gallery.jpg.", "",
+           "this is the rest. Pictures: engineering_watch.jpg and engineering_rocket.jpg.", "",
            "| Run | Model | Quant | Backend | Effort | Watch score | Watch by eye | Rocket score | Rocket by eye | Notes |",
            "|---|---|---|---|---|---|---|---|---|---|"]
     for e, r in sorted(rows, key=lambda x: -(x[0]["watch"] + x[0]["rocket"])):

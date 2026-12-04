@@ -113,5 +113,65 @@
     "watch_note": "exploded view with labels, but the wheels and bridges read as soft flat blobs; train and escapement are hard to tell apart",
     "rocket": 6,
     "rocket_note": "pad, tower and plume readable at 1 s and 4 s; above 100 km the view is low over blocky terrain and sea, not space"
+  },
+  "20261122-212253_DeepSeek-V4.1-Flash-1017-exl3-2.68bpw-turboderp-maya-ENG": {
+    "watch": 6,
+    "watch_note": "perlage gold plate with three blue-screwed bridges, part of the train and the crown stem; labels small, the balance is hidden under a bridge",
+    "rocket": 7.5,
+    "rocket_note": "tower, rocket and a bright flame at 2 s and 4 s; above 100 km the rocket climbs over a curved coastline with stars"
+  },
+  "20261127-195801_Ling-3.2-air-Maya-L-ENG": {
+    "watch": 5,
+    "watch_note": "white hexagon-textured plate, glossy bridges with blue screws and big labels; the depth of field blurs most of it and the train is hard to see",
+    "rocket": 1,
+    "rocket_note": "only a blue sky at 2 s, 4 s and above 100 km: the camera never shows the rocket or the pad"
+  },
+  "20261127-205404_Ling-3.2-air-Maya-L-ENG": {
+    "watch": 1,
+    "watch_note": "does not compile and does not load: a white page",
+    "rocket": 1.5,
+    "rocket_note": "sky, a green ground at 4 s and a hazy horizon above 100 km, but no rocket, tower or plume in any frame"
+  },
+  "20261127-214207_Ling-3.2-air-Maya-L-ENG": {
+    "watch": 2.5,
+    "watch_note": "a small dark movement on a brown plate buried under overlapping large labels; the parts cannot be told apart",
+    "rocket": 1,
+    "rocket_note": "blue sky at 2 s and 4 s and a starry sky above 100 km; no rocket in any frame"
+  },
+  "20261127-223508_Inkling-2-mini-Maya-L-ENG": {
+    "watch": 5.5,
+    "watch_note": "white guilloche plate with labelled wheels, gold hands, the balance and a gold crown; tidy but flat, the wheels are grey discs",
+    "rocket": 2,
+    "rocket_note": "a grey frame at 2 s, at 4 s the camera sits inside the tower in glare, above 100 km only stars; no rocket shown"
+  },
+  "20261128-165126_Inkling-2-mini-SQ-20-Strata-ENG": {
+    "watch": 6,
+    "watch_note": "gold perlage plate with labelled white wheels, the mainspring barrel, pallet fork and a crown; reads as a movement, bridges missing",
+    "rocket": 7,
+    "rocket_note": "a Falcon 9 on a lattice tower with arms and a flame at 2 s and 4 s; above 100 km stars and the sun, the rocket only a thin trail"
+  },
+  "20261128-204951_Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata-ENG": {
+    "watch": 5.5,
+    "watch_note": "gold toothed wheels and the barrel on a grey plate, but Geneva-striped bridges cover the middle and labels sit on top of everything",
+    "rocket": 5.5,
+    "rocket_note": "pad, tower and a bright flame in haze at 2 s and 4 s, the rocket hidden in the tower; above 100 km stars and a trail, no rocket"
+  },
+  "20261130-082411_Inkling-2-small-IQ2_XXS-mix-Maya-ENG": {
+    "watch": 7,
+    "watch_note": "the richest watch of the new runs: gold wheels, a balance with blue hairspring and red jewels, blued hands and a crown on a guilloche plate",
+    "rocket": 2,
+    "rocket_note": "grey haze at 2 s, at 4 s the camera looks straight down at camouflage-like ground, above 100 km stars and an Earth glow; no rocket shown"
+  },
+  "20261203-224841_DeepSeek-V4.1-Flash-1017-exl3-2.68bpw-turboderp-maya-low-ENG": {
+    "watch": 6,
+    "watch_note": "perlage gold plate, striped bridges with blue screws, wheels, a hairspring and labels; the bridges read as soft stripes",
+    "rocket": 1,
+    "rocket_note": "white blown-out frames at 2 s and 4 s; above 100 km a white glow and stars, no rocket"
+  },
+  "20261204-002046_DeepSeek-V4.1-Flash-1017-exl3-2.68bpw-turboderp-maya-high-ENG": {
+    "watch": 5.5,
+    "watch_note": "a square gold plate with white wheels, the balance and hairspring and many labels; clear layout but flat, plain parts",
+    "rocket": 7.5,
+    "rocket_note": "tower and rocket readable at 2 s and 4 s with a small flame; above 100 km the rocket over the curved Earth with stars"
   }
 }

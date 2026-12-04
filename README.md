@@ -8,7 +8,7 @@ The repository has six test suites, kept apart everywhere:
 | Run with | `--suite base` (default) | `--suite hard` | `--suite practical` | `--suite tools` | `--suite scene` | `--suite engineering` |
 | Default limits | lenient (comparable with older runs) | lenient | practical | practical | 60 min, 98,304 tokens | 60 min per task, 98,304 tokens |
 | Raw results | `results/` | `results_hard/` | `results_practical/` | `results_tools/` | `results_scene/` | `results_engineering/` |
-| Tables | [RESULTS_TABLE.md](RESULTS_TABLE.md) | [RESULTS_TABLE_HARD.md](RESULTS_TABLE_HARD.md) | [RESULTS_TABLE_PRACTICAL.md](RESULTS_TABLE_PRACTICAL.md) | [RESULTS_TABLE_TOOLS.md](RESULTS_TABLE_TOOLS.md) | [RESULTS_TABLE_SCENE.md](RESULTS_TABLE_SCENE.md), scene_gallery.jpg | [RESULTS_TABLE_ENGINEERING.md](RESULTS_TABLE_ENGINEERING.md), engineering_gallery.jpg |
+| Tables | [RESULTS_TABLE.md](RESULTS_TABLE.md) | [RESULTS_TABLE_HARD.md](RESULTS_TABLE_HARD.md) | [RESULTS_TABLE_PRACTICAL.md](RESULTS_TABLE_PRACTICAL.md) | [RESULTS_TABLE_TOOLS.md](RESULTS_TABLE_TOOLS.md) | [RESULTS_TABLE_SCENE.md](RESULTS_TABLE_SCENE.md), scene_gallery.jpg | [RESULTS_TABLE_ENGINEERING.md](RESULTS_TABLE_ENGINEERING.md), engineering_watch.jpg, engineering_rocket.jpg |
 | Compare | `python compare.py` | `--hard` | `--practical` | `--tools` | scene_gallery.jpg | engineering_watch.jpg, engineering_rocket.jpg |
 
 The practical and tool-calling suites are new (11 Oct 2026); so far only GLM-5.3-Flash has been run on them. All GLM-5.3-Flash variants in all suites: [RESULTS_TABLE_GLM.md](RESULTS_TABLE_GLM.md).
@@ -383,6 +383,23 @@ All on the RTX 5090 + 192 GB RAM, one run each. Table: [RESULTS_TABLE_SCENE.md](
 - **Qwen3.8-Flash-Next NVFP4 in Strata did it in 1.2 min**, 20–30 times faster than the others, but its picture is the weakest of the finished ones.
 - **Thinking stopped at about 32.8k tokens in the 30-minute runs** (32,776–32,798), then the model wrote the answer. See SUMMARY.md, Part 9. Four DeepSeek runs of 26–27 Oct with a 60-minute limit thought 51k–63k tokens instead, so the cap was not there for them. The cause is not yet known.
 
+### New runs (22 Nov – 4 Dec 2026)
+
+| Model · quant · engine | Effort | Score | By eye | Time | Tokens (thinking) | Picture |
+|---|---|---|---|---|---|---|
+| Inkling-2-Mini Maya-L · Maya | default (high) | 100% | **7** | **4.4 min** | 63.0k (51.1k) | dark blue rippled water with foam rings, a pastel green island with palms and rocks, a white boat with a cabin |
+| DeepSeek-V4.1-Flash EXL3 2.68 bpw · Maya | high, 60 min | 96% | **7** | 44.5 min | 66.3k (58.1k) | blue waves with a sun glint and a teal shallow ring, dark green island with palms, a clear sailboat |
+| Ling-3.2-air Maya-L · Maya (best of 3) | default (high) | 96% | **7** | 9.0 min | 44.2k (33.5k) | deep blue choppy water with whitecaps, green island with a beach; the boat is only a small box |
+| DeepSeek-V4.1-Flash EXL3 2.68 bpw · Maya | high, 60 min (second run) | 96% | **6.5** | 35.6 min | 50.9k (42.6k) | teal water with sky reflections, dark island with tall palms, a small boat |
+| DeepSeek-V4.1-Flash EXL3 2.68 bpw · Maya | low | 96% | **6** | 23.9 min | 34.7k (28.1k) | dark navy water with a warm glint, a backlit dark island |
+| Inkling-2-Mini SQ-20 · Strata | high (Strata config) | 20% | **1** | 4.5 min | 63.8k (55.0k) | the page does not load: white frames |
+| Inkling-2-Small IQ2_XXS-mix · Maya | default (high) | 0% | **1** | 42.3 min | 41.4k (32.7k) | does not compile |
+| Qwen3.8-Flash-Next NVFP4 GPTQ · Strata | xhigh | 0% | 0 | 60 min (time) | 76.9k (74.3k) | no answer within 60 minutes |
+
+- **Inkling-2-Mini (26 B) in Maya is the fastest good scene so far:** 4.4 min at 241 tok/s for a 7 by eye, as good as the best DeepSeek runs that take 25–45 min. The same model on Strata (SQ-20) wrote a page that does not load.
+- **Ling-3.2-air Maya-L** is unstable: of three runs one is a 7, one a 5 (a tent-shaped island) and one does not compile.
+- **Inkling-2-Small IQ2_XXS-mix** (the 150 GB file, 16 tok/s with most experts in RAM) did not compile its scene.
+
 ## Scene suite: task
 
 One larger Three.js task where the picture matters, for telling the strongest settings apart now that several of them score 100% on the hard suite. Run it with `--suite scene` (30 min and 98,304 tokens for the task). The browser window is 1280 x 720.
@@ -446,6 +463,27 @@ The checks were tested with a reference solution ([reference/s1_ocean_island.ts]
 - The IQ2_XXS run has a watch that does not compile and never starts, and no answer for the rocket. The EXL3 high run's rocket page fails on start and stays blank.
 - The first runs (Qwen low, medium and xhigh, DeepSeek Maya-S high and max) were made before the playback speed and the chase camera were added, so their scores leave out those three checks. The newer runs have all 19.
 - The gallery shows one run per model version (model, quant, backend): the best by eye for each test, ties broken by the automatic score. All runs, the by-eye notes and the per-task scores: [RESULTS_TABLE_ENGINEERING.md](RESULTS_TABLE_ENGINEERING.md).
+
+### New runs (22 Nov – 4 Dec 2026)
+
+| Model / effort | Watch: checks | Watch: by eye | Rocket: checks | Rocket: by eye | Both tasks (min) | tok/s |
+|---|---|---|---|---|---|---|
+| Inkling-2-Mini Maya-L (Maya) / default (high) | 100% | 5.5 | 89% | 2 | **11.3** | 239 |
+| Inkling-2-Mini SQ-20 (Strata) / high (Strata config) | 86% | 6 | 95% | **7** | 20.1 | 243 |
+| Inkling-2-Small IQ2_XXS-mix (Maya) / default (high) | 100% | **7** | 84% | 2 | 141.7 | 16.4 |
+| DeepSeek-V4.1-Flash EXL3 2.68 bpw (Maya) / high | 100% | 5.5 | 89% | **7.5** | 111.0 | 25.2 |
+| DeepSeek-V4.1-Flash EXL3 2.68 bpw (Maya) / high (22 Nov) | 23% | 6 | 89% | **7.5** | 99.5 | 23.6 |
+| DeepSeek-V4.1-Flash EXL3 2.68 bpw (Maya) / low | 100% | 6 | 79% | 1 | 91.2 | 23.5 |
+| Qwen3.8-Flash-Next NVFP4 GPTQ (Strata) / xhigh | 100% | 5.5 | 84% | 5.5 | 37.1 | 77.4 |
+| Ling-3.2-air Maya-L (Maya) / default (high), run 1 | 82% | 5 | 68% | 1 | 38.4 | 71.3 |
+| Ling-3.2-air Maya-L (Maya) / default (high), run 2 | 0% (does not compile) | 1 | 68% | 1.5 | 15.0 | 108.3 |
+| Ling-3.2-air Maya-L (Maya) / default (high), run 3 | 91% | 2.5 | 79% | 1 | 17.1 | 103.0 |
+
+- **Inkling-2-Mini is about ten times faster than DeepSeek** (11–20 min for both tasks against 90–110 min) and its watch passes every check in Maya. On Strata (SQ-20) its rocket is the best of the new runs together with DeepSeek's (7, a Falcon 9 on a tower with a flame); in Maya its rocket camera never shows the rocket.
+- **Inkling-2-Small IQ2_XXS-mix drew the richest watch of the new runs** (7 by eye: gold wheels, a balance with a blue hairspring, red jewels), but its rocket camera looks at the ground and the sky; at 16 tok/s it needed 142 min.
+- **Ling-3.2-air Maya-L** is fast (70–110 tok/s) but weak here: none of its three rockets shows the rocket, and one watch does not compile.
+- **DeepSeek EXL3 2.68 bpw** keeps the best rockets (7.5 at high); at `low` the launch frames are white.
+- Effort: the Inkling and Ling runs sent no `reasoning_effort`, so they used the model's default, `high` (Maya). The Strata Inkling runs used `reasoning_effort: "high"` in Strata's run config.
 
 Test fixes on 28 Oct (re-graded with `regrade.py`): the escape wheel was measured at exactly t = 1 s, where 120 summed steps of 1/120 s land just before the 5th beat, so every correct `floor(5*t)` lost a beat (now measured at 1.1 s); the exploded view was read from local positions and right after `explode()`, which missed parts on a moving parent and animated views (now world positions, after the parts stop moving; the prompt now says `explode(f)` applies at once); a blank white frame passed the flame-core and smoke checks (now rejected); the flame check needed a deep orange and the space check a mean brightness, which failed a realistic white-yellow flame and a sun in the frame (now a warm colour and the median); the resize check waited 0.4 s, too short for heavy scenes in the software renderer (now 3 s).
 

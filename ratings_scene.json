@@ -151,5 +151,85 @@
     "boat": 6,
     "overall": 6.5,
     "note": "blue water with wave ridges, dotted foam rings around the island, green island with palms, a small sailboat"
+  },
+  "20261122-230306_DeepSeek-V4.1-Flash-1017-exl3-2.68bpw-turboderp-maya-SCENE": {
+    "water": 7.5,
+    "island": 6,
+    "light": 7,
+    "boat": 6.5,
+    "overall": 7,
+    "note": "blue water with waves, a teal shallow ring and a sun glint; dark green island with palms and rocks, a clear sailboat, hazy sky with the sun"
+  },
+  "20261127-203730_Ling-3.2-air-Maya-L-SCENE": {
+    "water": 8,
+    "island": 7,
+    "light": 7.5,
+    "boat": 3,
+    "overall": 7,
+    "note": "deep blue choppy water with whitecaps, green island with a sand beach, palms and shadows, sky with clouds; the boat is only a small green box"
+  },
+  "20261127-210946_Ling-3.2-air-Maya-L-SCENE": {
+    "water": 0,
+    "island": 0,
+    "light": 0,
+    "boat": 0,
+    "overall": 0,
+    "note": "does not compile or load: no picture"
+  },
+  "20261127-220102_Ling-3.2-air-Maya-L-SCENE": {
+    "water": 6,
+    "island": 4,
+    "light": 6,
+    "boat": 4,
+    "overall": 5,
+    "note": "wavy water with a teal lagoon ring, but banding stripes on the waves; the island is a dark tent-shaped sheet with a few palms, a small boat"
+  },
+  "20261127-224713_Inkling-2-mini-Maya-L-SCENE": {
+    "water": 7,
+    "island": 7,
+    "light": 7,
+    "boat": 7,
+    "overall": 7,
+    "note": "dark blue rippled water with foam rings, a pastel green island with a sand edge, palms and rocks, a white boat with a cabin, clouds and distant hills"
+  },
+  "20261128-171215_Inkling-2-mini-SQ-20-Strata-SCENE": {
+    "water": 1,
+    "island": 1,
+    "light": 1,
+    "boat": 1,
+    "overall": 1,
+    "note": "the page does not load: white frames"
+  },
+  "20261128-212816_Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata-SCENE": {
+    "water": 0,
+    "island": 0,
+    "light": 0,
+    "boat": 0,
+    "overall": 0,
+    "note": "no picture: the task hit the 60-minute limit"
+  },
+  "20261130-104647_Inkling-2-small-IQ2_XXS-mix-Maya-SCENE": {
+    "water": 1,
+    "island": 1,
+    "light": 1,
+    "boat": 1,
+    "overall": 1,
+    "note": "does not compile or load: white frames"
+  },
+  "20261204-021252_DeepSeek-V4.1-Flash-1017-exl3-2.68bpw-turboderp-maya-low-SCENE": {
+    "water": 6.5,
+    "island": 5,
+    "light": 6,
+    "boat": 5,
+    "overall": 6,
+    "note": "dark navy water with soft waves and a warm sun glint; backlit dark island with palms and a pale sailboat, washed-out sky"
+  },
+  "20261204-023710_DeepSeek-V4.1-Flash-1017-exl3-2.68bpw-turboderp-maya-high-SCENE": {
+    "water": 7,
+    "island": 6,
+    "light": 7,
+    "boat": 5.5,
+    "overall": 6.5,
+    "note": "teal and blue water with sky reflections and ripples around the island, a dark island with tall palms, a small boat, hazy sun"
   }
 }
