@@ -79,6 +79,10 @@ def describe(label, model):
         else:
             quant = "?"
         return name, quant, backend
+    if "qwen36" in m or "qwen3.6" in m or "qwen4" in m:  # Qwen3.6-35B-A3B (the "Qwen4 35B A3B" runs)
+        gguf = re.search(r"(ud-)?i?q\d_[a-z0-9]+(_[a-z]{1,2})?", m)
+        quant = gguf.group(0).upper() if gguf else "?"
+        return "Qwen3.6-35B-A3B", quant, backend
     if "flash-next" in m or "qwen" in m:
         gguf = re.search(r"(ud-)?i?q\d_[a-z0-9]+(_[a-z]{1,2})?", m)
         if "exl3" in m:

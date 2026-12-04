@@ -151,6 +151,15 @@ PRESETS = {
                    "presence_penalty": 0.0, "repetition_penalty": 1.0},
     "qwen-instruct": {"temperature": 0.7, "top_p": 0.80, "top_k": 20, "min_p": 0.0,
                       "presence_penalty": 1.5, "repetition_penalty": 1.0},
+    # Qwen3.6-35B-A3B (the closest model found for "Qwen4 35B A3B"; no Qwen4 in the sources). Its documented thinking
+    # switch is enable_thinking only (--think on / off); reasoning_effort levels are not documented for this model,
+    # so --probe-effort checks whether the server reads them. Values are the model-card sets reposted on the web.
+    "qwen36-code": {"temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0.0,
+                    "presence_penalty": 0.0, "repetition_penalty": 1.0},   # thinking on, precise coding (WebDev)
+    "qwen36-general": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0,
+                       "presence_penalty": 1.5, "repetition_penalty": 1.0},  # thinking on, general tasks
+    "qwen36-instruct": {"temperature": 0.7, "top_p": 0.80, "top_k": 20, "min_p": 0.0,
+                        "presence_penalty": 1.5, "repetition_penalty": 1.0},  # thinking off (--think off)
     "glm": {"temperature": 1.0, "top_p": 1.0},
     # DeepSeek-V4: thinking on by default at "high"; levels none / low / high / max as a top-level reasoning_effort
     "ds4": {"temperature": 1.0, "top_p": 1.0},
@@ -680,7 +689,8 @@ PROBES = {
 }
 # Levels each chat template understands (GLM-5.3: low / high, anything else = max; Qwen card: low / medium / xhigh;
 # DeepSeek-V4: high / max, plus low in the 0731 build)
-PROBE_LEVELS = {"glm": "off,low,high,max", "qwen": "off,low,medium,xhigh", "ds4": "off,low,high,max"}
+PROBE_LEVELS = {"glm": "off,low,high,max", "qwen": "off,low,medium,xhigh", "qwen36": "off,low,medium,xhigh",
+                "ds4": "off,low,high,max"}
 KNOWN_LEVELS = {"glm": ("off", "low", "high", "max"), "ds4": ("off", "low", "high", "max")}
 
 
