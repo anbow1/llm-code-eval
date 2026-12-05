@@ -1,5 +1,5 @@
 {
-  "name": "Qwen4-35B-A3B-UD-Q6_K_XL-strata-xhigh-SCENE",
+  "name": "Qwen4-35B-A3B-UD-Q4_K_XL-strata-xhigh-SCENE",
   "model": "local",
   "python": null,
   "three": 100.0,

@@ -174,16 +174,28 @@
     "rocket": 7.5,
     "rocket_note": "tower and rocket readable at 2 s and 4 s with a small flame; above 100 km the rocket over the curved Earth with stars"
   },
-  "20261204-220351_Qwen4-35B-A3B-UD-Q6_K_XL-strata-medium-ENG": {
+  "20261204-220351_Qwen4-35B-A3B-UD-Q4_K_XL-strata-medium-ENG": {
     "watch": 7.5,
     "watch_note": "gilded plate and bridges with Geneva stripes, barrel, balance cock, hairspring and labelled wheels all visible; a clean, readable movement",
     "rocket": 4,
     "rocket_note": "launch frames hidden by white haze at 2 s and 4 s, the rocket is not visible; at 3 min only stars, no rocket"
   },
-  "20261204-221125_Qwen4-35B-A3B-UD-Q6_K_XL-strata-xhigh-ENG": {
+  "20261204-221125_Qwen4-35B-A3B-UD-Q4_K_XL-strata-xhigh-ENG": {
     "watch": 6.5,
     "watch_note": "close-up of gilded bridges and wheels with labels; the finish reads well but the camera is too close to see the train as a mechanism",
     "rocket": 2,
     "rocket_note": "black frames at 1 s and 2 s, at 100 km only a beige glow and stars; no pad or rocket visible"
+  },
+  "20261204-224457_Qwen4-35B-A3B-UD-Q4_K_XL-strata-medium-ENG": {
+    "watch": 7,
+    "watch_note": "gilded plate with stepped bridges, a train of labelled wheels, the balance with a blue hairspring; parts clearly separated and legible",
+    "rocket": 3,
+    "rocket_note": "pad and tower readable at 1 s, haze covers the pad at 4 s; at 2 s and at 100 km only ground and stars, no rocket visible"
+  },
+  "20261204-225058_Qwen4-35B-A3B-UD-Q4_K_XL-strata-xhigh-ENG": {
+    "watch": 7,
+    "watch_note": "gold plate with a clear train and escapement, the balance with a blue hairspring; crowded labels and a close framing",
+    "rocket": 3,
+    "rocket_note": "rocket and tower readable at 1 s, a white flare covers the pad at 4 s; a thin trail and stars at 100 km, no rocket clearly visible"
   }
 }

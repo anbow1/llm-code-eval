@@ -11,7 +11,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | # | Model | Quant | Backend | GPU | Reasoning effort | Runs | Mean score | Min–max | Score @10 min/32k | Broken | Mean time (min) | Mean tokens | Avg tok/s (from time) | VRAM GB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | medium | 1 | **100.0%** | – | 100.0% | 0% | 1.2 | 8.4k | 155.8 | 30.8 |
-| 2 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | 2 | **100.0%** | 100–100 | 0.0% | 0% | 4.7 | 76.8k | 308.3 | 29.5 |
+| 2 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | 2 | **100.0%** | 100–100 | 0.0% | 0% | 4.7 | 76.8k | 308.3 | 29.5 |
 | 3 | Inkling-2-Mini | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | 1 | **100.0%** | – | 0.0% | 0% | 4.9 | 63.0k | 238.6 | 25.7 |
 | 4 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XS | Strata | RTX 5090 32 GB + 192 GB RAM | high | 1 | **100.0%** | – | 0.0% | 0% | 24.3 | 39.5k | 27.4 | 31.3 |
 | 5 | DeepSeek-V4.1-Flash | Maya-XS | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | **100.0%** | – | 0.0% | 0% | 27.9 | 72.6k | 44.2 | 31.2 |
@@ -27,7 +27,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 15 | DeepSeek-V4.1-Flash | Maya-S | Maya | RTX 5090 32 GB + 192 GB RAM | max, 60 min | 1 | **95.7%** | – | 0.0% | 0% | 45.5 | 60.2k | 22.2 | 31.3 |
 | 16 | DeepSeek-V4.1-Flash | Maya-S | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | 1 | **95.7%** | – | 0.0% | 0% | 49.7 | 70.9k | 24.0 | 31.3 |
 | 17 | DeepSeek-V4.1-Flash | UD-Q2_K_XL | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | 1 | **95.7%** | – | 0.0% | 0% | 52.9 | 75.1k | 23.9 | 31.0 |
-| 18 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | 2 | **95.7%** | 91–100 | 0.0% | 0% | 4.1 | 66.5k | 308.0 | 29.4 |
+| 18 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | 2 | **95.7%** | 91–100 | 0.0% | 0% | 4.1 | 66.5k | 308.0 | 29.4 |
 | 19 | DeepSeek-V4.1-Flash | Maya-S | Maya | RTX 5090 32 GB + 192 GB RAM | high | 2 | **93.5%** | 87–100 | 0.0% | 0% | 28.8 | 42.6k | 24.9 | 31.4 |
 | 20 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | 2 | **89.2%** | 83–96 | 0.0% | 0% | 50.7 | 53.6k | 17.8 | 31.0 |
 | 21 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | 3 | **63.8%** | 0–96 | 0.0% | 33% | 7.9 | 43.9k | 96.3 | 31.2 |
@@ -41,10 +41,10 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 
 | Model | Quant | Backend | GPU | Effort | Temp. | Runs | Mean | Std dev | Worst | Solved every run | Broken | Identical answers | Problem tasks |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | 1 | 2 | **100.0%** | 0.0 | 100.0% | 1/1 | 0% | 0/1 | – |
+| Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | 1 | 2 | **100.0%** | 0.0 | 100.0% | 1/1 | 0% | 0/1 | – |
 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | 1 | 2 | **97.8%** | 3.0 | 95.7% | 0/1 | 0% | 0/1 | – |
 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | 1 | 3 | **97.1%** | 2.5 | 95.7% | 0/1 | 0% | 0/1 | – |
-| Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | 1 | 2 | **95.7%** | 6.2 | 91.3% | 0/1 | 0% | 0/1 | – |
+| Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | 1 | 2 | **95.7%** | 6.2 | 91.3% | 0/1 | 0% | 0/1 | – |
 | DeepSeek-V4.1-Flash | Maya-S | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | 2 | **93.5%** | 9.2 | 87.0% | 0/1 | 0% | 0/1 | – |
 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | 1 | 2 | **89.2%** | 9.3 | 82.6% | 0/1 | 0% | 0/1 | – |
 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | 1 | 3 | **63.8%** | 55.3 | 0.0% | 0/1 | 33% | 0/1 | – |
@@ -54,10 +54,10 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | # | Run | Model | Quant | Backend | GPU | Reasoning effort | Score | Python | Three.js | Time (min) | Total tokens | of which thinking | Answer | Avg tok/s (from time) | tok/s (decode) | VRAM GB | RAM GB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 26.10 12:55 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | medium | **100.0%** | n/a | 100.0 | 1.2 | 8.4k | 1.6k | 6.8k | **152.4** | 163 | 30.8 | 85.8 |
-| 2 | 04.12 23:04 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | **100.0%** | n/a | 100.0 | 3.6 | 58.6k | 48.1k | 10.5k | **321.0** | 325 | 29.3 | 88.4 |
-| 3 | 04.12 22:28 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | **100.0%** | n/a | 100.0 | 4.1 | 67.1k | 57.9k | 9.2k | **322.1** | 326 | 29.4 | 85.7 |
+| 2 | 04.12 23:04 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | **100.0%** | n/a | 100.0 | 3.6 | 58.6k | 48.1k | 10.5k | **321.0** | 325 | 29.3 | 88.4 |
+| 3 | 04.12 22:28 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | **100.0%** | n/a | 100.0 | 4.1 | 67.1k | 57.9k | 9.2k | **322.1** | 326 | 29.4 | 85.7 |
 | 4 | 27.11 22:47 | Inkling-2-Mini | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **100.0%** | n/a | 100.0 | 4.9 | 63.0k | 51.1k | 11.9k | **241.2** | 244 | 25.7 | 41.3 |
-| 5 | 04.12 23:07 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | **100.0%** | n/a | 100.0 | 5.3 | 86.4k | 73.7k | 12.7k | **299.6** | 302 | 29.5 | 95.1 |
+| 5 | 04.12 23:07 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | **100.0%** | n/a | 100.0 | 5.3 | 86.4k | 73.7k | 12.7k | **299.6** | 302 | 29.5 | 95.1 |
 | 6 | 26.10 12:59 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XS | Strata | RTX 5090 32 GB + 192 GB RAM | high | **100.0%** | n/a | 100.0 | 24.3 | 39.5k | 32.8k | 6.7k | **27.4** | 28 | 31.3 | 166.4 |
 | 7 | 02.11 04:47 | DeepSeek-V4.1-Flash | Maya-XS | Maya | RTX 5090 32 GB + 192 GB RAM | high | **100.0%** | n/a | 100.0 | 27.9 | 72.6k | 32.8k | 39.8k | **44.1** | 44 | 31.2 | 118.5 |
 | 8 | 26.10 16:43 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | low | **100.0%** | n/a | 100.0 | 28.0 | 40.1k | 32.8k | 7.3k | **24.2** | 25 | 31.0 | 177.0 |
@@ -79,7 +79,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 24 | 29.10 23:10 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | **95.7%** | n/a | 95.7 | 46.2 | 50.7k | 41.2k | 9.5k | **18.5** | 18 | 31.0 | 191.0 |
 | 25 | 27.10 00:01 | DeepSeek-V4.1-Flash | Maya-S | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | **95.7%** | n/a | 95.7 | 49.7 | 70.9k | 63.3k | 7.7k | **24.0** | 24 | 31.3 | 166.2 |
 | 26 | 03.11 01:21 | DeepSeek-V4.1-Flash | UD-Q2_K_XL | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | **95.7%** | n/a | 95.7 | 52.9 | 75.1k | 65.6k | 9.5k | **23.9** | 24 | 31.0 | 177.8 |
-| 27 | 04.12 22:23 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | **91.3%** | n/a | 91.3 | 4.6 | 74.4k | 64.0k | 10.4k | **295.2** | 298 | 29.4 | 84.5 |
+| 27 | 04.12 22:23 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | **91.3%** | n/a | 91.3 | 4.6 | 74.4k | 64.0k | 10.4k | **295.2** | 298 | 29.4 | 84.5 |
 | 28 | 26.10 11:37 | DeepSeek-V4.1-Flash | Maya-S | Maya | RTX 5090 32 GB + 192 GB RAM | high | **87.0%** | n/a | 87.0 | 28.2 | 43.4k | 32.8k | 10.6k | **25.9** | 26 | 31.4 | 161.6 |
 | 29 | 03.11 17:51 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | **82.6%** | n/a | 82.6 | 55.2 | 56.5k | 46.7k | 9.9k | **17.2** | 18 | 31.0 | 191.0 |
 | 30 | 28.11 17:12 | Inkling-2-Mini | SQ-20 | Strata | RTX 5090 32 GB + 192 GB RAM | high (Strata config) | **20.0%** | n/a | 20.0 | 4.9 | 63.8k | 55.0k | 8.8k | **237.4** | 240 | 26.0 | 40.3 |
@@ -92,10 +92,10 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | Run | Model / effort | s1_ocean_island |
 |---|---|---|
 | 26.10 12:55 | Qwen3.8-Flash-Next NVFP4 GPTQ (Strata) / medium | 100 |
-| 04.12 23:04 | Qwen4-35B-A3B UD-Q6_K_XL (Strata) / medium | 100 |
-| 04.12 22:28 | Qwen4-35B-A3B UD-Q6_K_XL (Strata) / xhigh | 100 |
+| 04.12 23:04 | Qwen4-35B-A3B UD-Q4_K_XL (Strata) / medium | 100 |
+| 04.12 22:28 | Qwen4-35B-A3B UD-Q4_K_XL (Strata) / xhigh | 100 |
 | 27.11 22:47 | Inkling-2-Mini Maya-L (Maya) / default (high) | 100 |
-| 04.12 23:07 | Qwen4-35B-A3B UD-Q6_K_XL (Strata) / xhigh | 100 |
+| 04.12 23:07 | Qwen4-35B-A3B UD-Q4_K_XL (Strata) / xhigh | 100 |
 | 26.10 12:59 | DeepSeek-V4.1-Flash GSQ-RCO IQ2_XS (Strata) / high | 100 |
 | 02.11 04:47 | DeepSeek-V4.1-Flash Maya-XS (Maya) / high | 100 |
 | 26.10 16:43 | DeepSeek-V4.1-Flash EXL3 2.9 bpw (Maya) / low | 100 |
@@ -117,7 +117,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 29.10 23:10 | DeepSeek-V4.1-Flash UD-IQ3_XXS (Maya) / high, 60 min | 96 |
 | 27.10 00:01 | DeepSeek-V4.1-Flash Maya-S (Maya) / high, 60 min | 96 |
 | 03.11 01:21 | DeepSeek-V4.1-Flash UD-Q2_K_XL (Maya) / high, 60 min | 96 |
-| 04.12 22:23 | Qwen4-35B-A3B UD-Q6_K_XL (Strata) / medium | 91 |
+| 04.12 22:23 | Qwen4-35B-A3B UD-Q4_K_XL (Strata) / medium | 91 |
 | 26.10 11:37 | DeepSeek-V4.1-Flash Maya-S (Maya) / high | 87 |
 | 03.11 17:51 | DeepSeek-V4.1-Flash UD-IQ3_XXS (Maya) / high, 60 min | 83 |
 | 28.11 17:12 | Inkling-2-Mini SQ-20 (Strata) / high (Strata config) | 20 |
@@ -131,13 +131,15 @@ How the picture looks, 1-10 per part (from [ratings_scene.json](ratings_scene.js
 
 | Run | Model | Quant | Backend | Effort | Score | By eye | Water | Island | Light | Boat | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 04.12 22:28 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | xhigh | 100% | **7.5** | 8 | 7 | 7.5 | 7 | turquoise water with wave ridges, foam and sun glints; green island with a sand beach and palms; a clear sailboat |
+| 04.12 22:28 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | xhigh | 100% | **7.5** | 8 | 7 | 7.5 | 7 | turquoise water with wave ridges, foam and sun glints; green island with a sand beach and palms; a clear sailboat |
 | 26.10 12:59 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XS | Strata | high | 100% | **7.5** | 7 | 7 | 7 | 7 | turquoise water with a sun glint and a foam ring, green island with a beach, visible sun, a clear sailboat |
 | 26.10 19:29 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | high | 100% | **7.5** | 8 | 7 | 7 | 6 | high: clean turquoise water with foam rings, sand beach, green hill, palms; sailboat with a rectangular sail |
 | 26.10 21:35 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | max, 60 min | 100% | **7.5** | 7 | 7 | 7 | 7 | max: teal water with soft ripples and a sun glint; sand-and-green island with palms; a clear sailboat |
 | 04.11 20:35 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | high, 60 min | 100% | **7.5** | 8 | 7 | 7 | 6 | teal water with wave ridges and sun glints, green island with palms and a rock peak, a clear sailboat |
 | 03.11 11:07 | DeepSeek-V4.1-Flash | GSQ-RCO Coder IQ2_XXS | Strata | high, 60 min | 96% | **7.5** | 8 | 7 | 7 | 7 | bright turquoise water with foam and sun glints, a sand island with a green hill and palms, a clear sailboat; the water is close to overexposed |
+| 04.12 23:04 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | medium | 100% | **7** | 7 | 7 | 6.5 | 6 | turquoise-blue water with wave ridges and foam, a green island with a sand beach and palms, a boat with a dark sail |
 | 27.11 22:47 | Inkling-2-Mini | Maya-L | Maya | default (high) | 100% | **7** | 7 | 7 | 7 | 7 | dark blue rippled water with foam rings, a pastel green island with a sand edge, palms and rocks, a white boat with a cabin, clouds and distant hills |
+| 04.12 23:07 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | xhigh | 100% | **7** | 7 | 6.5 | 7.5 | 6.5 | blue water with sun glints and wave ridges, a green island with a sand beach and palms, a white sailboat |
 | 26.10 12:08 | DeepSeek-V4.1-Flash | Maya-S | Maya | high | 100% | **7** | 6 | 8 | 6 | 6 | the most complete island (sand, grass, rocky peak, palms, shore foam); water ripples repeat in a visible grid |
 | 27.11 20:37 | Ling-3.2-air | Maya-L | Maya | default (high) | 96% | **7** | 8 | 7 | 7.5 | 3 | deep blue choppy water with whitecaps, green island with a sand beach, palms and shadows, sky with clouds; the boat is only a small green box |
 | 22.11 23:03 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | high, 60 min | 96% | **7** | 7.5 | 6 | 7 | 6.5 | blue water with waves, a teal shallow ring and a sun glint; dark green island with palms and rocks, a clear sailboat, hazy sky with the sun |
@@ -155,7 +157,7 @@ How the picture looks, 1-10 per part (from [ratings_scene.json](ratings_scene.js
 | 26.10 13:58 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | high | 96% | **5** | 8 | 3 | 4 | 5 | the best-looking deep-blue waves, but the island is a black silhouette (backlit, no fill light) |
 | 03.11 01:21 | DeepSeek-V4.1-Flash | UD-Q2_K_XL | Maya | high, 60 min | 96% | **5** | 6 | 5 | 4 | 5 | the island is almost white (blown out), palms pale; dark navy water with waves; the boat is under the island and hard to see |
 | 26.10 12:55 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | medium | 100% | **4** | 4 | 3 | 5 | 3 | a flat sand cone with tiny palms; dark blocky water; the boat is a thin sail on an almost invisible hull |
-| 04.12 22:23 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | medium | 91% | **4** | 3 | 6 | 4 | 5 | the sea reads as sand: a beige, dune-like surface around a dark, low-lit island with palms and a small sailboat; the sky is grey and flat |
+| 04.12 22:23 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | medium | 91% | **4** | 3 | 6 | 4 | 5 | the sea reads as sand: a beige, dune-like surface around a dark, low-lit island with palms and a small sailboat; the sky is grey and flat |
 | 03.11 17:51 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | high, 60 min | 83% | **4** | 3 | 5 | 3 | 4 | sand-coloured wavy plane instead of water, black sky with no horizon, dim lighting; green island with palms and a small boat (visible in the other shots); reads as a desert island at night |
 | 26.10 11:37 | DeepSeek-V4.1-Flash | Maya-S | Maya | high | 87% | **3** | 0 | 7 | 6 | 6 | no ocean on screen: the water shader does not compile; the island itself is good (sand ring, rocks, palms) |
 | 28.11 17:12 | Inkling-2-Mini | SQ-20 | Strata | high (Strata config) | 20% | **1** | 1 | 1 | 1 | 1 | the page does not load: white frames |

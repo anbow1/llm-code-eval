@@ -1,4 +1,4 @@
-# Qwen4-35B-A3B-UD-Q6_K_XL-strata-medium-SCENE
+# Qwen4-35B-A3B-UD-Q4_K_XL-strata-medium-SCENE
 
 - Date: 2026-12-04 23:07
 - Model: local

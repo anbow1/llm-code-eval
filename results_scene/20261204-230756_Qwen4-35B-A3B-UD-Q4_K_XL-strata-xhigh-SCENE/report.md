@@ -1,12 +1,12 @@
-# Qwen4-35B-A3B-UD-Q6_K_XL-strata-xhigh-SCENE
+# Qwen4-35B-A3B-UD-Q4_K_XL-strata-xhigh-SCENE
 
-- Date: 2026-12-04 22:32
+- Date: 2026-12-04 23:13
 - Model: local
 - Endpoint: http://localhost:8080/v1 (preset qwen4-think, temperature 1.0, top_p 0.95, top_k 20, min_p 0.0, presence_penalty 0.0, repetition_penalty 1.0, max_tokens 98304, think default, effort xhigh)
-- Total time: 4.1 min (generation 3.5 min)
-- Tokens: 67099 total, 57854 of them thinking
-- Speed: 326.2 tok/s decode, first token after 2.7 s on average
-- Peak VRAM: 29.4 GB | Peak RAM: 85.7 GB (at start 84.3 GB) | Disk read: 0.0 GB
+- Total time: 5.3 min (generation 4.8 min)
+- Tokens: 86415 total, 73745 of them thinking
+- Speed: 302.1 tok/s decode, first token after 2.4 s on average
+- Peak VRAM: 29.5 GB | Peak RAM: 95.1 GB (at start 88.0 GB) | Disk read: 0.3 GB
 - Tasks: 1/1 answered, 0 hit max_tokens, 0 timed out, 0 not run, 0 broken generations
 
 | Part | Score |
@@ -17,7 +17,7 @@
 
 | Task | Score | Status | Time s | Tokens | Thinking | tok/s |
 |---|---|---|---|---|---|---|
-| s1_ocean_island | 100% | ok | 208.3 | 67099 | 57854 | 326.2 |
+| s1_ocean_island | 100% | ok | 288.4 | 86415 | 73745 | 302.1 |
 
 ## s1_ocean_island — 100%
 - PASS compiles_strict
