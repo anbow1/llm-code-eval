@@ -22,11 +22,11 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 10 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | low | 1 | **89.5%** | – | 0.0% | 0% | 92.1 | 128.6k | 23.5 | 31.3 |
 | 11 | DeepSeek-V4.1-Flash | GSQ-RCO Coder IQ2_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | **84.2%** | – | 0.0% | 0% | 65.8 | 152.3k | 39.1 | 31.2 |
 | 12 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XS | Strata | RTX 5090 32 GB + 192 GB RAM | high | 1 | **84.2%** | – | 0.0% | 0% | 73.4 | 119.3k | 27.4 | 31.3 |
-| 13 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 2 | **80.8%** | 67–95 | 0.0% | 0% | 135.1 | 163.7k | 20.3 | 31.2 |
-| 14 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | medium | 1 | **80.7%** | – | 80.7% | 0% | 4.2 | 30.1k | 139.3 | 31.1 |
-| 15 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 3 | **80.5%** | 56–95 | 0.0% | 0% | 111.8 | 157.6k | 23.7 | 31.4 |
-| 16 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | 1 | **80.4%** | – | 39.5% | 0% | 7.6 | 117.4k | 315.5 | 29.5 |
-| 17 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | 1 | **77.8%** | – | 0.0% | 0% | 12.3 | 209.5k | 311.7 | 29.6 |
+| 13 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | 2 | **82.8%** | 80–85 | 19.8% | 0% | 6.8 | 109.7k | 320.8 | 29.5 |
+| 14 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | 2 | **82.3%** | 78–87 | 0.0% | 0% | 12.9 | 226.1k | 326.2 | 29.6 |
+| 15 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 2 | **80.8%** | 67–95 | 0.0% | 0% | 135.1 | 163.7k | 20.3 | 31.2 |
+| 16 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | medium | 1 | **80.7%** | – | 80.7% | 0% | 4.2 | 30.1k | 139.3 | 31.1 |
+| 17 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 3 | **80.5%** | 56–95 | 0.0% | 0% | 111.8 | 157.6k | 23.7 | 31.4 |
 | 18 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | 2 | **71.0%** | 50–92 | 0.0% | 0% | 31.4 | 175.6k | 96.4 | 31.1 |
 | 19 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | 3 | **64.7%** | 34–85 | 0.0% | 0% | 24.7 | 122.4k | 86.8 | 31.2 |
 | 20 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | low | 1 | **61.9%** | – | 61.9% | 0% | 5.0 | 38.2k | 141.5 | 31.1 |
@@ -42,6 +42,8 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | DeepSeek-V4.1-Flash | Maya-S | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | 2 | **97.3%** | 3.8 | 94.6% | 0/2 | 0% | 0/2 | – |
 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | 2 | **90.8%** | 9.3 | 84.2% | 1/2 | 0% | 0/2 | – |
+| Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | 1 | 2 | **82.8%** | 3.5 | 80.4% | 0/2 | 0% | 0/2 | e2_rocket_launch 2/2 (wrong 2); e1_watch_unitas 2/2 (wrong 2) |
+| Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | 1 | 2 | **82.3%** | 6.4 | 77.8% | 0/2 | 0% | 0/2 | e2_rocket_launch 2/2 (wrong 2) |
 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | 2 | **80.8%** | 19.7 | 66.9% | 0/2 | 0% | 0/2 | e2_rocket_launch 2/2 (wrong 2) |
 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | 3 | **80.5%** | 21.2 | 56.1% | 0/2 | 0% | 0/2 | e1_watch_unitas 2/3 (wrong 2); e2_rocket_launch 2/3 (wrong 2) |
 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | 1 | 2 | **71.0%** | 29.8 | 50.0% | 1/2 | 0% | 0/2 | e2_rocket_launch 2/2 (wrong 2) |
@@ -66,22 +68,24 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 13 | 04.11 18:31 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | **90.6%** | n/a | 90.6 | 123.2 | 163.9k | 132.9k | 31.0k | **22.3** | 22 | 31.4 | 181.8 |
 | 14 | 02.11 00:04 | DeepSeek-V4.1-Flash | Maya-XS | Maya | RTX 5090 32 GB + 192 GB RAM | high | **89.5%** | n/a | 89.5 | 73.6 | 198.0k | 65.7k | 132.3k | **45.2** | 45 | 31.0 | 114.2 |
 | 15 | 03.12 22:48 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | low | **89.5%** | n/a | 89.5 | 92.1 | 128.6k | 99.8k | 28.8k | **23.5** | 24 | 31.3 | 183.0 |
-| 16 | 27.11 21:42 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **84.9%** | n/a | 84.9 | 18.9 | 105.5k | 67.2k | 38.3k | **103.0** | 104 | 31.2 | 77.6 |
-| 17 | 03.11 10:01 | DeepSeek-V4.1-Flash | GSQ-RCO Coder IQ2_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high | **84.2%** | n/a | 84.2 | 65.8 | 152.3k | 131.2k | 21.2k | **39.1** | 39 | 31.2 | 68.6 |
-| 18 | 28.10 18:32 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XS | Strata | RTX 5090 32 GB + 192 GB RAM | high | **84.2%** | n/a | 84.2 | 73.4 | 119.3k | 65.7k | 53.7k | **27.4** | 28 | 31.3 | 165.6 |
-| 19 | 30.10 02:01 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high | **84.2%** | n/a | 84.2 | 163.5 | 171.3k | 119.5k | 51.8k | **17.6** | 18 | 31.0 | 190.9 |
-| 20 | 27.10 21:31 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | medium | **80.7%** | n/a | 80.7 | 4.2 | 30.1k | 6.9k | 23.2k | **139.8** | 144 | 31.1 | 137.8 |
-| 21 | 04.12 22:03 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | **80.4%** | n/a | 80.4 | 7.6 | 117.4k | 84.8k | 32.6k | **315.8** | 315 | 29.5 | 88.0 |
-| 22 | 04.12 22:11 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | **77.8%** | n/a | 77.8 | 12.3 | 209.5k | 171.1k | 38.4k | **312.9** | 316 | 29.6 | 88.2 |
-| 23 | 27.11 19:58 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **75.1%** | n/a | 75.1 | 39.5 | 164.2k | 67.4k | 96.7k | **71.3** | 74 | 31.0 | 77.2 |
-| 24 | 28.10 23:13 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | **66.9%** | n/a | 66.9 | 120.3 | 147.9k | 118.7k | 29.3k | **20.7** | 21 | 31.2 | 191.0 |
-| 25 | 27.10 21:26 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | low | **61.9%** | n/a | 61.9 | 5.0 | 38.2k | 13.8k | 24.4k | **141.4** | 148 | 31.1 | 135.9 |
-| 26 | 22.11 21:22 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | **56.1%** | n/a | 56.1 | 100.2 | 141.2k | 115.1k | 26.0k | **23.6** | 24 | 31.3 | 184.0 |
-| 27 | 27.10 21:36 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | **50.0%** | n/a | 50.0 | 24.3 | 178.7k | 145.6k | 33.1k | **126.0** | 127 | 30.8 | 139.0 |
-| 28 | 30.10 23:19 | GLM-5.3-Flash | EXL3 4.10 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | **48.9%** | n/a | 48.9 | 105.7 | 110.9k | 65.7k | 45.2k | **17.6** | 18 | 30.8 | 158.9 |
-| 29 | 27.11 20:54 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **34.2%** | n/a | 34.2 | 15.7 | 97.6k | 67.0k | 30.6k | **108.3** | 109 | 31.1 | 72.6 |
-| 30 | 30.10 21:59 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB + 192 GB RAM | high | **20.0%** | n/a | 20.0 | 64.5 | ~83.1k | ~65.6k | ~17.5k | **21.6** | 22 | 31.1 | 133.9 |
-| 31 | 28.10 22:09 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XXS | Strata | RTX 5090 32 GB + 192 GB RAM | high | **10.0%** | n/a | 10.0 | 32.8 | 54.9k | 40.2k | 14.8k | **28.3** | 28 | 31.4 | 128.4 |
+| 16 | 04.12 22:50 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | **86.8%** | n/a | 86.8 | 13.4 | 242.6k | 210.7k | 31.9k | **340.7** | 336 | 29.3 | 77.4 |
+| 17 | 04.12 22:44 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | **85.3%** | n/a | 85.3 | 6.0 | 102.0k | 70.8k | 31.3k | **328.8** | 334 | 29.2 | 79.8 |
+| 18 | 27.11 21:42 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **84.9%** | n/a | 84.9 | 18.9 | 105.5k | 67.2k | 38.3k | **103.0** | 104 | 31.2 | 77.6 |
+| 19 | 03.11 10:01 | DeepSeek-V4.1-Flash | GSQ-RCO Coder IQ2_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high | **84.2%** | n/a | 84.2 | 65.8 | 152.3k | 131.2k | 21.2k | **39.1** | 39 | 31.2 | 68.6 |
+| 20 | 28.10 18:32 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XS | Strata | RTX 5090 32 GB + 192 GB RAM | high | **84.2%** | n/a | 84.2 | 73.4 | 119.3k | 65.7k | 53.7k | **27.4** | 28 | 31.3 | 165.6 |
+| 21 | 30.10 02:01 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high | **84.2%** | n/a | 84.2 | 163.5 | 171.3k | 119.5k | 51.8k | **17.6** | 18 | 31.0 | 190.9 |
+| 22 | 27.10 21:31 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | medium | **80.7%** | n/a | 80.7 | 4.2 | 30.1k | 6.9k | 23.2k | **139.8** | 144 | 31.1 | 137.8 |
+| 23 | 04.12 22:03 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | **80.4%** | n/a | 80.4 | 7.6 | 117.4k | 84.8k | 32.6k | **315.8** | 315 | 29.5 | 88.0 |
+| 24 | 04.12 22:11 | Qwen4-35B-A3B | UD-Q6_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | **77.8%** | n/a | 77.8 | 12.3 | 209.5k | 171.1k | 38.4k | **312.9** | 316 | 29.6 | 88.2 |
+| 25 | 27.11 19:58 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **75.1%** | n/a | 75.1 | 39.5 | 164.2k | 67.4k | 96.7k | **71.3** | 74 | 31.0 | 77.2 |
+| 26 | 28.10 23:13 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | **66.9%** | n/a | 66.9 | 120.3 | 147.9k | 118.7k | 29.3k | **20.7** | 21 | 31.2 | 191.0 |
+| 27 | 27.10 21:26 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | low | **61.9%** | n/a | 61.9 | 5.0 | 38.2k | 13.8k | 24.4k | **141.4** | 148 | 31.1 | 135.9 |
+| 28 | 22.11 21:22 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | **56.1%** | n/a | 56.1 | 100.2 | 141.2k | 115.1k | 26.0k | **23.6** | 24 | 31.3 | 184.0 |
+| 29 | 27.10 21:36 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | **50.0%** | n/a | 50.0 | 24.3 | 178.7k | 145.6k | 33.1k | **126.0** | 127 | 30.8 | 139.0 |
+| 30 | 30.10 23:19 | GLM-5.3-Flash | EXL3 4.10 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | **48.9%** | n/a | 48.9 | 105.7 | 110.9k | 65.7k | 45.2k | **17.6** | 18 | 30.8 | 158.9 |
+| 31 | 27.11 20:54 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **34.2%** | n/a | 34.2 | 15.7 | 97.6k | 67.0k | 30.6k | **108.3** | 109 | 31.1 | 72.6 |
+| 32 | 30.10 21:59 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB + 192 GB RAM | high | **20.0%** | n/a | 20.0 | 64.5 | ~83.1k | ~65.6k | ~17.5k | **21.6** | 22 | 31.1 | 133.9 |
+| 33 | 28.10 22:09 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XXS | Strata | RTX 5090 32 GB + 192 GB RAM | high | **10.0%** | n/a | 10.0 | 32.8 | 54.9k | 40.2k | 14.8k | **28.3** | 28 | 31.4 | 128.4 |
 
 ## Score per task (%)
 
@@ -102,6 +106,8 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 04.11 18:31 | DeepSeek-V4.1-Flash EXL3 2.68 bpw (Maya) / high | 86 | 95 |
 | 02.11 00:04 | DeepSeek-V4.1-Flash Maya-XS (Maya) / high | 100 | 79 |
 | 03.12 22:48 | DeepSeek-V4.1-Flash EXL3 2.68 bpw (Maya) / low | 100 | 79 |
+| 04.12 22:50 | Qwen4-35B-A3B UD-Q6_K_XL (Strata) / xhigh | 100 | 74 |
+| 04.12 22:44 | Qwen4-35B-A3B UD-Q6_K_XL (Strata) / medium | 86 | 84 |
 | 27.11 21:42 | Ling-3.2-air Maya-L (Maya) / default (high) | 91 | 79 |
 | 03.11 10:01 | DeepSeek-V4.1-Flash GSQ-RCO Coder IQ2_XXS (Maya) / high | 100 | 68 |
 | 28.10 18:32 | DeepSeek-V4.1-Flash GSQ-RCO IQ2_XS (Strata) / high | 100 | 68 |
