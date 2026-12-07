@@ -79,6 +79,8 @@ def describe(label, model):
         else:
             quant = "?"
         return name, quant, backend
+    if "ernie" in m:  # ERNIE-5.5-Flash preview, MXFP4 files; llama.cpp unless the label names another engine
+        return "ERNIE-5.5-Flash", "MXFP4" if "mxfp4" in m else "?", backend
     if "qwen4" in m:  # Qwen4-35B-A3B (unsloth/Qwen4-35B-A3B-GGUF)
         gguf = re.search(r"(ud-)?i?q\d_[a-z0-9]+(_[a-z]{1,2})?", m)
         quant = gguf.group(0).upper() if gguf else "?"

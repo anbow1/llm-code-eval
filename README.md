@@ -383,7 +383,7 @@ All on the RTX 5090 + 192 GB RAM, one run each. Table: [RESULTS_TABLE_SCENE.md](
 - **Qwen3.8-Flash-Next NVFP4 in Strata did it in 1.2 min**, 20–30 times faster than the others, but its picture is the weakest of the finished ones.
 - **Thinking stopped at about 32.8k tokens in the 30-minute runs** (32,776–32,798), then the model wrote the answer. See SUMMARY.md, Part 9. Four DeepSeek runs of 26–27 Oct with a 60-minute limit thought 51k–63k tokens instead, so the cap was not there for them. The cause is not yet known.
 
-### New runs (22 Nov – 4 Dec 2026)
+### New runs (22 Nov – 7 Dec 2026)
 
 | Model · quant · engine | Effort | Score | By eye | Time | Tokens (thinking) | Picture |
 |---|---|---|---|---|---|---|
@@ -399,6 +399,8 @@ All on the RTX 5090 + 192 GB RAM, one run each. Table: [RESULTS_TABLE_SCENE.md](
 | Qwen4-35B-A3B UD-Q4_K_XL · Strata | medium | 91% | **4** | 4.6 min | 74.4k (64.0k) | the sea reads as sand: a beige dune-like surface, a dark low-lit island with palms and a small sailboat; flat grey sky |
 | Qwen4-35B-A3B UD-Q4_K_XL · Strata (second run) | medium | 100% | **7** | 3.6 min | 58.6k (48.1k) | turquoise-blue water with wave ridges and foam, a green island with a sand beach and palms, a boat with a dark sail |
 | Qwen4-35B-A3B UD-Q4_K_XL · Strata (second run) | xhigh | 100% | **7** | 5.3 min | 86.4k (73.7k) | blue water with sun glints and wave ridges, a green island with a sand beach and palms, a white sailboat |
+| ERNIE-5.5-Flash MXFP4 · llama.cpp | medium | 96% | **3** | 23.5 min | 40.0k (33.8k) | no sea: the island stands on a flat sand-coloured plane under a grey sky; palms, rocks and a small sailboat are clear |
+| ERNIE-5.5-Flash MXFP4 · llama.cpp | high | 0% | 0 | 7.2 min | 10.2k (10.2k) | no answer: the model stopped while still thinking |
 
 - **Qwen4-35B-A3B UD-Q4_K_XL on Strata** is the fastest good scene among the large models: xhigh gives a 7.5 in 4.1 min at 326 tok/s. Medium gives a sea that reads as sand (4), so the effort changes the picture.
 - **Inkling-2-Mini (26 B) in Maya is the fastest good scene so far:** 4.4 min at 241 tok/s for a 7 by eye, as good as the best DeepSeek runs that take 25–45 min. The same model on Strata (SQ-20) wrote a page that does not load.
@@ -469,7 +471,7 @@ The checks were tested with a reference solution ([reference/s1_ocean_island.ts]
 - The first runs (Qwen low, medium and xhigh, DeepSeek Maya-S high and max) were made before the playback speed and the chase camera were added, so their scores leave out those three checks. The newer runs have all 19.
 - The gallery shows one run per model version (model, quant, backend): the best by eye for each test, ties broken by the automatic score. All runs, the by-eye notes and the per-task scores: [RESULTS_TABLE_ENGINEERING.md](RESULTS_TABLE_ENGINEERING.md).
 
-### New runs (22 Nov – 4 Dec 2026)
+### New runs (22 Nov – 7 Dec 2026)
 
 | Model / effort | Watch: checks | Watch: by eye | Rocket: checks | Rocket: by eye | Both tasks (min) | tok/s |
 |---|---|---|---|---|---|---|
@@ -487,12 +489,15 @@ The checks were tested with a reference solution ([reference/s1_ocean_island.ts]
 | Qwen4-35B-A3B UD-Q4_K_XL (Strata) / xhigh | 82% | 6.5 | 74% | 2 | 11.2 | 316 |
 | Qwen4-35B-A3B UD-Q4_K_XL (Strata) / medium (second run) | 86% | 7 | 84% | 3 | 5.2 | 334 |
 | Qwen4-35B-A3B UD-Q4_K_XL (Strata) / xhigh (second run) | 100% | 7 | 74% | 3 | 11.8 | 336 |
+| ERNIE-5.5-Flash MXFP4 (llama.cpp) / medium | 100% | 6.5 | 100% | **8** | 58.2 | 39 |
+| ERNIE-5.5-Flash MXFP4 (llama.cpp) / high | 95% | 6.5 | 0% (no answer) | 0 | 42.8 | 39 |
 
 - **Inkling-2-Mini is about ten times faster than DeepSeek** (11–20 min for both tasks against 90–110 min) and its watch passes every check in Maya. On Strata (SQ-20) its rocket is the best of the new runs together with DeepSeek's (7, a Falcon 9 on a tower with a flame); in Maya its rocket camera never shows the rocket.
 - **Inkling-2-Small IQ2_XXS-mix drew the richest watch of the new runs** (7 by eye: gold wheels, a balance with a blue hairspring, red jewels), but its rocket camera looks at the ground and the sky; at 16 tok/s it needed 142 min.
 - **Ling-3.2-air Maya-L** is fast (70–110 tok/s) but weak here: none of its three rockets shows the rocket, and one watch does not compile.
 - **DeepSeek EXL3 2.68 bpw** keeps the best rockets (7.5 at high); at `low` the launch frames are white.
 - **The second Qwen4 set (same file, 4 Dec)** is more even: both scenes score 7 (medium and xhigh), and both xhigh watches pass every check (100%). In both rockets the haze or the dark sky hides the rocket after launch, so the rockets stay at 3.
+- **ERNIE-5.5-Flash MXFP4 (llama.cpp) at medium gives the best rocket of the new runs (8):** the pad, tower, flame and the Earth's limb above 100 km are readable, and the watch passes every check (100%) but is small in the frame (6.5). At high the rocket stops while still thinking, so there is no answer. At 39 tok/s the medium run takes 58 min for both tasks.
 - **Qwen4-35B-A3B UD-Q4_K_XL on Strata** runs at about 315 tok/s and finishes both tasks in 6–11 min. Medium gives the best watch of the new runs (7.5: gilded bridges with Geneva stripes, a readable train), while xhigh's watch is a close-up that hides the mechanism (6.5). Both rockets are weak: at medium the haze hides the rocket (4), and xhigh's frames are black at launch with only a glow at 100 km (2).
 - Effort: the Inkling and Ling runs sent no `reasoning_effort`, so they used the model's default, `high` (Maya). The Strata Inkling runs used `reasoning_effort: "high"` in Strata's run config.
 

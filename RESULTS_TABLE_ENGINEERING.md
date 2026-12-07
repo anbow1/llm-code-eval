@@ -10,7 +10,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 
 | # | Model | Quant | Backend | GPU | Reasoning effort | Runs | Mean score | Min–max | Score @10 min/32k | Broken | Mean time (min) | Mean tokens | Avg tok/s (from time) | VRAM GB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | ernie-5.5-flash-preview-mxfp4-medium-ENG | ? | llama.cpp | RTX 5090 32 GB + 192 GB RAM | medium | 1 | **100.0%** | – | 0.0% | 0% | 58.8 | 130.4k | 37.4 | 30.9 |
+| 1 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | medium | 1 | **100.0%** | – | 0.0% | 0% | 58.8 | 130.4k | 37.4 | 30.9 |
 | 2 | DeepSeek-V4.1-Flash | Maya-S | Maya | RTX 5090 32 GB + 192 GB RAM | high | 2 | **97.3%** | 95–100 | 0.0% | 0% | 117.8 | 159.3k | 22.6 | 31.1 |
 | 3 | DeepSeek-V4.1-Flash | Maya-S | Maya | RTX 5090 32 GB + 192 GB RAM | max | 1 | **96.9%** | – | 0.0% | 0% | 121.4 | 164.9k | 22.8 | 30.9 |
 | 4 | DeepSeek-V4.1-Flash | UD-Q2_K_XL | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | **95.1%** | – | 0.0% | 50% | 107.8 | 154.1k | 24.0 | 30.9 |
@@ -30,7 +30,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 18 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | 3 | **64.7%** | 34–85 | 0.0% | 0% | 24.7 | 122.4k | 86.8 | 31.2 |
 | 19 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | low | 1 | **61.9%** | – | 61.9% | 0% | 5.0 | 38.2k | 141.5 | 31.1 |
 | 20 | GLM-5.3-Flash | EXL3 4.10 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | **48.9%** | – | 0.0% | 0% | 105.7 | 110.9k | 17.6 | 30.8 |
-| 21 | ernie-5.5-flash-preview-mxfp4-high-ENG | ? | llama.cpp | RTX 5090 32 GB + 192 GB RAM | high | 1 | **47.7%** | – | 0.0% | 50% | 43.2 | ~105.7k | 41.2 | 31.1 |
+| 21 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | high | 1 | **47.7%** | – | 0.0% | 50% | 43.2 | ~105.7k | 41.2 | 31.1 |
 | 22 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | **20.0%** | – | 0.0% | 50% | 64.5 | ~83.1k | 21.6 | 31.1 |
 | 23 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XXS | Strata | RTX 5090 32 GB + 192 GB RAM | high | 1 | **10.0%** | – | 0.0% | 50% | 32.8 | 54.9k | 28.3 | 31.4 |
 
@@ -51,7 +51,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 
 | # | Run | Model | Quant | Backend | GPU | Reasoning effort | Score | Python | Three.js | Time (min) | Total tokens | of which thinking | Answer | Avg tok/s (from time) | tok/s (decode) | VRAM GB | RAM GB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 07.12 18:37 | ernie-5.5-flash-preview-mxfp4-medium-ENG | ? | llama.cpp | RTX 5090 32 GB + 192 GB RAM | medium | **100.0%** | n/a | 100.0 | 58.8 | 130.4k | 106.1k | 24.3k | **37.4** | 39 | 30.9 | 173.7 |
+| 1 | 07.12 18:37 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | medium | **100.0%** | n/a | 100.0 | 58.8 | 130.4k | 106.1k | 24.3k | **37.4** | 39 | 30.9 | 173.7 |
 | 2 | 28.10 19:55 | DeepSeek-V4.1-Flash | Maya-S | Maya | RTX 5090 32 GB + 192 GB RAM | high | **100.0%** | n/a | 100.0 | 123.8 | 164.7k | 131.1k | 33.7k | **22.3** | 22 | 31.1 | 165.9 |
 | 3 | 03.11 15:24 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high | **97.4%** | n/a | 97.4 | 147.0 | 160.1k | 130.9k | 29.2k | **18.2** | 18 | 31.0 | 191.1 |
 | 4 | 28.10 03:57 | DeepSeek-V4.1-Flash | Maya-S | Maya | RTX 5090 32 GB + 192 GB RAM | max | **96.9%** | n/a | 96.9 | 121.4 | 164.9k | 131.2k | 33.7k | **22.8** | 23 | 30.9 | 160.7 |
@@ -78,7 +78,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 25 | 22.11 21:22 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | **56.1%** | n/a | 56.1 | 100.2 | 141.2k | 115.1k | 26.0k | **23.6** | 24 | 31.3 | 184.0 |
 | 26 | 27.10 21:36 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | **50.0%** | n/a | 50.0 | 24.3 | 178.7k | 145.6k | 33.1k | **126.0** | 127 | 30.8 | 139.0 |
 | 27 | 30.10 23:19 | GLM-5.3-Flash | EXL3 4.10 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | **48.9%** | n/a | 48.9 | 105.7 | 110.9k | 65.7k | 45.2k | **17.6** | 18 | 30.8 | 158.9 |
-| 28 | 07.12 19:36 | ernie-5.5-flash-preview-mxfp4-high-ENG | ? | llama.cpp | RTX 5090 32 GB + 192 GB RAM | high | **47.7%** | n/a | 47.7 | 43.2 | ~105.7k | ~93.2k | ~12.5k | **41.2** | 39 | 31.1 | 166.7 |
+| 28 | 07.12 19:36 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | high | **47.7%** | n/a | 47.7 | 43.2 | ~105.7k | ~93.2k | ~12.5k | **41.2** | 39 | 31.1 | 166.7 |
 | 29 | 27.11 20:54 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **34.2%** | n/a | 34.2 | 15.7 | 97.6k | 67.0k | 30.6k | **108.3** | 109 | 31.1 | 72.6 |
 | 30 | 30.10 21:59 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB + 192 GB RAM | high | **20.0%** | n/a | 20.0 | 64.5 | ~83.1k | ~65.6k | ~17.5k | **21.6** | 22 | 31.1 | 133.9 |
 | 31 | 28.10 22:09 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XXS | Strata | RTX 5090 32 GB + 192 GB RAM | high | **10.0%** | n/a | 10.0 | 32.8 | 54.9k | 40.2k | 14.8k | **28.3** | 28 | 31.4 | 128.4 |
@@ -87,7 +87,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 
 | Run | Model / effort | e1_watch_unitas | e2_rocket_launch |
 |---|---|---|---|
-| 07.12 18:37 | ernie-5.5-flash-preview-mxfp4-medium-ENG ? (llama.cpp) / medium | 100 | 100 |
+| 07.12 18:37 | ERNIE-5.5-Flash MXFP4 (llama.cpp) / medium | 100 | 100 |
 | 28.10 19:55 | DeepSeek-V4.1-Flash Maya-S (Maya) / high | 100 | 100 |
 | 03.11 15:24 | DeepSeek-V4.1-Flash UD-IQ3_XXS (Maya) / high | 100 | 95 |
 | 28.10 03:57 | DeepSeek-V4.1-Flash Maya-S (Maya) / max | 100 | 94 |
@@ -114,7 +114,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 22.11 21:22 | DeepSeek-V4.1-Flash EXL3 2.68 bpw (Maya) / high | 23 | 89 |
 | 27.10 21:36 | Qwen3.8-Flash-Next NVFP4 GPTQ (Strata) / xhigh | 100 | 0 |
 | 30.10 23:19 | GLM-5.3-Flash EXL3 4.10 bpw (Maya) / high | 14 | 84 |
-| 07.12 19:36 | ernie-5.5-flash-preview-mxfp4-high-ENG ? (llama.cpp) / high | 95 | 0 (none) |
+| 07.12 19:36 | ERNIE-5.5-Flash MXFP4 (llama.cpp) / high | 95 | 0 (none) |
 | 27.11 20:54 | Ling-3.2-air Maya-L (Maya) / default (high) | 0 | 68 |
 | 30.10 21:59 | GLM-5.3-Flash GSQ-RCO 3.5-bit (Maya) / high | 40 | 0 (none) |
 | 28.10 22:09 | DeepSeek-V4.1-Flash GSQ-RCO IQ2_XXS (Strata) / high | 20 | 0 (none) |
@@ -125,6 +125,7 @@ How real it looks, 1-10 per task (from [ratings_engineering.json](ratings_engine
 
 | Run | Model | Quant | Backend | Effort | Watch score | Watch by eye | Rocket score | Rocket by eye | Notes |
 |---|---|---|---|---|---|---|---|---|---|
+| 07.12 18:37 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | medium | 100% | **6.5** | 100% | **8** | watch: complete train and escapement, labelled (barrel, centre, third, fourth, escape wheel, pallet fork, balance); pale plate, the movement is small in the frame and the parts simple; rocket: pad, tower, rocket and flame readable at 1 s, 2 s and 4 s; above 100 km the Earth's limb and stars with the rocket and its flame |
 | 04.11 18:31 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | high | 86% | **7** | 95% | **7** | watch: full movement in the exploded view with labelled parts; clear wheel train, balance and escapement; labels overlap in the upper right and the plate is plain; rocket: pad, tower and rocket readable at 1 s, 2 s and 4 s, a small plume at 4 s; above 100 km the rocket against stars with a glow, no horizon in the frame |
 | 03.11 15:24 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | high | 100% | **7** | 95% | **6.5** | watch: full movement in the exploded view with labels; gilded plate, gear train, blued screws, balance and hairspring read clearly; plain finish, parts small in the frame; rocket: pad, tower and plume stay readable at 1.2 s, 2 s and 4 s (white flame blobs at liftoff); above 100 km a dark sky with stars and the Earth's limb, with a glare in the upper left |
 | 22.11 21:22 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | high | 23% | **6** | 89% | **7.5** | watch: perlage gold plate with three blue-screwed bridges, part of the train and the crown stem; labels small, the balance is hidden under a bridge; rocket: tower, rocket and a bright flame at 2 s and 4 s; above 100 km the rocket climbs over a curved coastline with stars |
@@ -144,6 +145,7 @@ How real it looks, 1-10 per task (from [ratings_engineering.json](ratings_engine
 | 27.11 22:35 | Inkling-2-Mini | Maya-L | Maya | default (high) | 100% | **5.5** | 89% | **2** | watch: white guilloche plate with labelled wheels, gold hands, the balance and a gold crown; tidy but flat, the wheels are grey discs; rocket: a grey frame at 2 s, at 4 s the camera sits inside the tower in glare, above 100 km only stars; no rocket shown |
 | 03.12 22:48 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | low | 100% | **6** | 79% | **1** | watch: perlage gold plate, striped bridges with blue screws, wheels, a hairspring and labels; the bridges read as soft stripes; rocket: white blown-out frames at 2 s and 4 s; above 100 km a white glow and stars, no rocket |
 | 28.10 18:32 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XS | Strata | high | 100% | **5** | 68% | **2** | watch: gold plate with the gear train, blued hairspring, pallet and labels; flat finishes and a small mechanism in the frame; rocket: launch frames washed out to white (no pad or rocket visible at 2 s and 4 s); the space frame above 100 km is good: stars, the Earth's limb, the trail |
+| 07.12 19:36 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | high | 95% | **6.5** | 0% | **0** | watch: gold-and-steel movement with labelled wheels, the balance and hairspring clearly visible; no Geneva stripes, the plate looks like a honeycomb pattern and the parts are small; rocket: no answer: the model stopped while still thinking (no code) |
 | 27.11 19:58 | Ling-3.2-air | Maya-L | Maya | default (high) | 82% | **5** | 68% | **1** | watch: white hexagon-textured plate, glossy bridges with blue screws and big labels; the depth of field blurs most of it and the train is hard to see; rocket: only a blue sky at 2 s, 4 s and above 100 km: the camera never shows the rocket or the pad |
 | 28.10 23:13 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | high | 86% | **5** | 47% | **1** | watch: gold plate, grey bridges and balance cock, labels; runs, but the train is hard to read from this angle and the finish is flat; rocket: white frames: the page fails on start (setting 'value' of undefined), so the frame is blank |
 | 27.10 21:26 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | low | 86% | **4.5** | 38% | **1** | watch: gold plate with toothed wheels, a balance with a spiral hairspring and red jewels; flat lighting, no finishes, crude; rocket: white frame: UnrealBloomPass (threshold 0.6, strength 1.2-1.7) on the HDR Sky addon blows the whole picture out; without the bloom the same code shows a red lattice tower, the rocket, the pad and a blue sky |

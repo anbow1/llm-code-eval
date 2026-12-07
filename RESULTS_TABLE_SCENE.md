@@ -19,7 +19,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 7 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | max, 60 min | 1 | **100.0%** | – | 0.0% | 0% | 44.5 | 60.0k | 22.7 | 31.0 |
 | 8 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | 2 | **97.8%** | 96–100 | 0.0% | 0% | 45.0 | 57.9k | 21.6 | 31.0 |
 | 9 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | 3 | **97.1%** | 96–100 | 0.0% | 0% | 43.3 | 60.3k | 23.5 | 31.3 |
-| 10 | ernie-5.5-flash-preview-mxfp4-medium-SCENE | ? | llama.cpp | RTX 5090 32 GB + 192 GB RAM | medium | 1 | **95.7%** | – | 0.0% | 0% | 23.5 | 40.0k | 28.9 | 31.2 |
+| 10 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | medium | 1 | **95.7%** | – | 0.0% | 0% | 23.5 | 40.0k | 28.9 | 31.2 |
 | 11 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | low | 1 | **95.7%** | – | 0.0% | 0% | 24.3 | 34.7k | 24.2 | 30.9 |
 | 12 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | **95.7%** | – | 0.0% | 0% | 27.8 | 40.0k | 24.2 | 31.0 |
 | 13 | DeepSeek-V4.1-Flash | GSQ-RCO Coder IQ2_XXS | Strata | RTX 5090 32 GB + 192 GB RAM | high, 60 min | 1 | **95.7%** | – | 0.0% | 0% | 33.8 | 74.1k | 37.0 | 31.2 |
@@ -31,7 +31,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 19 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | 2 | **89.2%** | 83–96 | 0.0% | 0% | 50.7 | 53.6k | 17.8 | 31.0 |
 | 20 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | 3 | **63.8%** | 0–96 | 0.0% | 33% | 7.9 | 43.9k | 96.3 | 31.2 |
 | 21 | Inkling-2-Mini | SQ-20 | Strata | RTX 5090 32 GB + 192 GB RAM | high (Strata config) | 1 | **20.0%** | – | 0.0% | 0% | 4.9 | 63.8k | 236.3 | 26.0 |
-| 22 | ernie-5.5-flash-preview-mxfp4-high-SCENE | ? | llama.cpp | RTX 5090 32 GB + 192 GB RAM | high | 1 | **0.0%** | – | 0.0% | 100% | 7.2 | ~10.2k | 23.5 | 31.2 |
+| 22 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | high | 1 | **0.0%** | – | 0.0% | 100% | 7.2 | ~10.2k | 23.5 | 31.2 |
 | 23 | Inkling-2-Small | IQ2_XXS-mix | Maya | RTX 5090 32 GB + 192 GB RAM | default (high), 60 min | 1 | **0.0%** | – | 0.0% | 0% | 42.7 | 41.4k | 16.3 | 31.1 |
 | 24 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh, 60 min | 1 | **0.0%** | – | 0.0% | 100% | 60.0 | ~76.9k | 21.4 | 31.0 |
 
@@ -63,7 +63,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 10 | 26.10 22:20 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | **100.0%** | n/a | 100.0 | 49.7 | 68.2k | 59.7k | 8.5k | **23.1** | 23 | 31.0 | 190.2 |
 | 11 | 27.11 22:01 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **95.7%** | n/a | 95.7 | 7.2 | 43.1k | 33.3k | 9.8k | **105.9** | 106 | 31.2 | 77.4 |
 | 12 | 27.11 20:37 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **95.7%** | n/a | 95.7 | 9.5 | 44.2k | 33.5k | 10.7k | **81.8** | 83 | 30.3 | 70.1 |
-| 13 | 07.12 20:19 | ernie-5.5-flash-preview-mxfp4-medium-SCENE | ? | llama.cpp | RTX 5090 32 GB + 192 GB RAM | medium | **95.7%** | n/a | 95.7 | 23.5 | 40.0k | 33.8k | 6.3k | **28.9** | 31 | 31.2 | 146.6 |
+| 13 | 07.12 20:19 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | medium | **95.7%** | n/a | 95.7 | 23.5 | 40.0k | 33.8k | 6.3k | **28.9** | 31 | 31.2 | 146.6 |
 | 14 | 04.12 02:12 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | low | **95.7%** | n/a | 95.7 | 24.3 | 34.7k | 28.1k | 6.7k | **24.2** | 24 | 30.9 | 179.8 |
 | 15 | 26.10 13:58 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB + 192 GB RAM | high | **95.7%** | n/a | 95.7 | 27.8 | 40.0k | 32.8k | 7.2k | **24.3** | 24 | 31.0 | 129.0 |
 | 16 | 03.11 11:07 | DeepSeek-V4.1-Flash | GSQ-RCO Coder IQ2_XXS | Strata | RTX 5090 32 GB + 192 GB RAM | high, 60 min | **95.7%** | n/a | 95.7 | 33.8 | 74.1k | 65.5k | 8.5k | **37.0** | 37 | 31.2 | 68.3 |
@@ -79,7 +79,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 26 | 03.11 17:51 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | **82.6%** | n/a | 82.6 | 55.2 | 56.5k | 46.7k | 9.9k | **17.2** | 18 | 31.0 | 191.0 |
 | 27 | 28.11 17:12 | Inkling-2-Mini | SQ-20 | Strata | RTX 5090 32 GB + 192 GB RAM | high (Strata config) | **20.0%** | n/a | 20.0 | 4.9 | 63.8k | 55.0k | 8.8k | **237.4** | 240 | 26.0 | 40.3 |
 | 28 | 27.11 21:09 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **0.0%** | n/a | 0.0 | 7.0 | 44.4k | 33.4k | 11.0k | **106.2** | 107 | 31.1 | 78.0 |
-| 29 | 07.12 20:42 | ernie-5.5-flash-preview-mxfp4-high-SCENE | ? | llama.cpp | RTX 5090 32 GB + 192 GB RAM | high | **0.0%** | n/a | 0.0 | 7.2 | ~10.2k | ~10.2k | ~0.0k | **23.6** | 25 | 31.2 | 142.3 |
+| 29 | 07.12 20:42 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | high | **0.0%** | n/a | 0.0 | 7.2 | ~10.2k | ~10.2k | ~0.0k | **23.6** | 25 | 31.2 | 142.3 |
 | 30 | 30.11 10:46 | Inkling-2-Small | IQ2_XXS-mix | Maya | RTX 5090 32 GB + 192 GB RAM | default (high), 60 min | **0.0%** | n/a | 0.0 | 42.7 | 41.4k | 32.7k | 8.7k | **16.3** | 16 | 31.1 | 160.6 |
 | 31 | 28.11 21:28 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh, 60 min | **0.0%** | n/a | 0.0 | 60.0 | ~76.9k | ~74.3k | ~2.7k | **21.4** | 21 | 31.0 | 155.2 |
 
@@ -99,7 +99,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 26.10 22:20 | DeepSeek-V4.1-Flash EXL3 2.9 bpw (Maya) / high, 60 min | 100 |
 | 27.11 22:01 | Ling-3.2-air Maya-L (Maya) / default (high) | 96 |
 | 27.11 20:37 | Ling-3.2-air Maya-L (Maya) / default (high) | 96 |
-| 07.12 20:19 | ernie-5.5-flash-preview-mxfp4-medium-SCENE ? (llama.cpp) / medium | 96 |
+| 07.12 20:19 | ERNIE-5.5-Flash MXFP4 (llama.cpp) / medium | 96 |
 | 04.12 02:12 | DeepSeek-V4.1-Flash EXL3 2.68 bpw (Maya) / low | 96 |
 | 26.10 13:58 | GLM-5.3-Flash GSQ-RCO 3.5-bit (Maya) / high | 96 |
 | 03.11 11:07 | DeepSeek-V4.1-Flash GSQ-RCO Coder IQ2_XXS (Strata) / high, 60 min | 96 |
@@ -115,7 +115,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 03.11 17:51 | DeepSeek-V4.1-Flash UD-IQ3_XXS (Maya) / high, 60 min | 83 |
 | 28.11 17:12 | Inkling-2-Mini SQ-20 (Strata) / high (Strata config) | 20 |
 | 27.11 21:09 | Ling-3.2-air Maya-L (Maya) / default (high) | 0 |
-| 07.12 20:42 | ernie-5.5-flash-preview-mxfp4-high-SCENE ? (llama.cpp) / high | 0 (none) |
+| 07.12 20:42 | ERNIE-5.5-Flash MXFP4 (llama.cpp) / high | 0 (none) |
 | 30.11 10:46 | Inkling-2-Small IQ2_XXS-mix (Maya) / default (high), 60 min | 0 |
 | 28.11 21:28 | Qwen3.8-Flash-Next NVFP4 GPTQ (Strata) / xhigh, 60 min | 0 (time) |
 
@@ -149,10 +149,12 @@ How the picture looks, 1-10 per part (from [ratings_scene.json](ratings_scene.js
 | 03.11 01:21 | DeepSeek-V4.1-Flash | UD-Q2_K_XL | Maya | high, 60 min | 96% | **5** | 6 | 5 | 4 | 5 | the island is almost white (blown out), palms pale; dark navy water with waves; the boat is under the island and hard to see |
 | 26.10 12:55 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | medium | 100% | **4** | 4 | 3 | 5 | 3 | a flat sand cone with tiny palms; dark blocky water; the boat is a thin sail on an almost invisible hull |
 | 03.11 17:51 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | high, 60 min | 83% | **4** | 3 | 5 | 3 | 4 | sand-coloured wavy plane instead of water, black sky with no horizon, dim lighting; green island with palms and a small boat (visible in the other shots); reads as a desert island at night |
+| 07.12 20:19 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | medium | 96% | **3** | 1 | 6 | 6 | 5 | no sea: the island stands on a flat sand-coloured plane under a grey sky; the palms, rocks and a small sailboat are clear, with soft shadows |
 | 26.10 11:37 | DeepSeek-V4.1-Flash | Maya-S | Maya | high | 87% | **3** | 0 | 7 | 6 | 6 | no ocean on screen: the water shader does not compile; the island itself is good (sand ring, rocks, palms) |
 | 28.11 17:12 | Inkling-2-Mini | SQ-20 | Strata | high (Strata config) | 20% | **1** | 1 | 1 | 1 | 1 | the page does not load: white frames |
 | 30.11 10:46 | Inkling-2-Small | IQ2_XXS-mix | Maya | default (high), 60 min | 0% | **1** | 1 | 1 | 1 | 1 | does not compile or load: white frames |
 | 27.11 21:09 | Ling-3.2-air | Maya-L | Maya | default (high) | 0% | **0** | 0 | 0 | 0 | 0 | does not compile or load: no picture |
+| 07.12 20:42 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | high | 0% | **0** | 0 | 0 | 0 | 0 | no answer: the model stopped while still thinking (10k tokens, no code) |
 | 28.11 21:28 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | xhigh, 60 min | 0% | **0** | 0 | 0 | 0 | 0 | no picture: the task hit the 60-minute limit |
 
 - **Avg tok/s (from time)** = all generated tokens ÷ total generation time of all tasks (including prompt processing and waiting for the first token). This is the real working speed.

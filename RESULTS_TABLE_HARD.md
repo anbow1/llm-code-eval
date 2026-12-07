@@ -31,7 +31,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 19 | Qwen3.8-27B | AP IQ3_S | llama.cpp | RTX 4080 16 GB | medium | 3 | **87.8%** | 83–94 | 87.8% | 6% | 17.8 | 67.4k | 63.9 | 15.4 |
 | 20 | GLM-5.3-Flash derisked | Maya-M | Maya | RTX 5090 32 GB | high | 4 | **86.5%** | 72–100 | 76.0% | 8% | 41.2 | ~57.5k | 23.4 | 31.2 |
 | 21 | GLM-5.3-Flash | EXL3 3.05 bpw | Maya | RTX 5090 32 GB | high | 7 | **86.0%** | 69–100 | 77.6% | 2% | 38.2 | ~45.4k | 19.9 | 31.2 |
-| 22 | ERNIE-5.5-Flash-MXFP4-basalt-low-HARD | ? | llama.cpp | RTX 5090 32 GB + 192 GB RAM | low | 1 | **85.7%** | – | 85.7% | 0% | 13.5 | 35.2k | 44.1 | 30.8 |
+| 22 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | low | 1 | **85.7%** | – | 85.7% | 0% | 13.5 | 35.2k | 44.1 | 30.8 |
 | 23 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_XXS | llama.cpp | RTX 5090 32 GB | medium | 1 | **84.9%** | – | 69.0% | 0% | 29.2 | 54.0k | 31.0 | 24.5 |
 | 24 | Qwen3.8-27B | EXL3 2.2 bpw | ExLlamaV3 | RTX 4080 16 GB | medium | 1 | **83.9%** | – | 83.9% | 0% | 15.3 | 75.0k | 82.8 | 14.1 |
 | 25 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | llama.cpp | RTX 5090 32 GB | low | 1 | **82.9%** | – | 66.3% | 17% | 57.3 | 120.1k | 35.1 | 30.8 |
@@ -94,7 +94,7 @@ Ranked by each setting's single best run (on a tie, the faster one). Compare wit
 | 19 | GLM-5.3-Flash | EXL3 4.05 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | **92.9%** | 23.10 21:22 | 25.5 | 25.9k | 17.1 | 92.9% |
 | 20 | Qwen3.8-27B | UD-Q6_K_M | llama.cpp | RTX 5090 32 GB | low | 1 | **88.5%** | 02.10 19:42 | 8.1 | 47.1k | 99.7 | 88.5% |
 | 21 | GLM-5.3-Flash | EXL3 3.10 bpw | Maya | RTX 5090 32 GB | high | 1 | **88.5%** | 18.10 22:42 | 39.5 | 53.1k | 22.5 | 88.5% |
-| 22 | ERNIE-5.5-Flash-MXFP4-basalt-low-HARD | ? | llama.cpp | RTX 5090 32 GB + 192 GB RAM | low | 1 | **85.7%** | 07.12 18:14 | 13.5 | 35.2k | 44.1 | 85.7% |
+| 22 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | low | 1 | **85.7%** | 07.12 18:14 | 13.5 | 35.2k | 44.1 | 85.7% |
 | 23 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_XXS | llama.cpp | RTX 5090 32 GB | medium | 1 | **84.9%** | 28.09 22:36 | 29.2 | 54.0k | 31.0 | 84.9% |
 | 24 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | low | 2 | **84.4%** | 28.09 22:04 | 26.5 | ~17.3k | 11.1 | 77.9% |
 | 25 | Qwen3.8-27B | EXL3 2.2 bpw | ExLlamaV3 | RTX 4080 16 GB | medium | 1 | **83.9%** | 16.10 11:11 | 15.3 | 75.0k | 82.9 | 83.9% |
@@ -152,7 +152,7 @@ Ranked by each setting's single best run (on a tie, the faster one). Compare wit
 | 39 | 06.10 19:15 | Qwen3.8-Flash-Next | UD-Q4_K_XL | Strata | RTX 5090 32 GB | medium | **86.5%** | 99.2 | 73.8 | 23.7 | 110.6k | 103.2k | 7.3k | **78.5** | 92 | 31.3 | 73.0 |
 | 40 | 27.09 10:42 | Qwen3.8-27B | AP IQ3_S | llama.cpp | RTX 4080 16 GB | medium | **86.1%** | 72.2 | 100.0 | 10.2 | 44.9k | 38.0k | 6.8k | **74.7** | 78 | 15.2 | 22.2 |
 | 41 | 18.10 22:09 | GLM-5.3-Flash | EXL3 3.05 bpw | Maya | RTX 5090 32 GB | high | **85.8%** | 77.8 | 93.7 | 20.8 | 28.2k | 20.9k | 7.2k | **22.8** | 23 | 30.8 | 109.6 |
-| 42 | 07.12 18:14 | ERNIE-5.5-Flash-MXFP4-basalt-low-HARD | ? | llama.cpp | RTX 5090 32 GB + 192 GB RAM | low | **85.7%** | 71.4 | 100.0 | 13.5 | 35.2k | 27.2k | 8.0k | **44.1** | 46 | 30.8 | 160.5 |
+| 42 | 07.12 18:14 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | low | **85.7%** | 71.4 | 100.0 | 13.5 | 35.2k | 27.2k | 8.0k | **44.1** | 46 | 30.8 | 160.5 |
 | 43 | 23.10 08:04 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB | high | **85.7%** | 71.4 | 100.0 | 50.1 | 60.0k | 53.2k | 6.8k | **20.1** | 20 | 30.8 | 113.6 |
 | 44 | 28.09 22:36 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_XXS | llama.cpp | RTX 5090 32 GB | medium | **84.9%** | 69.9 | 100.0 | 29.2 | 54.0k | 46.9k | 7.1k | **31.0** | 32 | 24.5 | 58.8 |
 | 45 | 28.09 22:04 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | low | **84.4%** | 99.2 | 69.6 | 26.5 | ~17.3k | ~11.8k | ~5.5k | **11.1** | 14 | 30.2 | 115.6 |
@@ -224,7 +224,7 @@ Ranked by each setting's single best run (on a tie, the faster one). Compare wit
 | 06.10 19:15 | Qwen3.8-Flash-Next UD-Q4_K_XL (Strata) / medium | 60 | 62 | 100 | 100 | 98 | 100 |
 | 27.09 10:42 | Qwen3.8-27B AP IQ3_S (llama.cpp) / medium | 100 | 100 | 100 | 100 | 100 | 17 |
 | 18.10 22:09 | GLM-5.3-Flash EXL3 3.05 bpw (Maya) / high | 100 | 92 | 89 | 100 | 100 | 33 |
-| 07.12 18:14 | ERNIE-5.5-Flash-MXFP4-basalt-low-HARD ? (llama.cpp) / low | 100 | 100 | 100 | 14 | 100 | 100 |
+| 07.12 18:14 | ERNIE-5.5-Flash MXFP4 (llama.cpp) / low | 100 | 100 | 100 | 14 | 100 | 100 |
 | 23.10 08:04 | GLM-5.3-Flash GSQ-RCO 3.5-bit (Maya) / high | 100 | 100 | 100 | 100 | 98 | 17 |
 | 28.09 22:36 | Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS (llama.cpp) / medium | 100 | 100 | 100 | 14 | 95 | 100 |
 | 28.09 22:04 | GLM-5.3-Flash EXL3 3.05 bpw (ExLlamaV3) / low | 100 | 20 | 89 | 100 | 98 | 100 |

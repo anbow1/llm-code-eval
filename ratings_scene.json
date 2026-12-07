@@ -263,5 +263,21 @@
     "boat": 6.5,
     "overall": 7,
     "note": "blue water with sun glints and wave ridges, a green island with a sand beach and palms, a white sailboat"
+  },
+  "20261207-201924_ernie-5.5-flash-preview-mxfp4-medium-SCENE": {
+    "water": 1,
+    "island": 6,
+    "light": 6,
+    "boat": 5,
+    "overall": 3,
+    "note": "no sea: the island stands on a flat sand-coloured plane under a grey sky; the palms, rocks and a small sailboat are clear, with soft shadows"
+  },
+  "20261207-204252_ernie-5.5-flash-preview-mxfp4-high-SCENE": {
+    "water": 0,
+    "island": 0,
+    "light": 0,
+    "boat": 0,
+    "overall": 0,
+    "note": "no answer: the model stopped while still thinking (10k tokens, no code)"
   }
 }
