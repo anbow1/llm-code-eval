@@ -31,17 +31,18 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 19 | Qwen3.8-27B | AP IQ3_S | llama.cpp | RTX 4080 16 GB | medium | 3 | **87.8%** | 83–94 | 87.8% | 6% | 17.8 | 67.4k | 63.9 | 15.4 |
 | 20 | GLM-5.3-Flash derisked | Maya-M | Maya | RTX 5090 32 GB | high | 4 | **86.5%** | 72–100 | 76.0% | 8% | 41.2 | ~57.5k | 23.4 | 31.2 |
 | 21 | GLM-5.3-Flash | EXL3 3.05 bpw | Maya | RTX 5090 32 GB | high | 7 | **86.0%** | 69–100 | 77.6% | 2% | 38.2 | ~45.4k | 19.9 | 31.2 |
-| 22 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_XXS | llama.cpp | RTX 5090 32 GB | medium | 1 | **84.9%** | – | 69.0% | 0% | 29.2 | 54.0k | 31.0 | 24.5 |
-| 23 | Qwen3.8-27B | EXL3 2.2 bpw | ExLlamaV3 | RTX 4080 16 GB | medium | 1 | **83.9%** | – | 83.9% | 0% | 15.3 | 75.0k | 82.8 | 14.1 |
-| 24 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | llama.cpp | RTX 5090 32 GB | low | 1 | **82.9%** | – | 66.3% | 17% | 57.3 | 120.1k | 35.1 | 30.8 |
-| 25 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | llama.cpp | RTX 5090 32 GB | high | 2 | **82.9%** | 83–83 | 74.6% | 17% | 91.3 | ~74.5k | 13.6 | 31.0 |
-| 26 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB | low | 1 | **81.1%** | – | 81.1% | 0% | 8.7 | 7.9k | 15.5 | 30.9 |
-| 27 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | high | 3 | **80.0%** | 76–82 | 68.9% | 17% | 95.7 | ~61.1k | 10.7 | 30.2 |
-| 28 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | llama.cpp | RTX 5090 32 GB | medium | 2 | **79.8%** | 77–83 | 54.8% | 17% | 90.0 | 184.8k | 34.3 | 31.0 |
-| 29 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | low | 2 | **77.9%** | 71–84 | 69.6% | 0% | 19.4 | ~13.2k | 11.6 | 30.2 |
-| 30 | Qwen3.8-27B | EXL3 6.0 bpw | ExLlamaV3 | RTX 5090 32 GB | medium | 1 | **77.8%** | – | 77.8% | 17% | 10.4 | ~67.6k | 110.4 | 26.9 |
-| 31 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | Strata | RTX 5090 32 GB | xhigh | 1 | **72.2%** | – | 16.7% | 17% | 25.3 | 233.2k | 154.8 | 30.0 |
-| 32 | Qwen3.8-27B | EXL3 3.0 bpw qv44 | ExLlamaV3 | RTX 4080 16 GB | medium | 1 | **66.7%** | – | 66.7% | 33% | 10.9 | ~53.9k | 83.2 | 15.5 |
+| 22 | ERNIE-5.5-Flash-MXFP4-basalt-low-HARD | ? | llama.cpp | RTX 5090 32 GB + 192 GB RAM | low | 1 | **85.7%** | – | 85.7% | 0% | 13.5 | 35.2k | 44.1 | 30.8 |
+| 23 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_XXS | llama.cpp | RTX 5090 32 GB | medium | 1 | **84.9%** | – | 69.0% | 0% | 29.2 | 54.0k | 31.0 | 24.5 |
+| 24 | Qwen3.8-27B | EXL3 2.2 bpw | ExLlamaV3 | RTX 4080 16 GB | medium | 1 | **83.9%** | – | 83.9% | 0% | 15.3 | 75.0k | 82.8 | 14.1 |
+| 25 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | llama.cpp | RTX 5090 32 GB | low | 1 | **82.9%** | – | 66.3% | 17% | 57.3 | 120.1k | 35.1 | 30.8 |
+| 26 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | llama.cpp | RTX 5090 32 GB | high | 2 | **82.9%** | 83–83 | 74.6% | 17% | 91.3 | ~74.5k | 13.6 | 31.0 |
+| 27 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB | low | 1 | **81.1%** | – | 81.1% | 0% | 8.7 | 7.9k | 15.5 | 30.9 |
+| 28 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | high | 3 | **80.0%** | 76–82 | 68.9% | 17% | 95.7 | ~61.1k | 10.7 | 30.2 |
+| 29 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | llama.cpp | RTX 5090 32 GB | medium | 2 | **79.8%** | 77–83 | 54.8% | 17% | 90.0 | 184.8k | 34.3 | 31.0 |
+| 30 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | low | 2 | **77.9%** | 71–84 | 69.6% | 0% | 19.4 | ~13.2k | 11.6 | 30.2 |
+| 31 | Qwen3.8-27B | EXL3 6.0 bpw | ExLlamaV3 | RTX 5090 32 GB | medium | 1 | **77.8%** | – | 77.8% | 17% | 10.4 | ~67.6k | 110.4 | 26.9 |
+| 32 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | Strata | RTX 5090 32 GB | xhigh | 1 | **72.2%** | – | 16.7% | 17% | 25.3 | 233.2k | 154.8 | 30.0 |
+| 33 | Qwen3.8-27B | EXL3 3.0 bpw qv44 | ExLlamaV3 | RTX 4080 16 GB | medium | 1 | **66.7%** | – | 66.7% | 33% | 10.9 | ~53.9k | 83.2 | 15.5 |
 
 ## Stability (settings run 2+ times)
 
@@ -93,17 +94,18 @@ Ranked by each setting's single best run (on a tie, the faster one). Compare wit
 | 19 | GLM-5.3-Flash | EXL3 4.05 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | **92.9%** | 23.10 21:22 | 25.5 | 25.9k | 17.1 | 92.9% |
 | 20 | Qwen3.8-27B | UD-Q6_K_M | llama.cpp | RTX 5090 32 GB | low | 1 | **88.5%** | 02.10 19:42 | 8.1 | 47.1k | 99.7 | 88.5% |
 | 21 | GLM-5.3-Flash | EXL3 3.10 bpw | Maya | RTX 5090 32 GB | high | 1 | **88.5%** | 18.10 22:42 | 39.5 | 53.1k | 22.5 | 88.5% |
-| 22 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_XXS | llama.cpp | RTX 5090 32 GB | medium | 1 | **84.9%** | 28.09 22:36 | 29.2 | 54.0k | 31.0 | 84.9% |
-| 23 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | low | 2 | **84.4%** | 28.09 22:04 | 26.5 | ~17.3k | 11.1 | 77.9% |
-| 24 | Qwen3.8-27B | EXL3 2.2 bpw | ExLlamaV3 | RTX 4080 16 GB | medium | 1 | **83.9%** | 16.10 11:11 | 15.3 | 75.0k | 82.9 | 83.9% |
-| 25 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | llama.cpp | RTX 5090 32 GB | low | 1 | **82.9%** | 29.09 21:25 | 57.3 | 120.1k | 35.0 | 82.9% |
-| 26 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | llama.cpp | RTX 5090 32 GB | medium | 2 | **82.9%** | 29.09 22:23 | 62.6 | 132.1k | 35.3 | 79.8% |
-| 27 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | llama.cpp | RTX 5090 32 GB | high | 2 | **82.9%** | 02.10 23:08 | 84.4 | ~68.9k | 13.6 | 82.9% |
-| 28 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | high | 3 | **82.1%** | 28.09 18:25 | 115.5 | ~73.6k | 10.6 | 80.0% |
-| 29 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB | low | 1 | **81.1%** | 09.10 13:41 | 8.7 | 7.9k | 15.4 | 81.1% |
-| 30 | Qwen3.8-27B | EXL3 6.0 bpw | ExLlamaV3 | RTX 5090 32 GB | medium | 1 | **77.8%** | 29.09 07:25 | 10.4 | ~67.6k | 110.5 | 77.8% |
-| 31 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | Strata | RTX 5090 32 GB | xhigh | 1 | **72.2%** | 13.10 23:43 | 25.3 | 233.2k | 154.7 | 72.2% |
-| 32 | Qwen3.8-27B | EXL3 3.0 bpw qv44 | ExLlamaV3 | RTX 4080 16 GB | medium | 1 | **66.7%** | 27.09 10:18 | 10.9 | ~53.9k | 83.4 | 66.7% |
+| 22 | ERNIE-5.5-Flash-MXFP4-basalt-low-HARD | ? | llama.cpp | RTX 5090 32 GB + 192 GB RAM | low | 1 | **85.7%** | 07.12 18:14 | 13.5 | 35.2k | 44.1 | 85.7% |
+| 23 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_XXS | llama.cpp | RTX 5090 32 GB | medium | 1 | **84.9%** | 28.09 22:36 | 29.2 | 54.0k | 31.0 | 84.9% |
+| 24 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | low | 2 | **84.4%** | 28.09 22:04 | 26.5 | ~17.3k | 11.1 | 77.9% |
+| 25 | Qwen3.8-27B | EXL3 2.2 bpw | ExLlamaV3 | RTX 4080 16 GB | medium | 1 | **83.9%** | 16.10 11:11 | 15.3 | 75.0k | 82.9 | 83.9% |
+| 26 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | llama.cpp | RTX 5090 32 GB | low | 1 | **82.9%** | 29.09 21:25 | 57.3 | 120.1k | 35.0 | 82.9% |
+| 27 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | llama.cpp | RTX 5090 32 GB | medium | 2 | **82.9%** | 29.09 22:23 | 62.6 | 132.1k | 35.3 | 79.8% |
+| 28 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | llama.cpp | RTX 5090 32 GB | high | 2 | **82.9%** | 02.10 23:08 | 84.4 | ~68.9k | 13.6 | 82.9% |
+| 29 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | high | 3 | **82.1%** | 28.09 18:25 | 115.5 | ~73.6k | 10.6 | 80.0% |
+| 30 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB | low | 1 | **81.1%** | 09.10 13:41 | 8.7 | 7.9k | 15.4 | 81.1% |
+| 31 | Qwen3.8-27B | EXL3 6.0 bpw | ExLlamaV3 | RTX 5090 32 GB | medium | 1 | **77.8%** | 29.09 07:25 | 10.4 | ~67.6k | 110.5 | 77.8% |
+| 32 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | Strata | RTX 5090 32 GB | xhigh | 1 | **72.2%** | 13.10 23:43 | 25.3 | 233.2k | 154.7 | 72.2% |
+| 33 | Qwen3.8-27B | EXL3 3.0 bpw qv44 | ExLlamaV3 | RTX 4080 16 GB | medium | 1 | **66.7%** | 27.09 10:18 | 10.9 | ~53.9k | 83.4 | 66.7% |
 
 ## Every run
 
@@ -150,31 +152,32 @@ Ranked by each setting's single best run (on a tie, the faster one). Compare wit
 | 39 | 06.10 19:15 | Qwen3.8-Flash-Next | UD-Q4_K_XL | Strata | RTX 5090 32 GB | medium | **86.5%** | 99.2 | 73.8 | 23.7 | 110.6k | 103.2k | 7.3k | **78.5** | 92 | 31.3 | 73.0 |
 | 40 | 27.09 10:42 | Qwen3.8-27B | AP IQ3_S | llama.cpp | RTX 4080 16 GB | medium | **86.1%** | 72.2 | 100.0 | 10.2 | 44.9k | 38.0k | 6.8k | **74.7** | 78 | 15.2 | 22.2 |
 | 41 | 18.10 22:09 | GLM-5.3-Flash | EXL3 3.05 bpw | Maya | RTX 5090 32 GB | high | **85.8%** | 77.8 | 93.7 | 20.8 | 28.2k | 20.9k | 7.2k | **22.8** | 23 | 30.8 | 109.6 |
-| 42 | 23.10 08:04 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB | high | **85.7%** | 71.4 | 100.0 | 50.1 | 60.0k | 53.2k | 6.8k | **20.1** | 20 | 30.8 | 113.6 |
-| 43 | 28.09 22:36 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_XXS | llama.cpp | RTX 5090 32 GB | medium | **84.9%** | 69.9 | 100.0 | 29.2 | 54.0k | 46.9k | 7.1k | **31.0** | 32 | 24.5 | 58.8 |
-| 44 | 28.09 22:04 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | low | **84.4%** | 99.2 | 69.6 | 26.5 | ~17.3k | ~11.8k | ~5.5k | **11.1** | 14 | 30.2 | 115.6 |
-| 45 | 16.10 11:11 | Qwen3.8-27B | EXL3 2.2 bpw | ExLlamaV3 | RTX 4080 16 GB | medium | **83.9%** | 71.4 | 96.3 | 15.3 | 75.0k | 68.0k | 7.0k | **82.9** | 87 | 14.1 | 14.8 |
-| 46 | 11.10 12:16 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB | high | **83.3%** | 66.7 | 100.0 | 19.6 | ~22.7k | ~16.2k | ~6.5k | **19.4** | 20 | 31.1 | 114.4 |
-| 47 | 27.09 09:14 | Qwen3.8-27B | AP IQ3_S | llama.cpp | RTX 4080 16 GB | medium | **83.3%** | 66.7 | 100.0 | 29.4 | 97.9k | 91.1k | 6.9k | **55.8** | 73 | 15.4 | 21.2 |
-| 48 | 29.09 21:25 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | llama.cpp | RTX 5090 32 GB | low | **82.9%** | 65.9 | 100.0 | 57.3 | 120.1k | 113.3k | 6.9k | **35.0** | 37 | 30.8 | 74.5 |
-| 49 | 29.09 22:23 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | llama.cpp | RTX 5090 32 GB | medium | **82.9%** | 65.9 | 100.0 | 62.6 | 132.1k | 125.6k | 6.5k | **35.3** | 37 | 30.8 | 77.3 |
-| 50 | 02.10 23:08 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | llama.cpp | RTX 5090 32 GB | high | **82.9%** | 65.9 | 100.0 | 84.4 | ~68.9k | ~62.5k | ~6.4k | **13.6** | 14 | 29.8 | 127.0 |
-| 51 | 30.09 06:40 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | llama.cpp | RTX 5090 32 GB | high | **82.9%** | 65.9 | 100.0 | 98.3 | ~80.2k | ~74.0k | ~6.1k | **13.6** | 14 | 31.0 | 127.0 |
-| 52 | 28.09 18:25 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | high | **82.1%** | 66.7 | 97.4 | 115.5 | ~73.6k | ~66.1k | ~7.5k | **10.6** | 12 | 26.9 | 122.0 |
-| 53 | 28.09 20:34 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | high | **81.7%** | 65.9 | 97.4 | 89.7 | ~58.1k | ~52.2k | ~5.9k | **10.8** | 12 | 30.2 | 115.0 |
-| 54 | 09.10 13:41 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB | low | **81.1%** | 69.9 | 92.3 | 8.7 | 7.9k | 2.4k | 5.5k | **15.4** | 17 | 30.9 | 118.2 |
-| 55 | 14.10 18:10 | GLM-5.3-Flash | EXL3 3.10 bpw | ExLlamaV3 | RTX 5090 32 GB | high | **81.0%** | 62.0 | 100.0 | 78.4 | ~65.9k | ~59.9k | ~6.0k | **14.0** | 14 | 30.0 | 108.6 |
-| 56 | 05.10 23:18 | Qwen3.8-Flash-Next | UD-Q4_K_XL | llama.cpp | RTX 5090 32 GB | medium | **79.3%** | 71.4 | 87.2 | 16.4 | 35.1k | 28.0k | 7.1k | **36.1** | 39 | 30.4 | 95.0 |
-| 57 | 13.10 19:24 | GLM-5.3-Flash | EXL3 3.05 bpw | Maya | RTX 5090 32 GB | high | **78.4%** | 74.7 | 82.1 | 45.1 | 52.0k | 45.2k | 6.8k | **19.3** | 19 | 31.1 | 112.6 |
-| 58 | 29.09 07:25 | Qwen3.8-27B | EXL3 6.0 bpw | ExLlamaV3 | RTX 5090 32 GB | medium | **77.8%** | 66.7 | 88.9 | 10.4 | ~67.6k | ~61.1k | ~6.5k | **110.5** | 128 | 26.9 | 19.1 |
-| 59 | 14.10 21:34 | GLM-5.3-Flash derisked | Maya-M | Maya | RTX 5090 32 GB | high | **77.4%** | 54.8 | 100.0 | 69.1 | ~99.8k | ~42.6k | ~57.3k | **24.1** | 25 | 31.1 | 100.0 |
-| 60 | 30.09 00:28 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | llama.cpp | RTX 5090 32 GB | medium | **76.7%** | 66.7 | 86.7 | 117.3 | 237.4k | 229.8k | 7.6k | **33.8** | 36 | 31.0 | 79.6 |
-| 61 | 02.10 21:41 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | high | **76.2%** | 52.4 | 100.0 | 81.8 | ~51.7k | ~46.4k | ~5.3k | **10.6** | 13 | 30.2 | 116.4 |
-| 62 | 11.10 17:26 | GLM-5.3-Flash derisked | Maya-M | Maya | RTX 5090 32 GB | high | **72.3%** | 57.4 | 87.2 | 20.8 | ~26.6k | ~18.8k | ~7.8k | **21.5** | 22 | 31.2 | 102.0 |
-| 63 | 13.10 23:43 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | Strata | RTX 5090 32 GB | xhigh | **72.2%** | 44.4 | 100.0 | 25.3 | 233.2k | 225.5k | 7.6k | **154.7** | 157 | 30.0 | 67.5 |
-| 64 | 29.09 18:22 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | low | **71.4%** | 55.6 | 87.2 | 12.4 | 9.0k | 2.9k | 6.1k | **12.6** | 14 | 30.2 | 114.0 |
-| 65 | 13.10 20:09 | GLM-5.3-Flash | EXL3 3.05 bpw | Maya | RTX 5090 32 GB | high | **69.4%** | 38.9 | 100.0 | 48.4 | ~50.3k | ~43.1k | ~7.2k | **17.4** | 17 | 31.1 | 111.7 |
-| 66 | 27.09 10:18 | Qwen3.8-27B | EXL3 3.0 bpw qv44 | ExLlamaV3 | RTX 4080 16 GB | medium | **66.7%** | 33.3 | 100.0 | 10.9 | ~53.9k | ~49.6k | ~4.3k | **83.4** | 88 | 15.5 | 14.7 |
+| 42 | 07.12 18:14 | ERNIE-5.5-Flash-MXFP4-basalt-low-HARD | ? | llama.cpp | RTX 5090 32 GB + 192 GB RAM | low | **85.7%** | 71.4 | 100.0 | 13.5 | 35.2k | 27.2k | 8.0k | **44.1** | 46 | 30.8 | 160.5 |
+| 43 | 23.10 08:04 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB | high | **85.7%** | 71.4 | 100.0 | 50.1 | 60.0k | 53.2k | 6.8k | **20.1** | 20 | 30.8 | 113.6 |
+| 44 | 28.09 22:36 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_XXS | llama.cpp | RTX 5090 32 GB | medium | **84.9%** | 69.9 | 100.0 | 29.2 | 54.0k | 46.9k | 7.1k | **31.0** | 32 | 24.5 | 58.8 |
+| 45 | 28.09 22:04 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | low | **84.4%** | 99.2 | 69.6 | 26.5 | ~17.3k | ~11.8k | ~5.5k | **11.1** | 14 | 30.2 | 115.6 |
+| 46 | 16.10 11:11 | Qwen3.8-27B | EXL3 2.2 bpw | ExLlamaV3 | RTX 4080 16 GB | medium | **83.9%** | 71.4 | 96.3 | 15.3 | 75.0k | 68.0k | 7.0k | **82.9** | 87 | 14.1 | 14.8 |
+| 47 | 11.10 12:16 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB | high | **83.3%** | 66.7 | 100.0 | 19.6 | ~22.7k | ~16.2k | ~6.5k | **19.4** | 20 | 31.1 | 114.4 |
+| 48 | 27.09 09:14 | Qwen3.8-27B | AP IQ3_S | llama.cpp | RTX 4080 16 GB | medium | **83.3%** | 66.7 | 100.0 | 29.4 | 97.9k | 91.1k | 6.9k | **55.8** | 73 | 15.4 | 21.2 |
+| 49 | 29.09 21:25 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | llama.cpp | RTX 5090 32 GB | low | **82.9%** | 65.9 | 100.0 | 57.3 | 120.1k | 113.3k | 6.9k | **35.0** | 37 | 30.8 | 74.5 |
+| 50 | 29.09 22:23 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | llama.cpp | RTX 5090 32 GB | medium | **82.9%** | 65.9 | 100.0 | 62.6 | 132.1k | 125.6k | 6.5k | **35.3** | 37 | 30.8 | 77.3 |
+| 51 | 02.10 23:08 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | llama.cpp | RTX 5090 32 GB | high | **82.9%** | 65.9 | 100.0 | 84.4 | ~68.9k | ~62.5k | ~6.4k | **13.6** | 14 | 29.8 | 127.0 |
+| 52 | 30.09 06:40 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | llama.cpp | RTX 5090 32 GB | high | **82.9%** | 65.9 | 100.0 | 98.3 | ~80.2k | ~74.0k | ~6.1k | **13.6** | 14 | 31.0 | 127.0 |
+| 53 | 28.09 18:25 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | high | **82.1%** | 66.7 | 97.4 | 115.5 | ~73.6k | ~66.1k | ~7.5k | **10.6** | 12 | 26.9 | 122.0 |
+| 54 | 28.09 20:34 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | high | **81.7%** | 65.9 | 97.4 | 89.7 | ~58.1k | ~52.2k | ~5.9k | **10.8** | 12 | 30.2 | 115.0 |
+| 55 | 09.10 13:41 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB | low | **81.1%** | 69.9 | 92.3 | 8.7 | 7.9k | 2.4k | 5.5k | **15.4** | 17 | 30.9 | 118.2 |
+| 56 | 14.10 18:10 | GLM-5.3-Flash | EXL3 3.10 bpw | ExLlamaV3 | RTX 5090 32 GB | high | **81.0%** | 62.0 | 100.0 | 78.4 | ~65.9k | ~59.9k | ~6.0k | **14.0** | 14 | 30.0 | 108.6 |
+| 57 | 05.10 23:18 | Qwen3.8-Flash-Next | UD-Q4_K_XL | llama.cpp | RTX 5090 32 GB | medium | **79.3%** | 71.4 | 87.2 | 16.4 | 35.1k | 28.0k | 7.1k | **36.1** | 39 | 30.4 | 95.0 |
+| 58 | 13.10 19:24 | GLM-5.3-Flash | EXL3 3.05 bpw | Maya | RTX 5090 32 GB | high | **78.4%** | 74.7 | 82.1 | 45.1 | 52.0k | 45.2k | 6.8k | **19.3** | 19 | 31.1 | 112.6 |
+| 59 | 29.09 07:25 | Qwen3.8-27B | EXL3 6.0 bpw | ExLlamaV3 | RTX 5090 32 GB | medium | **77.8%** | 66.7 | 88.9 | 10.4 | ~67.6k | ~61.1k | ~6.5k | **110.5** | 128 | 26.9 | 19.1 |
+| 60 | 14.10 21:34 | GLM-5.3-Flash derisked | Maya-M | Maya | RTX 5090 32 GB | high | **77.4%** | 54.8 | 100.0 | 69.1 | ~99.8k | ~42.6k | ~57.3k | **24.1** | 25 | 31.1 | 100.0 |
+| 61 | 30.09 00:28 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | llama.cpp | RTX 5090 32 GB | medium | **76.7%** | 66.7 | 86.7 | 117.3 | 237.4k | 229.8k | 7.6k | **33.8** | 36 | 31.0 | 79.6 |
+| 62 | 02.10 21:41 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | high | **76.2%** | 52.4 | 100.0 | 81.8 | ~51.7k | ~46.4k | ~5.3k | **10.6** | 13 | 30.2 | 116.4 |
+| 63 | 11.10 17:26 | GLM-5.3-Flash derisked | Maya-M | Maya | RTX 5090 32 GB | high | **72.3%** | 57.4 | 87.2 | 20.8 | ~26.6k | ~18.8k | ~7.8k | **21.5** | 22 | 31.2 | 102.0 |
+| 64 | 13.10 23:43 | Qwen3.8-Flash-Next | GSQ-RCO IQ3_S | Strata | RTX 5090 32 GB | xhigh | **72.2%** | 44.4 | 100.0 | 25.3 | 233.2k | 225.5k | 7.6k | **154.7** | 157 | 30.0 | 67.5 |
+| 65 | 29.09 18:22 | GLM-5.3-Flash | EXL3 3.05 bpw | ExLlamaV3 | RTX 5090 32 GB | low | **71.4%** | 55.6 | 87.2 | 12.4 | 9.0k | 2.9k | 6.1k | **12.6** | 14 | 30.2 | 114.0 |
+| 66 | 13.10 20:09 | GLM-5.3-Flash | EXL3 3.05 bpw | Maya | RTX 5090 32 GB | high | **69.4%** | 38.9 | 100.0 | 48.4 | ~50.3k | ~43.1k | ~7.2k | **17.4** | 17 | 31.1 | 111.7 |
+| 67 | 27.09 10:18 | Qwen3.8-27B | EXL3 3.0 bpw qv44 | ExLlamaV3 | RTX 4080 16 GB | medium | **66.7%** | 33.3 | 100.0 | 10.9 | ~53.9k | ~49.6k | ~4.3k | **83.4** | 88 | 15.5 | 14.7 |
 
 ## Score per task (%)
 
@@ -221,6 +224,7 @@ Ranked by each setting's single best run (on a tie, the faster one). Compare wit
 | 06.10 19:15 | Qwen3.8-Flash-Next UD-Q4_K_XL (Strata) / medium | 60 | 62 | 100 | 100 | 98 | 100 |
 | 27.09 10:42 | Qwen3.8-27B AP IQ3_S (llama.cpp) / medium | 100 | 100 | 100 | 100 | 100 | 17 |
 | 18.10 22:09 | GLM-5.3-Flash EXL3 3.05 bpw (Maya) / high | 100 | 92 | 89 | 100 | 100 | 33 |
+| 07.12 18:14 | ERNIE-5.5-Flash-MXFP4-basalt-low-HARD ? (llama.cpp) / low | 100 | 100 | 100 | 14 | 100 | 100 |
 | 23.10 08:04 | GLM-5.3-Flash GSQ-RCO 3.5-bit (Maya) / high | 100 | 100 | 100 | 100 | 98 | 17 |
 | 28.09 22:36 | Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS (llama.cpp) / medium | 100 | 100 | 100 | 14 | 95 | 100 |
 | 28.09 22:04 | GLM-5.3-Flash EXL3 3.05 bpw (ExLlamaV3) / low | 100 | 20 | 89 | 100 | 98 | 100 |
