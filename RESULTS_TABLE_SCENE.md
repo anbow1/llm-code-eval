@@ -31,9 +31,8 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 19 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | 2 | **89.2%** | 83–96 | 0.0% | 0% | 50.7 | 53.6k | 17.8 | 31.0 |
 | 20 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | 3 | **63.8%** | 0–96 | 0.0% | 33% | 7.9 | 43.9k | 96.3 | 31.2 |
 | 21 | Inkling-2-Mini | SQ-20 | Strata | RTX 5090 32 GB + 192 GB RAM | high (Strata config) | 1 | **20.0%** | – | 0.0% | 0% | 4.9 | 63.8k | 236.3 | 26.0 |
-| 22 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | high | 1 | **0.0%** | – | 0.0% | 100% | 7.2 | ~10.2k | 23.5 | 31.2 |
-| 23 | Inkling-2-Small | IQ2_XXS-mix | Maya | RTX 5090 32 GB + 192 GB RAM | default (high), 60 min | 1 | **0.0%** | – | 0.0% | 0% | 42.7 | 41.4k | 16.3 | 31.1 |
-| 24 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh, 60 min | 1 | **0.0%** | – | 0.0% | 100% | 60.0 | ~76.9k | 21.4 | 31.0 |
+| 22 | Inkling-2-Small | IQ2_XXS-mix | Maya | RTX 5090 32 GB + 192 GB RAM | default (high), 60 min | 1 | **0.0%** | – | 0.0% | 0% | 42.7 | 41.4k | 16.3 | 31.1 |
+| 23 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh, 60 min | 1 | **0.0%** | – | 0.0% | 100% | 60.0 | ~76.9k | 21.4 | 31.0 |
 
 ## Stability (settings run 2+ times)
 
@@ -79,9 +78,8 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 26 | 03.11 17:51 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | **82.6%** | n/a | 82.6 | 55.2 | 56.5k | 46.7k | 9.9k | **17.2** | 18 | 31.0 | 191.0 |
 | 27 | 28.11 17:12 | Inkling-2-Mini | SQ-20 | Strata | RTX 5090 32 GB + 192 GB RAM | high (Strata config) | **20.0%** | n/a | 20.0 | 4.9 | 63.8k | 55.0k | 8.8k | **237.4** | 240 | 26.0 | 40.3 |
 | 28 | 27.11 21:09 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **0.0%** | n/a | 0.0 | 7.0 | 44.4k | 33.4k | 11.0k | **106.2** | 107 | 31.1 | 78.0 |
-| 29 | 07.12 20:42 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | high | **0.0%** | n/a | 0.0 | 7.2 | ~10.2k | ~10.2k | ~0.0k | **23.6** | 25 | 31.2 | 142.3 |
-| 30 | 30.11 10:46 | Inkling-2-Small | IQ2_XXS-mix | Maya | RTX 5090 32 GB + 192 GB RAM | default (high), 60 min | **0.0%** | n/a | 0.0 | 42.7 | 41.4k | 32.7k | 8.7k | **16.3** | 16 | 31.1 | 160.6 |
-| 31 | 28.11 21:28 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh, 60 min | **0.0%** | n/a | 0.0 | 60.0 | ~76.9k | ~74.3k | ~2.7k | **21.4** | 21 | 31.0 | 155.2 |
+| 29 | 30.11 10:46 | Inkling-2-Small | IQ2_XXS-mix | Maya | RTX 5090 32 GB + 192 GB RAM | default (high), 60 min | **0.0%** | n/a | 0.0 | 42.7 | 41.4k | 32.7k | 8.7k | **16.3** | 16 | 31.1 | 160.6 |
+| 30 | 28.11 21:28 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh, 60 min | **0.0%** | n/a | 0.0 | 60.0 | ~76.9k | ~74.3k | ~2.7k | **21.4** | 21 | 31.0 | 155.2 |
 
 ## Score per task (%)
 
@@ -115,7 +113,6 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 03.11 17:51 | DeepSeek-V4.1-Flash UD-IQ3_XXS (Maya) / high, 60 min | 83 |
 | 28.11 17:12 | Inkling-2-Mini SQ-20 (Strata) / high (Strata config) | 20 |
 | 27.11 21:09 | Ling-3.2-air Maya-L (Maya) / default (high) | 0 |
-| 07.12 20:42 | ERNIE-5.5-Flash MXFP4 (llama.cpp) / high | 0 (none) |
 | 30.11 10:46 | Inkling-2-Small IQ2_XXS-mix (Maya) / default (high), 60 min | 0 |
 | 28.11 21:28 | Qwen3.8-Flash-Next NVFP4 GPTQ (Strata) / xhigh, 60 min | 0 (time) |
 
@@ -154,7 +151,6 @@ How the picture looks, 1-10 per part (from [ratings_scene.json](ratings_scene.js
 | 28.11 17:12 | Inkling-2-Mini | SQ-20 | Strata | high (Strata config) | 20% | **1** | 1 | 1 | 1 | 1 | the page does not load: white frames |
 | 30.11 10:46 | Inkling-2-Small | IQ2_XXS-mix | Maya | default (high), 60 min | 0% | **1** | 1 | 1 | 1 | 1 | does not compile or load: white frames |
 | 27.11 21:09 | Ling-3.2-air | Maya-L | Maya | default (high) | 0% | **0** | 0 | 0 | 0 | 0 | does not compile or load: no picture |
-| 07.12 20:42 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | high | 0% | **0** | 0 | 0 | 0 | 0 | no answer: the model stopped while still thinking (10k tokens, no code) |
 | 28.11 21:28 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | xhigh, 60 min | 0% | **0** | 0 | 0 | 0 | 0 | no picture: the task hit the 60-minute limit |
 
 - **Avg tok/s (from time)** = all generated tokens ÷ total generation time of all tasks (including prompt processing and waiting for the first token). This is the real working speed.

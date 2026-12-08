@@ -1,0 +1,1 @@
+We need respond with single ts code block only. Need create complete TypeScript file. Need
