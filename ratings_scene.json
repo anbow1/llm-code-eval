@@ -279,5 +279,21 @@
     "boat": 0,
     "overall": 0,
     "note": "no answer: the model stopped while still thinking (10k tokens, no code)"
+  },
+  "20261208-224100_DeepSeek-V4.1-Flash-1017-exl3-2.25bpw-turboderp-maya-low-SCENE": {
+    "water": 7,
+    "island": 5,
+    "light": 5,
+    "boat": 6,
+    "overall": 6.5,
+    "note": "blue waves with foam, a very dark island with palms, a small sailboat; the island is low-lit and the sky white"
+  },
+  "20261208-230804_DeepSeek-V4.1-Flash-1017-exl3-2.25bpw-turboderp-maya-high-SCENE": {
+    "water": 7,
+    "island": 6,
+    "light": 6.5,
+    "boat": 6,
+    "overall": 6.5,
+    "note": "blue waves, a dark green island with palms and a sun above; the island is brighter than at low, the boat small"
   }
 }

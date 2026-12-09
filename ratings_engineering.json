@@ -209,5 +209,17 @@
     "watch_note": "complete train and escapement, labelled (barrel, centre, third, fourth, escape wheel, pallet fork, balance); pale plate, the movement is small in the frame and the parts simple",
     "rocket": 8,
     "rocket_note": "pad, tower, rocket and flame readable at 1 s, 2 s and 4 s; above 100 km the Earth's limb and stars with the rocket and its flame"
+  },
+  "20261208-193556_DeepSeek-V4.1-Flash-1017-exl3-2.25bpw-turboderp-maya-low-ENG": {
+    "watch": 6.5,
+    "watch_note": "clean movement with labelled wheels and hairspring; the plate is flat gold and the lighting is flat",
+    "rocket": 3,
+    "rocket_note": "rocket barely visible: overexposed white frames at liftoff, hidden at 2 s and 4 s, only a thin line at 100 km"
+  },
+  "20261208-210430_DeepSeek-V4.1-Flash-1017-exl3-2.25bpw-turboderp-maya-high-ENG": {
+    "watch": 7,
+    "watch_note": "exploded view with labelled escape wheel, pallet fork, balance, fourth and third wheels; the gold plate and blued hairspring read clearly",
+    "rocket": 2,
+    "rocket_note": "tower readable at 1 s, the rocket is hard to see at 2 s and 4 s, and at 100 km only stars and no rocket"
   }
 }
