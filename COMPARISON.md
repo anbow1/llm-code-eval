@@ -63,34 +63,38 @@ Base has no by-eye ratings. Rows exist only for families that ran the base suite
 | ERNIE | MXFP4 | llama.cpp | low | 2 | 86.1 | 2,850 | (base) | 79.2 | 43.5 |
 | ERNIE | MXFP4 | llama.cpp | medium | 1 | 100.0 | 4,468 | +57 % | 83.9 | 37.7 |
 
-## C. Balance of quality and speed (ranking)
+## C. Balance of quality and speed, all models with graphics tests
 
-Quality Q = mean of the automatic score and the by-eye score (x10) on the graphics tests. Speed = real minutes per task (run minutes / tasks, includes thinking and serving). Balance = 0.5 x normalised Q + 0.5 x normalised speed, across all rows. Pareto = no other row is both better in Q and faster. Rows with one run are noisy.
+Weights: **2/3 quality, 1/3 time**. Quality Q = mean of the automatic score and the by-eye score (x10) on the graphics tests. Time = real minutes per task (run minutes / tasks). Balance = 2/3 x normalised Q + 1/3 x normalised speed, across all rows. Pareto = no other row is both better in Q and faster. Qwen3.8-27B has no graphics runs, so it is not ranked. Rows with one run are noisy.
 
-| # | Family | Quantization | Backend | Thinking | Runs | Q | Min/task | Balance | Pareto |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | Qwen4 | UD-Q4_K_XL | Strata | medium | 4 | 71.8 | 3.6 | 0.91 | yes |
-| 2 | Inkling | Maya-L | Maya | high | 2 | 75.5 | 5.7 | 0.75 | yes |
-| 3 | Qwen4 | UD-Q4_K_XL | Strata | xhigh | 4 | 75.3 | 5.8 | 0.74 |  |
-| 4 | DeepSeek | GSQ-RCO Coder IQ2_XXS | Strata | high | 1 | 85.3 | 33.8 | 0.53 | yes |
-| 5 | DeepSeek | EXL3 2.9 bpw | Maya | low | 1 | 82.5 | 28.0 | 0.52 | yes |
-| 6 | DeepSeek | EXL3 2.9 bpw | Maya | max | 2 | 81.3 | 58.1 | 0.48 |  |
-| 7 | ERNIE | MXFP4 | llama.cpp | medium | 2 | 74.5 | 27.4 | 0.47 |  |
-| 8 | DeepSeek | EXL3 2.25 bpw | Maya | low | 2 | 77.5 | 38.6 | 0.47 |  |
-| 9 | DeepSeek | Maya-S | Maya | max | 2 | 79.4 | 55.6 | 0.47 |  |
-| 10 | DeepSeek | EXL3 2.68 bpw | Maya | high | 6 | 78.8 | 51.7 | 0.47 |  |
-| 11 | DeepSeek | Maya-S | Maya | high | 5 | 76.7 | 49.0 | 0.46 |  |
-| 12 | DeepSeek | GSQ-RCO IQ2_XS | Strata | high | 2 | 73.5 | 32.6 | 0.46 |  |
-| 13 | DeepSeek | Maya-XS | Maya | high | 2 | 73.6 | 33.8 | 0.45 |  |
-| 14 | DeepSeek | EXL3 2.25 bpw | Maya | high | 2 | 75.1 | 43.5 | 0.45 |  |
-| 15 | DeepSeek | UD-Q2_K_XL | Maya | high | 2 | 75.8 | 53.6 | 0.45 |  |
-| 16 | Inkling | SQ-20 | Strata | high | 2 | 46.4 | 8.6 | 0.45 |  |
-| 17 | DeepSeek | EXL3 2.9 bpw | Maya | high | 5 | 74.7 | 55.8 | 0.44 |  |
-| 18 | DeepSeek | EXL3 2.68 bpw | Maya | low | 2 | 70.0 | 38.8 | 0.42 |  |
-| 19 | DeepSeek | UD-IQ3_XXS | Maya | high | 4 | 72.5 | 68.6 | 0.42 |  |
-| 20 | GLM | EXL3 4.10 bpw | Maya | high | 2 | 62.4 | 48.7 | 0.36 |  |
-| 21 | DeepSeek | GSQ-RCO Coder IQ2_XXS | Maya | high | 1 | 54.6 | 32.9 | 0.33 |  |
-| 22 | GLM | GSQ-RCO 3.5-bit | Maya | high | 2 | 46.4 | 30.8 | 0.28 |  |
-| 23 | ERNIE | MXFP4 | llama.cpp | high | 1 | 40.1 | 21.6 | 0.27 |  |
-| 24 | Inkling | IQ2_XXS-mix | Maya | high | 2 | 36.8 | 61.8 | 0.19 |  |
-| 25 | DeepSeek | GSQ-RCO IQ2_XXS | Strata | high | 1 | 7.5 | 16.4 | 0.09 |  |
+| # | Family | Quantization | Backend | Thinking | Runs | Auto % | By eye | Q | Min/task | Balance | Pareto |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | medium | 2 | 90.3 | 2.9 | 59.5 | 1.8 | 0.78 | yes |
+| 2 | Qwen4 | UD-Q4_K_XL | Strata | medium | 4 | 89.2 | 5.4 | 71.8 | 3.6 | 0.71 | yes |
+| 3 | Inkling | Maya-L | Maya | high | 2 | 97.3 | 5.4 | 75.5 | 5.7 | 0.68 | yes |
+| 4 | Qwen4 | UD-Q4_K_XL | Strata | xhigh | 4 | 91.2 | 5.9 | 75.3 | 5.8 | 0.68 |  |
+| 5 | DeepSeek | GSQ-RCO Coder IQ2_XXS | Strata | high | 1 | 95.7 | 7.5 | 85.3 | 33.8 | 0.68 | yes |
+| 6 | DeepSeek | EXL3 2.9 bpw | Maya | low | 1 | 100.0 | 6.5 | 82.5 | 28.0 | 0.66 | yes |
+| 7 | DeepSeek | EXL3 2.9 bpw | Maya | max | 2 | 97.5 | 6.5 | 81.3 | 58.1 | 0.63 |  |
+| 8 | DeepSeek | Maya-S | Maya | max | 2 | 96.3 | 6.2 | 79.4 | 55.6 | 0.62 |  |
+| 9 | DeepSeek | EXL3 2.68 bpw | Maya | high | 6 | 88.8 | 6.9 | 78.8 | 51.7 | 0.61 |  |
+| 10 | DeepSeek | EXL3 2.25 bpw | Maya | low | 2 | 98.7 | 5.6 | 77.5 | 38.6 | 0.61 |  |
+| 11 | DeepSeek | Maya-S | Maya | high | 5 | 95.5 | 5.8 | 76.7 | 49.0 | 0.60 |  |
+| 12 | ERNIE | MXFP4 | llama.cpp | medium | 2 | 97.8 | 5.1 | 74.5 | 27.4 | 0.59 |  |
+| 13 | DeepSeek | UD-Q2_K_XL | Maya | high | 2 | 95.4 | 5.6 | 75.8 | 53.6 | 0.59 |  |
+| 14 | DeepSeek | EXL3 2.25 bpw | Maya | high | 2 | 95.2 | 5.5 | 75.1 | 43.5 | 0.58 |  |
+| 15 | DeepSeek | EXL3 2.9 bpw | Maya | high | 5 | 91.5 | 5.8 | 74.7 | 55.8 | 0.58 |  |
+| 16 | DeepSeek | GSQ-RCO IQ2_XS | Strata | high | 2 | 92.1 | 5.5 | 73.5 | 32.6 | 0.58 |  |
+| 17 | DeepSeek | Maya-XS | Maya | high | 2 | 94.8 | 5.2 | 73.6 | 33.8 | 0.58 |  |
+| 18 | DeepSeek | UD-IQ3_XXS | Maya | high | 4 | 90.0 | 5.5 | 72.5 | 68.6 | 0.56 |  |
+| 19 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | low | 1 | 61.9 | 2.8 | 44.7 | 2.5 | 0.56 |  |
+| 20 | DeepSeek | EXL3 2.68 bpw | Maya | low | 2 | 92.6 | 4.8 | 70.0 | 38.8 | 0.54 |  |
+| 21 | GLM | EXL3 4.10 bpw | Maya | high | 2 | 72.3 | 5.2 | 62.4 | 48.7 | 0.47 |  |
+| 22 | DeepSeek | GSQ-RCO Coder IQ2_XXS | Maya | high | 1 | 84.2 | 2.5 | 54.6 | 32.9 | 0.41 |  |
+| 23 | Inkling | SQ-20 | Strata | high | 2 | 55.3 | 3.8 | 46.4 | 8.6 | 0.40 |  |
+| 24 | Ling | Maya-L | Maya | high | 6 | 64.3 | 3.0 | 47.1 | 10.9 | 0.39 |  |
+| 25 | GLM | GSQ-RCO 3.5-bit | Maya | high | 2 | 57.9 | 3.5 | 46.4 | 30.8 | 0.34 |  |
+| 26 | ERNIE | MXFP4 | llama.cpp | high | 1 | 47.7 | 3.2 | 40.1 | 21.6 | 0.30 |  |
+| 27 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | xhigh | 3 | 47.4 | 2.5 | 36.2 | 24.5 | 0.26 |  |
+| 28 | Inkling | IQ2_XXS-mix | Maya | high | 2 | 46.0 | 2.8 | 36.8 | 61.8 | 0.25 |  |
+| 29 | DeepSeek | GSQ-RCO IQ2_XXS | Strata | high | 1 | 10.0 | 0.5 | 7.5 | 16.4 | 0.03 |  |
