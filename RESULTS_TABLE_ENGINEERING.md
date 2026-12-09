@@ -25,16 +25,18 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 13 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | low | 1 | **89.5%** | – | 0.0% | 0% | 92.1 | 128.6k | 23.5 | 31.3 |
 | 14 | DeepSeek-V4.1-Flash | GSQ-RCO Coder IQ2_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | **84.2%** | – | 0.0% | 0% | 65.8 | 152.3k | 39.1 | 31.2 |
 | 15 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XS | Strata | RTX 5090 32 GB + 192 GB RAM | high | 1 | **84.2%** | – | 0.0% | 0% | 73.4 | 119.3k | 27.4 | 31.3 |
-| 16 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 2 | **80.8%** | 67–95 | 0.0% | 0% | 135.1 | 163.7k | 20.3 | 31.2 |
-| 17 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | medium | 1 | **80.7%** | – | 80.7% | 0% | 4.2 | 30.1k | 139.3 | 31.1 |
-| 18 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 3 | **80.5%** | 56–95 | 0.0% | 0% | 111.8 | 157.6k | 23.7 | 31.4 |
-| 19 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | 2 | **71.0%** | 50–92 | 0.0% | 0% | 31.4 | 175.6k | 96.4 | 31.1 |
-| 20 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | 3 | **64.7%** | 34–85 | 0.0% | 0% | 24.7 | 122.4k | 86.8 | 31.2 |
-| 21 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | low | 1 | **61.9%** | – | 61.9% | 0% | 5.0 | 38.2k | 141.5 | 31.1 |
-| 22 | GLM-5.3-Flash | EXL3 4.10 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | **48.9%** | – | 0.0% | 0% | 105.7 | 110.9k | 17.6 | 30.8 |
-| 23 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | high | 1 | **47.7%** | – | 0.0% | 50% | 43.2 | ~105.7k | 41.2 | 31.1 |
-| 24 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | **20.0%** | – | 0.0% | 50% | 64.5 | ~83.1k | 21.6 | 31.1 |
-| 25 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XXS | Strata | RTX 5090 32 GB + 192 GB RAM | high | 1 | **10.0%** | – | 0.0% | 50% | 32.8 | 54.9k | 28.3 | 31.4 |
+| 16 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | 2 | **82.8%** | 80–85 | 19.8% | 0% | 6.8 | 109.7k | 320.8 | 29.5 |
+| 17 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | 2 | **82.3%** | 78–87 | 0.0% | 0% | 12.9 | 226.1k | 326.2 | 29.6 |
+| 18 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 2 | **80.8%** | 67–95 | 0.0% | 0% | 135.1 | 163.7k | 20.3 | 31.2 |
+| 19 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | medium | 1 | **80.7%** | – | 80.7% | 0% | 4.2 | 30.1k | 139.3 | 31.1 |
+| 20 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 3 | **80.5%** | 56–95 | 0.0% | 0% | 111.8 | 157.6k | 23.7 | 31.4 |
+| 21 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | 2 | **71.0%** | 50–92 | 0.0% | 0% | 31.4 | 175.6k | 96.4 | 31.1 |
+| 22 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | 3 | **64.7%** | 34–85 | 0.0% | 0% | 24.7 | 122.4k | 86.8 | 31.2 |
+| 23 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | low | 1 | **61.9%** | – | 61.9% | 0% | 5.0 | 38.2k | 141.5 | 31.1 |
+| 24 | GLM-5.3-Flash | EXL3 4.10 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | **48.9%** | – | 0.0% | 0% | 105.7 | 110.9k | 17.6 | 30.8 |
+| 25 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | high | 1 | **47.7%** | – | 0.0% | 50% | 43.2 | ~105.7k | 41.2 | 31.1 |
+| 26 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | **20.0%** | – | 0.0% | 50% | 64.5 | ~83.1k | 21.6 | 31.1 |
+| 27 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XXS | Strata | RTX 5090 32 GB + 192 GB RAM | high | 1 | **10.0%** | – | 0.0% | 50% | 32.8 | 54.9k | 28.3 | 31.4 |
 
 ## Stability (settings run 2+ times)
 
@@ -44,6 +46,8 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | DeepSeek-V4.1-Flash | Maya-S | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | 2 | **97.3%** | 3.8 | 94.6% | 0/2 | 0% | 0/2 | – |
 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | 2 | **90.8%** | 9.3 | 84.2% | 1/2 | 0% | 0/2 | – |
+| Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | 1 | 2 | **82.8%** | 3.5 | 80.4% | 0/2 | 0% | 0/2 | e2_rocket_launch 2/2 (wrong 2); e1_watch_unitas 2/2 (wrong 2) |
+| Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | 1 | 2 | **82.3%** | 6.4 | 77.8% | 0/2 | 0% | 0/2 | e2_rocket_launch 2/2 (wrong 2) |
 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | 2 | **80.8%** | 19.7 | 66.9% | 0/2 | 0% | 0/2 | e2_rocket_launch 2/2 (wrong 2) |
 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | 3 | **80.5%** | 21.2 | 56.1% | 0/2 | 0% | 0/2 | e1_watch_unitas 2/3 (wrong 2); e2_rocket_launch 2/3 (wrong 2) |
 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | 1 | 2 | **71.0%** | 29.8 | 50.0% | 1/2 | 0% | 0/2 | e2_rocket_launch 2/2 (wrong 2) |
@@ -71,21 +75,25 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 16 | 04.11 18:31 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | **90.6%** | n/a | 90.6 | 123.2 | 163.9k | 132.9k | 31.0k | **22.3** | 22 | 31.4 | 181.8 |
 | 17 | 02.11 00:04 | DeepSeek-V4.1-Flash | Maya-XS | Maya | RTX 5090 32 GB + 192 GB RAM | high | **89.5%** | n/a | 89.5 | 73.6 | 198.0k | 65.7k | 132.3k | **45.2** | 45 | 31.0 | 114.2 |
 | 18 | 03.12 22:48 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | low | **89.5%** | n/a | 89.5 | 92.1 | 128.6k | 99.8k | 28.8k | **23.5** | 24 | 31.3 | 183.0 |
-| 19 | 27.11 21:42 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **84.9%** | n/a | 84.9 | 18.9 | 105.5k | 67.2k | 38.3k | **103.0** | 104 | 31.2 | 77.6 |
-| 20 | 03.11 10:01 | DeepSeek-V4.1-Flash | GSQ-RCO Coder IQ2_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high | **84.2%** | n/a | 84.2 | 65.8 | 152.3k | 131.2k | 21.2k | **39.1** | 39 | 31.2 | 68.6 |
-| 21 | 28.10 18:32 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XS | Strata | RTX 5090 32 GB + 192 GB RAM | high | **84.2%** | n/a | 84.2 | 73.4 | 119.3k | 65.7k | 53.7k | **27.4** | 28 | 31.3 | 165.6 |
-| 22 | 30.10 02:01 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high | **84.2%** | n/a | 84.2 | 163.5 | 171.3k | 119.5k | 51.8k | **17.6** | 18 | 31.0 | 190.9 |
-| 23 | 27.10 21:31 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | medium | **80.7%** | n/a | 80.7 | 4.2 | 30.1k | 6.9k | 23.2k | **139.8** | 144 | 31.1 | 137.8 |
-| 24 | 27.11 19:58 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **75.1%** | n/a | 75.1 | 39.5 | 164.2k | 67.4k | 96.7k | **71.3** | 74 | 31.0 | 77.2 |
-| 25 | 28.10 23:13 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | **66.9%** | n/a | 66.9 | 120.3 | 147.9k | 118.7k | 29.3k | **20.7** | 21 | 31.2 | 191.0 |
-| 26 | 27.10 21:26 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | low | **61.9%** | n/a | 61.9 | 5.0 | 38.2k | 13.8k | 24.4k | **141.4** | 148 | 31.1 | 135.9 |
-| 27 | 22.11 21:22 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | **56.1%** | n/a | 56.1 | 100.2 | 141.2k | 115.1k | 26.0k | **23.6** | 24 | 31.3 | 184.0 |
-| 28 | 27.10 21:36 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | **50.0%** | n/a | 50.0 | 24.3 | 178.7k | 145.6k | 33.1k | **126.0** | 127 | 30.8 | 139.0 |
-| 29 | 30.10 23:19 | GLM-5.3-Flash | EXL3 4.10 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | **48.9%** | n/a | 48.9 | 105.7 | 110.9k | 65.7k | 45.2k | **17.6** | 18 | 30.8 | 158.9 |
-| 30 | 07.12 19:36 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | high | **47.7%** | n/a | 47.7 | 43.2 | ~105.7k | ~93.2k | ~12.5k | **41.2** | 39 | 31.1 | 166.7 |
-| 31 | 27.11 20:54 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **34.2%** | n/a | 34.2 | 15.7 | 97.6k | 67.0k | 30.6k | **108.3** | 109 | 31.1 | 72.6 |
-| 32 | 30.10 21:59 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB + 192 GB RAM | high | **20.0%** | n/a | 20.0 | 64.5 | ~83.1k | ~65.6k | ~17.5k | **21.6** | 22 | 31.1 | 133.9 |
-| 33 | 28.10 22:09 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XXS | Strata | RTX 5090 32 GB + 192 GB RAM | high | **10.0%** | n/a | 10.0 | 32.8 | 54.9k | 40.2k | 14.8k | **28.3** | 28 | 31.4 | 128.4 |
+| 19 | 04.12 22:50 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | **86.8%** | n/a | 86.8 | 13.4 | 242.6k | 210.7k | 31.9k | **340.7** | 336 | 29.3 | 77.4 |
+| 20 | 04.12 22:44 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | **85.3%** | n/a | 85.3 | 6.0 | 102.0k | 70.8k | 31.3k | **328.8** | 334 | 29.2 | 79.8 |
+| 21 | 27.11 21:42 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **84.9%** | n/a | 84.9 | 18.9 | 105.5k | 67.2k | 38.3k | **103.0** | 104 | 31.2 | 77.6 |
+| 22 | 03.11 10:01 | DeepSeek-V4.1-Flash | GSQ-RCO Coder IQ2_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high | **84.2%** | n/a | 84.2 | 65.8 | 152.3k | 131.2k | 21.2k | **39.1** | 39 | 31.2 | 68.6 |
+| 23 | 28.10 18:32 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XS | Strata | RTX 5090 32 GB + 192 GB RAM | high | **84.2%** | n/a | 84.2 | 73.4 | 119.3k | 65.7k | 53.7k | **27.4** | 28 | 31.3 | 165.6 |
+| 24 | 30.10 02:01 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | RTX 5090 32 GB + 192 GB RAM | high | **84.2%** | n/a | 84.2 | 163.5 | 171.3k | 119.5k | 51.8k | **17.6** | 18 | 31.0 | 190.9 |
+| 25 | 27.10 21:31 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | medium | **80.7%** | n/a | 80.7 | 4.2 | 30.1k | 6.9k | 23.2k | **139.8** | 144 | 31.1 | 137.8 |
+| 26 | 04.12 22:03 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | **80.4%** | n/a | 80.4 | 7.6 | 117.4k | 84.8k | 32.6k | **315.8** | 315 | 29.5 | 88.0 |
+| 27 | 04.12 22:11 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | **77.8%** | n/a | 77.8 | 12.3 | 209.5k | 171.1k | 38.4k | **312.9** | 316 | 29.6 | 88.2 |
+| 28 | 27.11 19:58 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **75.1%** | n/a | 75.1 | 39.5 | 164.2k | 67.4k | 96.7k | **71.3** | 74 | 31.0 | 77.2 |
+| 29 | 28.10 23:13 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | **66.9%** | n/a | 66.9 | 120.3 | 147.9k | 118.7k | 29.3k | **20.7** | 21 | 31.2 | 191.0 |
+| 30 | 27.10 21:26 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | low | **61.9%** | n/a | 61.9 | 5.0 | 38.2k | 13.8k | 24.4k | **141.4** | 148 | 31.1 | 135.9 |
+| 31 | 22.11 21:22 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | **56.1%** | n/a | 56.1 | 100.2 | 141.2k | 115.1k | 26.0k | **23.6** | 24 | 31.3 | 184.0 |
+| 32 | 27.10 21:36 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | **50.0%** | n/a | 50.0 | 24.3 | 178.7k | 145.6k | 33.1k | **126.0** | 127 | 30.8 | 139.0 |
+| 33 | 30.10 23:19 | GLM-5.3-Flash | EXL3 4.10 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | **48.9%** | n/a | 48.9 | 105.7 | 110.9k | 65.7k | 45.2k | **17.6** | 18 | 30.8 | 158.9 |
+| 34 | 07.12 19:36 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | high | **47.7%** | n/a | 47.7 | 43.2 | ~105.7k | ~93.2k | ~12.5k | **41.2** | 39 | 31.1 | 166.7 |
+| 35 | 27.11 20:54 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **34.2%** | n/a | 34.2 | 15.7 | 97.6k | 67.0k | 30.6k | **108.3** | 109 | 31.1 | 72.6 |
+| 36 | 30.10 21:59 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB + 192 GB RAM | high | **20.0%** | n/a | 20.0 | 64.5 | ~83.1k | ~65.6k | ~17.5k | **21.6** | 22 | 31.1 | 133.9 |
+| 37 | 28.10 22:09 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XXS | Strata | RTX 5090 32 GB + 192 GB RAM | high | **10.0%** | n/a | 10.0 | 32.8 | 54.9k | 40.2k | 14.8k | **28.3** | 28 | 31.4 | 128.4 |
 
 ## Score per task (%)
 
@@ -109,11 +117,15 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU 
 | 04.11 18:31 | DeepSeek-V4.1-Flash EXL3 2.68 bpw (Maya) / high | 86 | 95 |
 | 02.11 00:04 | DeepSeek-V4.1-Flash Maya-XS (Maya) / high | 100 | 79 |
 | 03.12 22:48 | DeepSeek-V4.1-Flash EXL3 2.68 bpw (Maya) / low | 100 | 79 |
+| 04.12 22:50 | Qwen4-35B-A3B UD-Q4_K_XL (Strata) / xhigh | 100 | 74 |
+| 04.12 22:44 | Qwen4-35B-A3B UD-Q4_K_XL (Strata) / medium | 86 | 84 |
 | 27.11 21:42 | Ling-3.2-air Maya-L (Maya) / default (high) | 91 | 79 |
 | 03.11 10:01 | DeepSeek-V4.1-Flash GSQ-RCO Coder IQ2_XXS (Maya) / high | 100 | 68 |
 | 28.10 18:32 | DeepSeek-V4.1-Flash GSQ-RCO IQ2_XS (Strata) / high | 100 | 68 |
 | 30.10 02:01 | DeepSeek-V4.1-Flash UD-IQ3_XXS (Maya) / high | 100 | 68 |
 | 27.10 21:31 | Qwen3.8-Flash-Next NVFP4 GPTQ (Strata) / medium | 86 | 75 |
+| 04.12 22:03 | Qwen4-35B-A3B UD-Q4_K_XL (Strata) / medium | 82 | 79 |
+| 04.12 22:11 | Qwen4-35B-A3B UD-Q4_K_XL (Strata) / xhigh | 82 | 74 |
 | 27.11 19:58 | Ling-3.2-air Maya-L (Maya) / default (high) | 82 | 68 |
 | 28.10 23:13 | DeepSeek-V4.1-Flash EXL3 2.9 bpw (Maya) / high | 86 | 47 |
 | 27.10 21:26 | Qwen3.8-Flash-Next NVFP4 GPTQ (Strata) / low | 86 | 38 |
@@ -140,13 +152,19 @@ How real it looks, 1-10 per task (from [ratings_engineering.json](ratings_engine
 | 28.10 19:55 | DeepSeek-V4.1-Flash | Maya-S | Maya | high | 100% | **6** | 100% | **6.5** | watch: perlage plate, gilded barrel with the mainspring, blued hairspring and steel parts, labels; the plate reads as silver rather than brass; rocket: tower, masts with wires, a rocket with a warm plume, grass and haze; steam is faint; above 100 km a dark blue sky with stars and the trail |
 | 02.11 23:34 | DeepSeek-V4.1-Flash | UD-Q2_K_XL | Maya | high | 95% | **6** | 95% | **6.5** | watch: gold plate with a dense grain, labelled train and balance, clear wheels and a crown; the grain looks knurled; rocket: pad with a lattice tower and masts with wires, a rocket with a white plume and haze; above 100 km the Earth's limb, stars and a bright trail |
 | 28.10 02:05 | DeepSeek-V4.1-Flash | Maya-S | Maya | high | 95% | **6** | 94% | **6.5** | watch: perlage plate (too coarse, looks knurled), Geneva-striped bridges, wheels visible between them, blued hands and hairspring; rocket: lattice tower, white rocket with a flag, a bright plume with a warm glow, haze; little steam; in space the sun, stars and the trail |
+| 04.12 22:03 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | medium | 82% | **7.5** | 79% | **4** | watch: gilded plate and bridges with Geneva stripes, barrel, balance cock, hairspring and labelled wheels all visible; a clean, readable movement; rocket: launch frames hidden by white haze at 2 s and 4 s, the rocket is not visible; at 3 min only stars, no rocket |
 | 28.10 03:57 | DeepSeek-V4.1-Flash | Maya-S | Maya | max | 100% | **5** | 94% | **6** | watch: gilded plate with perlage and a domed glass rim, but a strong depth-of-field blur hides the mechanism; rocket: tower, lightning masts with wires, low buildings, a white-hot plume; above 100 km the sky is still dark blue |
 | 29.10 01:14 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | max | 95% | **4.5** | 95% | **6.5** | watch: a small gold movement on a brown background, shadows, labels; the file fails to compile (TS7053), but the picture renders; rocket: a Falcon 9 on a pad with a lattice tower, masts with wires, a concrete flame trench, a white-hot plume; above 100 km the Earth's limb and a bright trail; the plume is very white, no steam |
 | 05.11 07:21 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | high | 100% | **5** | 89% | **6** | watch: exploded view with labels, but the wheels and bridges read as soft flat blobs; train and escapement are hard to tell apart; rocket: pad, tower and plume readable at 1 s and 4 s; above 100 km the view is low over blocky terrain and sea, not space |
 | 28.11 20:49 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | xhigh | 100% | **5.5** | 84% | **5.5** | watch: gold toothed wheels and the barrel on a grey plate, but Geneva-striped bridges cover the middle and labels sit on top of everything; rocket: pad, tower and a bright flame in haze at 2 s and 4 s, the rocket hidden in the tower; above 100 km stars and a trail, no rocket |
+| 04.12 22:50 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | xhigh | 100% | **7** | 74% | **3** | watch: gold plate with a clear train and escapement, the balance with a blue hairspring; crowded labels and a close framing; rocket: rocket and tower readable at 1 s, a white flare covers the pad at 4 s; a thin trail and stars at 100 km, no rocket clearly visible |
+| 04.12 22:44 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | medium | 86% | **7** | 84% | **3** | watch: gilded plate with stepped bridges, a train of labelled wheels, the balance with a blue hairspring; parts clearly separated and legible; rocket: pad and tower readable at 1 s, haze covers the pad at 4 s; at 2 s and at 100 km only ground and stars, no rocket visible |
+| 08.12 19:35 | DeepSeek-V4.1-Flash | EXL3 2.25 bpw | Maya | low | 100% | **6.5** | 95% | **3** | watch: clean movement with labelled wheels and hairspring; the plate is flat gold and the lighting is flat; rocket: rocket barely visible: overexposed white frames at liftoff, hidden at 2 s and 4 s, only a thin line at 100 km |
 | 30.10 02:01 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | high | 100% | **6.5** | 68% | **3** | watch: gilded plate with clear bridges, a gear train and blued parts, the balance and the stud read well; the finish is plain and the mechanism is small in the frame; rocket: launch frames are white haze (pad, tower and plume hardly visible at 2 s and 4 s); above 100 km a flame glow and the Earth's limb, but with stripe artefacts on the ground and a flat horizon |
+| 08.12 21:04 | DeepSeek-V4.1-Flash | EXL3 2.25 bpw | Maya | high | 100% | **7** | 89% | **2** | watch: exploded view with labelled escape wheel, pallet fork, balance, fourth and third wheels; the gold plate and blued hairspring read clearly; rocket: tower readable at 1 s, the rocket is hard to see at 2 s and 4 s, and at 100 km only stars and no rocket |
 | 30.11 08:24 | Inkling-2-Small | IQ2_XXS-mix | Maya | default (high) | 100% | **7** | 84% | **2** | watch: the richest watch of the new runs: gold wheels, a balance with blue hairspring and red jewels, blued hands and a crown on a guilloche plate; rocket: grey haze at 2 s, at 4 s the camera looks straight down at camouflage-like ground, above 100 km stars and an Earth glow; no rocket shown |
 | 30.10 23:19 | GLM-5.3-Flash | EXL3 4.10 bpw | Maya | high | 14% | **4.5** | 84% | **4.5** | watch: gold plate with a hexagon pattern, a sparse gear train and labels; the balance is hard to see; rocket: liftoff and pad frames washed out to white haze; above 100 km a dark sky, the Earth's limb and a rocket with a flame |
+| 04.12 22:11 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | xhigh | 82% | **6.5** | 74% | **2** | watch: close-up of gilded bridges and wheels with labels; the finish reads well but the camera is too close to see the train as a mechanism; rocket: black frames at 1 s and 2 s, at 100 km only a beige glow and stars; no pad or rocket visible |
 | 02.11 00:04 | DeepSeek-V4.1-Flash | Maya-XS | Maya | high | 100% | **5** | 79% | **3** | watch: dark speckled plate with a visible train, labels and balance; the finish looks dirty rather than polished; rocket: at 2 s the frame is empty sky (rocket not in view); at 4 s the pad with steam clouds and the rocket; above 100 km a dark sky with the rocket and a plume |
 | 27.11 22:35 | Inkling-2-Mini | Maya-L | Maya | default (high) | 100% | **5.5** | 89% | **2** | watch: white guilloche plate with labelled wheels, gold hands, the balance and a gold crown; tidy but flat, the wheels are grey discs; rocket: a grey frame at 2 s, at 4 s the camera sits inside the tower in glare, above 100 km only stars; no rocket shown |
 | 03.12 22:48 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | low | 100% | **6** | 79% | **1** | watch: perlage gold plate, striped bridges with blue screws, wheels, a hairspring and labels; the bridges read as soft stripes; rocket: white blown-out frames at 2 s and 4 s; above 100 km a white glow and stars, no rocket |
