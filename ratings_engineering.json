@@ -221,5 +221,17 @@
     "watch_note": "exploded view with labelled escape wheel, pallet fork, balance, fourth and third wheels; the gold plate and blued hairspring read clearly",
     "rocket": 2,
     "rocket_note": "tower readable at 1 s, the rocket is hard to see at 2 s and 4 s, and at 100 km only stars and no rocket"
+  },
+  "20261209-204334_ernie-5.5-flash-preview-mxfp4-medium-ENG": {
+    "watch": 2,
+    "watch_note": "the saved frame is almost black: only the labels are visible, the movement is not shown (the checks pass)",
+    "rocket": 8,
+    "rocket_note": "pad, tower, rocket and flame readable at 1 s, 2 s and 4 s; above 100 km the Earth's limb, stars and the rocket with its flame"
+  },
+  "20261209-213331_ernie-5.5-flash-preview-mxfp4-high-ENG": {
+    "watch": 6.5,
+    "watch_note": "gold plate with the train, balance and hairspring visible and labelled; the movement is small in the frame",
+    "rocket": 7,
+    "rocket_note": "rocket and tower readable at launch; at 100 km the rocket and flame against stars with the Earth's limb"
   }
 }

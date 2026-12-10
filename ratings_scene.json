@@ -295,5 +295,21 @@
     "boat": 6,
     "overall": 6.5,
     "note": "blue waves, a dark green island with palms and a sun above; the island is brighter than at low, the boat small"
+  },
+  "20261209-225054_ernie-5.5-flash-preview-mxfp4-medium-SCENE": {
+    "water": 5.5,
+    "island": 7,
+    "light": 7,
+    "boat": 6,
+    "overall": 6,
+    "note": "island with palms and a dark peak, a sailboat; the water has a repeating grid pattern in the waves"
+  },
+  "20261209-230857_ernie-5.5-flash-preview-mxfp4-high-SCENE": {
+    "water": 7,
+    "island": 7,
+    "light": 7,
+    "boat": 6.5,
+    "overall": 7,
+    "note": "dark-blue water with foam, a green island with palms and a sailboat; no visible grid pattern"
   }
 }
