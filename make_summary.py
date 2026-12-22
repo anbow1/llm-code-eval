@@ -489,11 +489,13 @@ def eye_table_engineering(runs):
            "this is the rest. Pictures: engineering_watch.jpg and engineering_rocket.jpg.", "",
            "| Run | Model | Quant | Backend | Effort | Watch score | Watch by eye | Rocket score | Rocket by eye | Notes |",
            "|---|---|---|---|---|---|---|---|---|---|"]
-    for e, r in sorted(rows, key=lambda x: -(x[0]["watch"] + x[0]["rocket"])):
+    for e, r in sorted(rows, key=lambda x: -(x[0]["watch"] + x[0].get("rocket", 0))):
         sc = lambda t: f"{r['tasks'][t][0]:.0f}%" if t in r["tasks"] else "–"
+        rocket = f"**{e['rocket']:g}**" if "rocket" in e else "–"   # not rated
+        notes = "; ".join(f"{t}: {e[t + '_note']}" for t in ("watch", "rocket") if e.get(t + "_note"))
         out.append(f"| {when(r['run'])} | {r['model']} | {r['quant']} | {r['backend']} | {r['effort']} | "
-                   f"{sc('e1_watch_unitas')} | **{e['watch']:g}** | {sc('e2_rocket_launch')} | **{e['rocket']:g}** | "
-                   f"watch: {e.get('watch_note', '')}; rocket: {e.get('rocket_note', '')} |")
+                   f"{sc('e1_watch_unitas')} | **{e['watch']:g}** | {sc('e2_rocket_launch')} | {rocket} | "
+                   f"{notes} |")
     return out + [""]
 
 

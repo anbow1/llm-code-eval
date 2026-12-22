@@ -233,5 +233,33 @@
     "watch_note": "gold plate with the train, balance and hairspring visible and labelled; the movement is small in the frame",
     "rocket": 7,
     "rocket_note": "rocket and tower readable at launch; at 100 km the rocket and flame against stars with the Earth's limb"
+  },
+  "20261215-172614_DeepSeek-V4.1-Flash-1214-UD_Q2_K_XL-Q6ngram-32k-PALfix-maya-linux-ENG": {
+    "watch": 6,
+    "watch_note": "gold perlage plate with a polished rim, blued screws, train and jewels sharp; the mechanism is small in the frame, few bridges, no readable labels"
+  },
+  "20261215-131325_DeepSeek-V4.1-Flash-1214-UD_Q2_K_XL-32k-maya-linux-ENG": {
+    "watch": 5,
+    "watch_note": "labelled wheels, blued hairspring and hands, but a coarse polygonal plate, plain grey bars for bridges and flat finishes"
+  },
+  "20261215-173435_DeepSeek-V4.1-Flash-1214-EXL3-2.9bpw-32k-maya-linux-ENG": {
+    "watch": 4.5,
+    "watch_note": "gold plate, striped bridges and blued hands, but the depth of field blurs the whole movement and the labels"
+  },
+  "20261215-180145_DeepSeek-V4.1-Flash-1214-UD-IQ3_XXS-32k-maya-linux-ENG": {
+    "watch": 6.5,
+    "watch_note": "copper perlage plate, barrel with the mainspring, balance with hairspring and jewels, sharp and labelled; the parts are crowded in one corner and the plate looks knurled"
+  },
+  "20261215-101418_DeepSeek-V4.1-Flash-1214-UD_Q2_K_XL-maya-linux-ENG": {
+    "watch": 7.5,
+    "watch_note": "gilded perlage plate, large readable train, barrel with the mainspring, balance with blued hairspring, striped cock and blued screws; labels overlap"
+  },
+  "20261214-073137_ERNIE-5.5-Flash-STQ-basalt-linux-ENG": {
+    "watch": 4,
+    "watch_note": "gilded plate with blued screws and jewels, but three plain striped discs cover the train, balance and escapement; the mechanism cannot be seen"
+  },
+  "20261213-182412_ERNIE-5.5-Flash-MXFP4-basalt-linux-ENG": {
+    "watch": 5.5,
+    "watch_note": "white perlage plate with labelled wheels, balance, hairspring and seconds dial; pale wheels fade into the plate and the gold bridges look crude"
   }
 }
