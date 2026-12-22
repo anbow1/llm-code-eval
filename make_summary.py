@@ -88,8 +88,8 @@ def describe(label, model):
         if "palfix" in m:
             quant += " (fixed by hand)"  # one line of the model's code was corrected: not the model's own result
         return name, quant, backend
-    if "ernie" in m:  # ERNIE-5.5-Flash preview; llama.cpp unless the label names another engine
-        return "ERNIE-5.5-Flash", "MXFP4" if "mxfp4" in m else "STQ" if "stq" in m else "?", backend
+    if "ernie" in m:  # ERNIE-5.5-Flash preview: every run was made in basalt, also those that do not say so
+        return "ERNIE-5.5-Flash", "MXFP4" if "mxfp4" in m else "STQ" if "stq" in m else "?", "basalt"
     if "qwen4" in m:  # Qwen4-35B-A3B (unsloth/Qwen4-35B-A3B-GGUF)
         gguf = re.search(r"(ud-)?i?q\d_[a-z0-9]+(_[a-z]{1,2})?", m)
         quant = gguf.group(0).upper() if gguf else "?"
@@ -141,7 +141,7 @@ RAM_192_FROM = "20261023-2100"  # PC A got 192 GB RAM (128 GB before); runs from
 
 def gpu_short(gpu):
     """'5090' or '5090 +192G' for narrow table columns."""
-    return gpu.split()[1] + (" +192G" if "192 GB" in gpu else "")
+    return gpu.split()[1] + ("+4080" if "+ RTX 4080" in gpu else "") + (" +192G" if "192 GB" in gpu else "")
 
 
 def hw_of(resources, model, quant, run):

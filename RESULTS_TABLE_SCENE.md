@@ -15,14 +15,14 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5; since 12
 | 3 | Inkling-2-Mini | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | 1 | **100.0%** | – | 0.0% | 0% | 4.9 | 63.0k | 238.6 | 25.7 |
 | 4 | ERNIE-5.5-Flash | STQ | basalt | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | medium | 1 | **100.0%** | – | 0.0% | 0% | 7.4 | 38.4k | 91.5 | 45.7 |
 | 5 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XS | Strata | RTX 5090 32 GB + 192 GB RAM | high | 1 | **100.0%** | – | 0.0% | 0% | 24.3 | 39.5k | 27.4 | 31.3 |
-| 6 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | high | 1 | **100.0%** | – | 0.0% | 0% | 25.9 | 67.8k | 44.3 | 30.1 |
+| 6 | ERNIE-5.5-Flash | MXFP4 | basalt | RTX 5090 32 GB + 192 GB RAM | high | 1 | **100.0%** | – | 0.0% | 0% | 25.9 | 67.8k | 44.3 | 30.1 |
 | 7 | DeepSeek-V4.1-Flash | EXL3 2.25 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | low | 1 | **100.0%** | – | 0.0% | 0% | 27.1 | 50.1k | 31.3 | 31.0 |
 | 8 | DeepSeek-V4.1-Flash | Maya-XS | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | **100.0%** | – | 0.0% | 0% | 27.9 | 72.6k | 44.2 | 31.2 |
 | 9 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | low | 1 | **100.0%** | – | 0.0% | 0% | 28.0 | 40.1k | 24.2 | 31.0 |
 | 10 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high | 1 | **100.0%** | – | 0.0% | 0% | 30.2 | 41.6k | 23.2 | 31.2 |
 | 11 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | max, 60 min | 1 | **100.0%** | – | 0.0% | 0% | 44.5 | 60.0k | 22.7 | 31.0 |
 | 12 | ERNIE-5.5-Flash | MXFP4 | basalt | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | medium | 4 | **98.9%** | 96–100 | 0.0% | 0% | 14.3 | 45.7k | 54.6 | 46.2 |
-| 13 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | medium | 2 | **97.8%** | 96–100 | 0.0% | 0% | 20.8 | 42.7k | 35.0 | 31.2 |
+| 13 | ERNIE-5.5-Flash | MXFP4 | basalt | RTX 5090 32 GB + 192 GB RAM | medium | 2 | **97.8%** | 96–100 | 0.0% | 0% | 20.8 | 42.7k | 35.0 | 31.2 |
 | 14 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | 2 | **97.8%** | 96–100 | 0.0% | 0% | 45.0 | 57.9k | 21.6 | 31.0 |
 | 15 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | 3 | **97.1%** | 96–100 | 0.0% | 0% | 43.3 | 60.3k | 23.5 | 31.3 |
 | 16 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | low | 1 | **95.7%** | – | 0.0% | 0% | 24.3 | 34.7k | 24.2 | 30.9 |
@@ -51,7 +51,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5; since 12
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | xhigh | 1 | 2 | **100.0%** | 0.0 | 100.0% | 1/1 | 0% | 0/1 | – |
 | ERNIE-5.5-Flash | MXFP4 | basalt | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | medium | 1 | 4 | **98.9%** | 2.1 | 95.7% | 0/1 | 0% | 0/1 | – |
-| ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | medium | 1 | 2 | **97.8%** | 3.0 | 95.7% | 0/1 | 0% | 0/1 | – |
+| ERNIE-5.5-Flash | MXFP4 | basalt | RTX 5090 32 GB + 192 GB RAM | medium | 1 | 2 | **97.8%** | 3.0 | 95.7% | 0/1 | 0% | 0/1 | – |
 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | 1 | 2 | **97.8%** | 3.0 | 95.7% | 0/1 | 0% | 0/1 | – |
 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | high, 60 min | 1 | 3 | **97.1%** | 2.5 | 95.7% | 0/1 | 0% | 0/1 | – |
 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | RTX 5090 32 GB + 192 GB RAM | medium | 1 | 2 | **95.7%** | 6.2 | 91.3% | 0/1 | 0% | 0/1 | – |
@@ -72,10 +72,10 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5; since 12
 | 6 | 14.12 07:44 | ERNIE-5.5-Flash | STQ | basalt | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | medium | **100.0%** | n/a | 100.0 | 7.4 | 38.4k | 32.3k | 6.1k | **92.1** | 93 | 45.7 | 86.0 |
 | 7 | 13.12 16:26 | ERNIE-5.5-Flash | MXFP4 | basalt | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | medium | **100.0%** | n/a | 100.0 | 9.5 | 34.2k | 26.9k | 7.3k | **62.7** | 63 | 45.6 | 138.4 |
 | 8 | 12.12 20:14 | ERNIE-5.5-Flash | MXFP4 | basalt | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | medium | **100.0%** | n/a | 100.0 | 16.9 | 46.4k | 38.4k | 8.1k | **47.0** | 47 | 29.7 | 143.1 |
-| 9 | 09.12 22:50 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | medium | **100.0%** | n/a | 100.0 | 18.0 | 45.5k | 39.4k | 6.1k | **43.0** | 43 | 30.1 | 164.2 |
+| 9 | 09.12 22:50 | ERNIE-5.5-Flash | MXFP4 | basalt | RTX 5090 32 GB + 192 GB RAM | medium | **100.0%** | n/a | 100.0 | 18.0 | 45.5k | 39.4k | 6.1k | **43.0** | 43 | 30.1 | 164.2 |
 | 10 | 13.12 17:42 | ERNIE-5.5-Flash | MXFP4 | basalt | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | medium | **100.0%** | n/a | 100.0 | 18.4 | 55.7k | 48.2k | 7.5k | **51.6** | 52 | 46.0 | 140.2 |
 | 11 | 26.10 12:59 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XS | Strata | RTX 5090 32 GB + 192 GB RAM | high | **100.0%** | n/a | 100.0 | 24.3 | 39.5k | 32.8k | 6.7k | **27.4** | 28 | 31.3 | 166.4 |
-| 12 | 09.12 23:08 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | high | **100.0%** | n/a | 100.0 | 25.9 | 67.8k | 60.0k | 7.8k | **44.3** | 44 | 30.1 | 160.4 |
+| 12 | 09.12 23:08 | ERNIE-5.5-Flash | MXFP4 | basalt | RTX 5090 32 GB + 192 GB RAM | high | **100.0%** | n/a | 100.0 | 25.9 | 67.8k | 60.0k | 7.8k | **44.3** | 44 | 30.1 | 160.4 |
 | 13 | 08.12 22:41 | DeepSeek-V4.1-Flash | EXL3 2.25 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | low | **100.0%** | n/a | 100.0 | 27.1 | 50.1k | 43.5k | 6.5k | **31.3** | 31 | 31.0 | 154.9 |
 | 14 | 02.11 04:47 | DeepSeek-V4.1-Flash | Maya-XS | Maya | RTX 5090 32 GB + 192 GB RAM | high | **100.0%** | n/a | 100.0 | 27.9 | 72.6k | 32.8k | 39.8k | **44.1** | 44 | 31.2 | 118.5 |
 | 15 | 26.10 16:43 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | low | **100.0%** | n/a | 100.0 | 28.0 | 40.1k | 32.8k | 7.3k | **24.2** | 25 | 31.0 | 177.0 |
@@ -88,7 +88,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5; since 12
 | 22 | 27.11 20:37 | Ling-3.2-air | Maya-L | Maya | RTX 5090 32 GB + 192 GB RAM | default (high) | **95.7%** | n/a | 95.7 | 9.5 | 44.2k | 33.5k | 10.7k | **81.8** | 83 | 30.3 | 70.1 |
 | 23 | 13.12 18:57 | ERNIE-5.5-Flash | MXFP4 | basalt | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | medium | **95.7%** | n/a | 95.7 | 12.6 | 46.4k | 38.3k | 8.2k | **63.5** | 64 | 46.2 | 140.7 |
 | 24 | 13.12 22:17 | DeepSeek-V4.1-Flash | EXL3 2.25 bpw | Maya | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | high | **95.7%** | n/a | 95.7 | 14.3 | 53.1k | 32.8k | 20.3k | **63.9** | 64 | 46.6 | 132.6 |
-| 25 | 07.12 20:19 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | RTX 5090 32 GB + 192 GB RAM | medium | **95.7%** | n/a | 95.7 | 23.5 | 40.0k | 33.8k | 6.3k | **28.9** | 31 | 31.2 | 146.6 |
+| 25 | 07.12 20:19 | ERNIE-5.5-Flash | MXFP4 | basalt | RTX 5090 32 GB + 192 GB RAM | medium | **95.7%** | n/a | 95.7 | 23.5 | 40.0k | 33.8k | 6.3k | **28.9** | 31 | 31.2 | 146.6 |
 | 26 | 04.12 02:12 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | RTX 5090 32 GB + 192 GB RAM | low | **95.7%** | n/a | 95.7 | 24.3 | 34.7k | 28.1k | 6.7k | **24.2** | 24 | 30.9 | 179.8 |
 | 27 | 26.10 13:58 | GLM-5.3-Flash | GSQ-RCO 3.5-bit | Maya | RTX 5090 32 GB + 192 GB RAM | high | **95.7%** | n/a | 95.7 | 27.8 | 40.0k | 32.8k | 7.2k | **24.3** | 24 | 31.0 | 129.0 |
 | 28 | 03.11 11:07 | DeepSeek-V4.1-Flash | GSQ-RCO Coder IQ2_XXS | Strata | RTX 5090 32 GB + 192 GB RAM | high, 60 min | **95.7%** | n/a | 95.7 | 33.8 | 74.1k | 65.5k | 8.5k | **37.0** | 37 | 31.2 | 68.3 |
@@ -123,10 +123,10 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5; since 12
 | 14.12 07:44 | ERNIE-5.5-Flash STQ (basalt) / medium | 100 |
 | 13.12 16:26 | ERNIE-5.5-Flash MXFP4 (basalt) / medium | 100 |
 | 12.12 20:14 | ERNIE-5.5-Flash MXFP4 (basalt) / medium | 100 |
-| 09.12 22:50 | ERNIE-5.5-Flash MXFP4 (llama.cpp) / medium | 100 |
+| 09.12 22:50 | ERNIE-5.5-Flash MXFP4 (basalt) / medium | 100 |
 | 13.12 17:42 | ERNIE-5.5-Flash MXFP4 (basalt) / medium | 100 |
 | 26.10 12:59 | DeepSeek-V4.1-Flash GSQ-RCO IQ2_XS (Strata) / high | 100 |
-| 09.12 23:08 | ERNIE-5.5-Flash MXFP4 (llama.cpp) / high | 100 |
+| 09.12 23:08 | ERNIE-5.5-Flash MXFP4 (basalt) / high | 100 |
 | 08.12 22:41 | DeepSeek-V4.1-Flash EXL3 2.25 bpw (Maya) / low | 100 |
 | 02.11 04:47 | DeepSeek-V4.1-Flash Maya-XS (Maya) / high | 100 |
 | 26.10 16:43 | DeepSeek-V4.1-Flash EXL3 2.9 bpw (Maya) / low | 100 |
@@ -139,7 +139,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5; since 12
 | 27.11 20:37 | Ling-3.2-air Maya-L (Maya) / default (high) | 96 |
 | 13.12 18:57 | ERNIE-5.5-Flash MXFP4 (basalt) / medium | 96 |
 | 13.12 22:17 | DeepSeek-V4.1-Flash EXL3 2.25 bpw (Maya) / high | 96 |
-| 07.12 20:19 | ERNIE-5.5-Flash MXFP4 (llama.cpp) / medium | 96 |
+| 07.12 20:19 | ERNIE-5.5-Flash MXFP4 (basalt) / medium | 96 |
 | 04.12 02:12 | DeepSeek-V4.1-Flash EXL3 2.68 bpw (Maya) / low | 96 |
 | 26.10 13:58 | GLM-5.3-Flash GSQ-RCO 3.5-bit (Maya) / high | 96 |
 | 03.11 11:07 | DeepSeek-V4.1-Flash GSQ-RCO Coder IQ2_XXS (Strata) / high, 60 min | 96 |
@@ -169,6 +169,7 @@ How the picture looks, 1-10 per part (from [ratings_scene.json](ratings_scene.js
 | Run | Model | Quant | Backend | Effort | Score | By eye | Water | Island | Light | Boat | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 04.12 22:28 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | xhigh | 100% | **7.5** | 8 | 7 | 7.5 | 7 | turquoise water with wave ridges, foam and sun glints; green island with a sand beach and palms; a clear sailboat |
+| 13.12 16:26 | ERNIE-5.5-Flash | MXFP4 | basalt | medium | 100% | **7.5** | 7.5 | 7.5 | 7.5 | 6.5 | blue swell with sun glitter and light clouds, a green island with rocks, palms and long shadows, a sailboat at the beach |
 | 26.10 12:59 | DeepSeek-V4.1-Flash | GSQ-RCO IQ2_XS | Strata | high | 100% | **7.5** | 7 | 7 | 7 | 7 | turquoise water with a sun glint and a foam ring, green island with a beach, visible sun, a clear sailboat |
 | 26.10 19:29 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | high | 100% | **7.5** | 8 | 7 | 7 | 6 | high: clean turquoise water with foam rings, sand beach, green hill, palms; sailboat with a rectangular sail |
 | 26.10 21:35 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | max, 60 min | 100% | **7.5** | 7 | 7 | 7 | 7 | max: teal water with soft ripples and a sun glint; sand-and-green island with palms; a clear sailboat |
@@ -177,11 +178,15 @@ How the picture looks, 1-10 per part (from [ratings_scene.json](ratings_scene.js
 | 04.12 23:04 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | medium | 100% | **7** | 7 | 7 | 6.5 | 6 | turquoise-blue water with wave ridges and foam, a green island with a sand beach and palms, a boat with a dark sail |
 | 27.11 22:47 | Inkling-2-Mini | Maya-L | Maya | default (high) | 100% | **7** | 7 | 7 | 7 | 7 | dark blue rippled water with foam rings, a pastel green island with a sand edge, palms and rocks, a white boat with a cabin, clouds and distant hills |
 | 04.12 23:07 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | xhigh | 100% | **7** | 7 | 6.5 | 7.5 | 6.5 | blue water with sun glints and wave ridges, a green island with a sand beach and palms, a white sailboat |
-| 09.12 23:08 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | high | 100% | **7** | 7 | 7 | 7 | 6.5 | dark-blue water with foam, a green island with palms and a sailboat; no visible grid pattern |
+| 09.12 23:08 | ERNIE-5.5-Flash | MXFP4 | basalt | high | 100% | **7** | 7 | 7 | 7 | 6.5 | dark-blue water with foam, a green island with palms and a sailboat; no visible grid pattern |
 | 26.10 12:08 | DeepSeek-V4.1-Flash | Maya-S | Maya | high | 100% | **7** | 6 | 8 | 6 | 6 | the most complete island (sand, grass, rocky peak, palms, shore foam); water ripples repeat in a visible grid |
 | 27.11 20:37 | Ling-3.2-air | Maya-L | Maya | default (high) | 96% | **7** | 8 | 7 | 7.5 | 3 | deep blue choppy water with whitecaps, green island with a sand beach, palms and shadows, sky with clouds; the boat is only a small green box |
+| 13.12 18:57 | ERNIE-5.5-Flash | MXFP4 | basalt | medium | 96% | **7** | 7 | 6.5 | 8 | 6.5 | warm sunset sky with a sun and its path on turquoise swell, a sailboat; the island is a dark, simple cone |
 | 22.11 23:03 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | high, 60 min | 96% | **7** | 7.5 | 6 | 7 | 6.5 | blue water with waves, a teal shallow ring and a sun glint; dark green island with palms and rocks, a clear sailboat, hazy sky with the sun |
 | 26.10 23:16 | DeepSeek-V4.1-Flash | Maya-S | Maya | max, 60 min | 96% | **7** | 7 | 7 | 7 | 6 | max: sand beach and green island with palms and rocks; sun glints on the water; the boat is small |
+| 14.12 07:44 | ERNIE-5.5-Flash | STQ | basalt | medium | 100% | **6.5** | 7 | 7 | 6.5 | 5 | teal water with foam and glitter, an island with a grey peak, grass and palms with shadows; the small boat seems to stand on the sand |
+| 12.12 20:14 | ERNIE-5.5-Flash | MXFP4 | basalt | medium | 100% | **6.5** | 6.5 | 6 | 7 | 5 | teal sea with a sun and its glitter, foam rings around the island; plain cone hill, the boat is small and a checker pattern shows in the foreground |
+| 13.12 17:42 | ERNIE-5.5-Flash | MXFP4 | basalt | medium | 100% | **6.5** | 6 | 6.5 | 6.5 | 6.5 | dark-blue waves with shore foam, an island with a rocky top and palms, a sailboat; moire and checker patterns in the foreground water |
 | 08.12 22:41 | DeepSeek-V4.1-Flash | EXL3 2.25 bpw | Maya | low | 100% | **6.5** | 7 | 5 | 5 | 6 | blue waves with foam, a very dark island with palms, a small sailboat; the island is low-lit and the sky white |
 | 02.11 04:47 | DeepSeek-V4.1-Flash | Maya-XS | Maya | high | 100% | **6.5** | 6 | 7 | 6 | 5 | a dark green island with palms and a rock peak, grey-blue water with soft glints; the island's shadow side is dark and the boat is small |
 | 26.10 16:43 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | low | 100% | **6.5** | 7 | 6 | 7 | 6 | low: sun glint and foam rings around the island; palm crowns look bushy and odd; sailboat small but clear |
@@ -191,7 +196,8 @@ How the picture looks, 1-10 per part (from [ratings_scene.json](ratings_scene.js
 | 05.11 09:51 | DeepSeek-V4.1-Flash | EXL3 2.9 bpw | Maya | high, 60 min | 96% | **6.5** | 7 | 6 | 6.5 | 6 | blue water with wave ridges, dotted foam rings around the island, green island with palms, a small sailboat |
 | 29.10 23:10 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | high, 60 min | 96% | **6.5** | 7 | 6 | 6 | 6 | turquoise water with sun glints and foam, a green island with palms and a rock peak (dark side), a small boat; the island is dark-sided and the boat small |
 | 27.10 00:01 | DeepSeek-V4.1-Flash | Maya-S | Maya | high, 60 min | 96% | **6.5** | 8 | 5 | 6 | 7 | high: turquoise water with strong glints, but the island's peak is almost black (lighting); sailboat clear |
-| 09.12 22:50 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | medium | 100% | **6** | 5.5 | 7 | 7 | 6 | island with palms and a dark peak, a sailboat; the water has a repeating grid pattern in the waves |
+| 09.12 22:50 | ERNIE-5.5-Flash | MXFP4 | basalt | medium | 100% | **6** | 5.5 | 7 | 7 | 6 | island with palms and a dark peak, a sailboat; the water has a repeating grid pattern in the waves |
+| 13.12 22:17 | DeepSeek-V4.1-Flash | EXL3 2.25 bpw | Maya | high | 96% | **6** | 6 | 5.5 | 6 | 6.5 | dark waves with strong sun glitter and a clear sailboat; the sky is blown out, the island is a dark dome and the water shows a grid |
 | 04.12 02:12 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | low | 96% | **6** | 6.5 | 5 | 6 | 5 | dark navy water with soft waves and a warm sun glint; backlit dark island with palms and a pale sailboat, washed-out sky |
 | 26.10 14:34 | GLM-5.3-Flash | EXL3 4.10 bpw | Maya | high, 180 min | 96% | **6** | 8 | 4 | 6 | 5 | turquoise water with a sun-glitter path and foam, a good sky; the island and palms are very dark |
 | 27.11 22:01 | Ling-3.2-air | Maya-L | Maya | default (high) | 96% | **5** | 6 | 4 | 6 | 4 | wavy water with a teal lagoon ring, but banding stripes on the waves; the island is a dark tent-shaped sheet with a few palms, a small boat |
@@ -200,10 +206,12 @@ How the picture looks, 1-10 per part (from [ratings_scene.json](ratings_scene.js
 | 26.10 12:55 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | medium | 100% | **4** | 4 | 3 | 5 | 3 | a flat sand cone with tiny palms; dark blocky water; the boat is a thin sail on an almost invisible hull |
 | 04.12 22:23 | Qwen4-35B-A3B | UD-Q4_K_XL | Strata | medium | 91% | **4** | 3 | 6 | 4 | 5 | the sea reads as sand: a beige, dune-like surface around a dark, low-lit island with palms and a small sailboat; the sky is grey and flat |
 | 03.11 17:51 | DeepSeek-V4.1-Flash | UD-IQ3_XXS | Maya | high, 60 min | 83% | **4** | 3 | 5 | 3 | 4 | sand-coloured wavy plane instead of water, black sky with no horizon, dim lighting; green island with palms and a small boat (visible in the other shots); reads as a desert island at night |
-| 07.12 20:19 | ERNIE-5.5-Flash | MXFP4 | llama.cpp | medium | 96% | **3** | 1 | 6 | 6 | 5 | no sea: the island stands on a flat sand-coloured plane under a grey sky; the palms, rocks and a small sailboat are clear, with soft shadows |
+| 07.12 20:19 | ERNIE-5.5-Flash | MXFP4 | basalt | medium | 96% | **3** | 1 | 6 | 6 | 5 | no sea: the island stands on a flat sand-coloured plane under a grey sky; the palms, rocks and a small sailboat are clear, with soft shadows |
+| 12.12 21:18 | DeepSeek-V4.1-Flash | EXL3 2.25 bpw | Maya | high | 91% | **3** | 0 | 6 | 5 | 4 | no sea: the island is a bent sheet of sand hanging in a flat blue sky; palms with long shadows and the boat are clear |
 | 26.10 11:37 | DeepSeek-V4.1-Flash | Maya-S | Maya | high | 87% | **3** | 0 | 7 | 6 | 6 | no ocean on screen: the water shader does not compile; the island itself is good (sand ring, rocks, palms) |
 | 28.11 17:12 | Inkling-2-Mini | SQ-20 | Strata | high (Strata config) | 20% | **1** | 1 | 1 | 1 | 1 | the page does not load: white frames |
 | 30.11 10:46 | Inkling-2-Small | IQ2_XXS-mix | Maya | default (high), 60 min | 0% | **1** | 1 | 1 | 1 | 1 | does not compile or load: white frames |
+| 13.12 23:11 | DeepSeek-V4.1-Flash | EXL3 2.68 bpw | Maya | high | 83% | **0** | 0 | 0 | 0 | 0 | a white, overexposed frame: nothing of the scene is visible |
 | 27.11 21:09 | Ling-3.2-air | Maya-L | Maya | default (high) | 0% | **0** | 0 | 0 | 0 | 0 | does not compile or load: no picture |
 | 28.11 21:28 | Qwen3.8-Flash-Next | NVFP4 GPTQ | Strata | xhigh, 60 min | 0% | **0** | 0 | 0 | 0 | 0 | no picture: the task hit the 60-minute limit |
 

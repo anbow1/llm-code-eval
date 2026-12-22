@@ -252,14 +252,76 @@
   },
   "20261215-101418_DeepSeek-V4.1-Flash-1214-UD_Q2_K_XL-maya-linux-ENG": {
     "watch": 7.5,
-    "watch_note": "gilded perlage plate, large readable train, barrel with the mainspring, balance with blued hairspring, striped cock and blued screws; labels overlap"
+    "watch_note": "gilded perlage plate, large readable train, barrel with the mainspring, balance with blued hairspring, striped cock and blued screws; labels overlap",
+    "rocket": 0,
+    "rocket_note": "no answer: the model stopped while still thinking"
   },
   "20261214-073137_ERNIE-5.5-Flash-STQ-basalt-linux-ENG": {
     "watch": 4,
-    "watch_note": "gilded plate with blued screws and jewels, but three plain striped discs cover the train, balance and escapement; the mechanism cannot be seen"
+    "watch_note": "gilded plate with blued screws and jewels, but three plain striped discs cover the train, balance and escapement; the mechanism cannot be seen",
+    "rocket": 1.5,
+    "rocket_note": "white, overexposed frames at 2 s and 4 s; above 100 km only stars and a line"
   },
   "20261213-182412_ERNIE-5.5-Flash-MXFP4-basalt-linux-ENG": {
     "watch": 5.5,
-    "watch_note": "white perlage plate with labelled wheels, balance, hairspring and seconds dial; pale wheels fade into the plate and the gold bridges look crude"
+    "watch_note": "white perlage plate with labelled wheels, balance, hairspring and seconds dial; pale wheels fade into the plate and the gold bridges look crude",
+    "rocket": 8,
+    "rocket_note": "clean pad, tower, Falcon 9 and flame at 2 s and 4 s; above 100 km the rocket with its flame, stars and the Earth's limb (blown out to white)"
+  },
+  "20261212-193417_ERNIE-5.5-Flash-MXFP4-basalt-linux-ENG": {
+    "watch": 5.5,
+    "watch_note": "gold perlage plate, blued hands and screws, labelled parts; thick plain grey bridges cover most of the train and the wheels are discs with holes",
+    "rocket": 2,
+    "rocket_note": "no rocket and no pad in any frame: only sky and sea, then stars above the Earth's limb"
+  },
+  "20261212-203821_DeepSeek-V4.1-Flash-EXL3-2.25bpw-maya-linux-ENG": {
+    "watch": 6.5,
+    "watch_note": "dark, contrasty movement with large toothed wheels, mainspring, jewels in chatons and a polished rim; the plate is a rectangle, the labels are blurred, and the watch passes only 23% of the checks",
+    "rocket": 6.5,
+    "rocket_note": "rocket, tower, masts and a strong glow at 2 s and 4 s; above 100 km the flame is two flat red cones"
+  },
+  "20261213-154548_ERNIE-5.5-Flash-MXFP4-basalt-linux-ENG": {
+    "watch": 6,
+    "watch_note": "complete train with barrel, balance and hairspring, all easy to follow, with shadows; the plate is flat and the black label boxes cover parts",
+    "rocket": 5.5,
+    "rocket_note": "detailed lattice tower and rocket at 2 s and 4 s, but the smoke is a blown-out white mass; above 100 km only stars"
+  },
+  "20261213-170033_ERNIE-5.5-Flash-MXFP4-basalt-linux-ENG": {
+    "watch": 5,
+    "watch_note": "white perlage plate with gold bridges and blued screws; the movement is small in the frame and the bridges hide the train",
+    "rocket": 6.5,
+    "rocket_note": "Falcon 9, tower and pad readable at 2 s and 4 s with a large white glare; above 100 km a dark rocket with flame over a patterned Earth"
+  },
+  "20261213-215141_DeepSeek-V4.1-Flash-EXL3-2.25bpw-maya-linux-ENG": {
+    "watch": 5.5,
+    "watch_note": "square gold plate with a clear train, mainspring, balance and large jewels; flat, toy-like materials and labels that blend into the wheels",
+    "rocket": 2,
+    "rocket_note": "the camera is far too high: the pad is a small square at 4 s, the rocket is never visible, and the land is a flat green rectangle above 100 km"
+  },
+  "20261213-223655_DeepSeek-V4.1-Flash-EXL3-2.68bpw-maya-linux-ENG": {
+    "watch": 4.5,
+    "watch_note": "striped ring-shaped bridges cover the train, the labels overlap the parts, soft picture; the barrel and balance can be recognised",
+    "rocket": 1,
+    "rocket_note": "black frames at 2 s and 4 s, above 100 km blocky land and sea with no rocket and no dark sky"
+  },
+  "20261215-155350_DeepSeek-V4.1-Flash-1214-EXL3-2.9bpw-32k-maya-linux-ENG": {
+    "watch": 5.5,
+    "watch_note": "polished copper plate with well-lit wheels, mainspring, balance and jewels, but the bridges float around the plate and are not on the movement"
+  },
+  "20261215-163546_DeepSeek-V4.1-Flash-1214-UD-IQ3_XXS-32k-maya-linux-ENG": {
+    "watch": 5.5,
+    "watch_note": "coarse gold perlage, striped bridges, balance with hairspring and many labels; the bridges cover most of the train"
+  },
+  "20261215-170601_DeepSeek-V4.1-Flash-1214-UD_Q2_K_XL-Q6ngram-32k-maya-linux-ENG": {
+    "watch": 1,
+    "watch_note": "the page does not start (one wrong line in the code): no movement"
+  },
+  "20261215-194317_1214-Maya-XS-32k-regrade-ENG": {
+    "watch": 2,
+    "watch_note": "a black picture with only five labels: the movement is not shown"
+  },
+  "20261216-010941_DeepSeek-V4.1-Flash-1214-UD_Q2_K_XL-32k-claude-code-ENG": {
+    "watch": 8,
+    "watch_note": "the most complete watch so far: gilded perlage plate, striped bridges with blued screws and jewels, ratchet wheel, balance and labels on leader lines; slightly soft picture. Made in the Claude Code harness"
   }
 }

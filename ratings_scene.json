@@ -311,5 +311,69 @@
     "boat": 6.5,
     "overall": 7,
     "note": "dark-blue water with foam, a green island with palms and a sailboat; no visible grid pattern"
+  },
+  "20261212-201425_ERNIE-5.5-Flash-MXFP4-basalt-linux-SCENE": {
+    "water": 6.5,
+    "island": 6,
+    "light": 7,
+    "boat": 5,
+    "overall": 6.5,
+    "note": "teal sea with a sun and its glitter, foam rings around the island; plain cone hill, the boat is small and a checker pattern shows in the foreground"
+  },
+  "20261212-211854_DeepSeek-V4.1-Flash-EXL3-2.25bpw-maya-linux-SCENE": {
+    "water": 0,
+    "island": 6,
+    "light": 5,
+    "boat": 4,
+    "overall": 3,
+    "note": "no sea: the island is a bent sheet of sand hanging in a flat blue sky; palms with long shadows and the boat are clear"
+  },
+  "20261213-162619_ERNIE-5.5-Flash-MXFP4-basalt-linux-SCENE": {
+    "water": 7.5,
+    "island": 7.5,
+    "light": 7.5,
+    "boat": 6.5,
+    "overall": 7.5,
+    "note": "blue swell with sun glitter and light clouds, a green island with rocks, palms and long shadows, a sailboat at the beach"
+  },
+  "20261213-174250_ERNIE-5.5-Flash-MXFP4-basalt-linux-SCENE": {
+    "water": 6,
+    "island": 6.5,
+    "light": 6.5,
+    "boat": 6.5,
+    "overall": 6.5,
+    "note": "dark-blue waves with shore foam, an island with a rocky top and palms, a sailboat; moire and checker patterns in the foreground water"
+  },
+  "20261213-185741_ERNIE-5.5-Flash-MXFP4-basalt-linux-SCENE": {
+    "water": 7,
+    "island": 6.5,
+    "light": 8,
+    "boat": 6.5,
+    "overall": 7,
+    "note": "warm sunset sky with a sun and its path on turquoise swell, a sailboat; the island is a dark, simple cone"
+  },
+  "20261213-221714_DeepSeek-V4.1-Flash-EXL3-2.25bpw-maya-linux-SCENE": {
+    "water": 6,
+    "island": 5.5,
+    "light": 6,
+    "boat": 6.5,
+    "overall": 6,
+    "note": "dark waves with strong sun glitter and a clear sailboat; the sky is blown out, the island is a dark dome and the water shows a grid"
+  },
+  "20261213-231159_DeepSeek-V4.1-Flash-EXL3-2.68bpw-maya-linux-SCENE": {
+    "water": 0,
+    "island": 0,
+    "light": 0,
+    "boat": 0,
+    "overall": 0,
+    "note": "a white, overexposed frame: nothing of the scene is visible"
+  },
+  "20261214-074421_ERNIE-5.5-Flash-STQ-basalt-linux-SCENE": {
+    "water": 7,
+    "island": 7,
+    "light": 6.5,
+    "boat": 5,
+    "overall": 6.5,
+    "note": "teal water with foam and glitter, an island with a grey peak, grass and palms with shadows; the small boat seems to stand on the sand"
   }
 }

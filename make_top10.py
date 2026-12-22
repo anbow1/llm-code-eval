@@ -589,6 +589,8 @@ def build_engineering_gallery(task):
     eye = ms.engineering_ratings()
     tid = {"watch": "e1_watch_unitas", "rocket": "e2_rocket_launch"}[task]
 
+    runs = [r for r in runs if tid in r["tasks"]]  # some runs did only one of the two tasks
+
     # one run per model version: the best by eye for this task, then by the automatic score; a version whose runs
     # are all unrated or 0 still gets its best run, so no version is left out
     groups = {}
@@ -598,6 +600,12 @@ def build_engineering_gallery(task):
             for rs in groups.values()]
     keep.sort(key=lambda r: (-eye.get(r["run"], {}).get(task, -1), -r["overall"]))
 
+    def stats(res):
+        """Time, tokens and speed; a run graded from a file may have recorded none of them."""
+        s, t, v = res.get("gen_seconds"), res.get("tokens"), res.get("tok_per_s")
+        return " · ".join([f"{s / 60:.1f} min" if s else "time not recorded",
+                           f"{t / 1000:.1f}k tokens" if t else "tokens not recorded"] + ([f"{v:.0f} tok/s"] if v else []))
+
     def caption(r):
         d = json.loads((folder / r["run"] / "summary.json").read_text(encoding="utf-8"))
         res = next((x for x in d["results"] if x["id"] == tid), {})
@@ -605,7 +613,7 @@ def build_engineering_gallery(task):
         x = eye.get(r["run"], {})
         return f"""<div class="cap"><div class="model">{e(r['quant'])} <span class="sc">{(res.get('score') or 0) * 100:.0f}%</span></div>
 <div class="sub">{e(r['model'])} · {e(r['backend'])} · {e(ms.gpu_short(r['gpu']))} · {e(r['effort'])} · {ms.when(r['run'])}</div>
-<div class="sub">{(res.get('gen_seconds') or 0) / 60:.1f} min · {(res.get('tokens') or 0) / 1000:.1f}k tokens · {res.get('tok_per_s') or 0:.0f} tok/s</div>
+<div class="sub">{stats(res)}</div>
 {f'<div class="warn">failed: {e(", ".join(failed))}</div>' if failed else '<div class="okc">all checks passed</div>'}
 <div class="eye"><b>By eye {x.get(task, 0):g}/10</b></div><div class="sub">{e(x.get(task + "_note", ""))}</div></div>"""
 
