@@ -20,9 +20,11 @@ HERE = Path(__file__).resolve().parent
 
 def describe(label, model):
     """Readable model / quant / backend from the run label and model path (case-insensitive)."""
-    m = f"{label} {model}".replace("\\", "/").lower()
+    m = f"{label} {model}".replace("\\", "/").lower().replace("ud_", "ud-")
     # the engine label wins over the file format: an EXL3 file run in Maya is a Maya run
     backend = ("Maya" if re.search(r"[_-]maya(?![a-z0-9])", m) else "Strata" if re.search(r"[_-]strata(?![a-z0-9])", m)
+               else "basalt" if re.search(r"[_-]basalt(?![a-z0-9])", m)
+               else "Claude Code harness" if "claude-code" in m  # an agent run; the label does not name the engine
                else "ExLlamaV3" if "exl3" in m else "llama.cpp")
     bit = re.search(r"(\d\.\d+)\s*-?bit", m)
     bpw = re.search(r"(\d\.\d+)\s*-?bpw|(\d\.\d+)_exl3|exl3-(\d)(\d{2})", m)
@@ -56,10 +58,13 @@ def describe(label, model):
             quant = "Maya-M"  # GLM-5.3 Maya-M derisked: a model file made for the Maya engine
         name = "GLM-5.3-Flash derisked" if "derisked" in m else "GLM-5.3-Flash"
         return name, quant, backend
-    if re.search(r"deepseek|ds-?4|dsv4", m):
+    snapshot = re.search(r"(?<![0-9])1214(?![0-9])", m)  # the 14 Dec DeepSeek-V4.1-Flash: its own model in the tables
+    if snapshot or re.search(r"deepseek|ds-?4|dsv4", m):
         # DeepSeek-V4: Flash or Pro; quant from a GGUF name, an EXL3 bpw or an N-bit label
-        ver = "V4.1" if re.search(r"v?4[._]1(?![0-9])", m) else "V4"
+        ver = "V4.1" if snapshot or re.search(r"v?4[._]1(?![0-9])", m) else "V4"
         name = f"DeepSeek-{ver}-" + ("Pro" if re.search(r"[_-]pro(?![a-z0-9])", m) else "Flash")
+        if snapshot:
+            name += " 1214"
         gguf = re.search(r"(ud-)?i?q\d_[a-z0-9]+(_[a-z]{1,2})?", m)
         exl2 = re.search(r"exl2\.(\d)", m)  # "exl2.9": EXL2 at 2.9 bpw
         # the Coder build of GSQ-RCO is a different file from the general one: its own label
@@ -78,9 +83,13 @@ def describe(label, model):
             quant = "Maya-" + re.search(r"maya-([sml])(?![a-z0-9])", m).group(1).upper()  # a file made for Maya
         else:
             quant = "?"
+        if "q6ngram" in m:
+            quant += " Q6 ngram"
+        if "palfix" in m:
+            quant += " (fixed by hand)"  # one line of the model's code was corrected: not the model's own result
         return name, quant, backend
-    if "ernie" in m:  # ERNIE-5.5-Flash preview, MXFP4 files; llama.cpp unless the label names another engine
-        return "ERNIE-5.5-Flash", "MXFP4" if "mxfp4" in m else "?", backend
+    if "ernie" in m:  # ERNIE-5.5-Flash preview; llama.cpp unless the label names another engine
+        return "ERNIE-5.5-Flash", "MXFP4" if "mxfp4" in m else "STQ" if "stq" in m else "?", backend
     if "qwen4" in m:  # Qwen4-35B-A3B (unsloth/Qwen4-35B-A3B-GGUF)
         gguf = re.search(r"(ud-)?i?q\d_[a-z0-9]+(_[a-z]{1,2})?", m)
         quant = gguf.group(0).upper() if gguf else "?"
@@ -233,6 +242,11 @@ def load_runs(folder):
         name, quant, backend = describe(label, d.get("model", ""))
         gen_s = sum(r.get("gen_seconds") or 0 for r in d["results"])
         effort = s.get("reasoning_effort") or default_effort(name, backend)
+        budget = re.search(r"-(\d+)k(?![a-z0-9])", label.lower())
+        if name.endswith(" 1214") and budget and not s.get("reasoning_effort"):
+            effort = f"thinking limit {budget.group(1)}k"
+        # graded from a file: "minutes", VRAM and RAM are those of the grading, not of the model
+        external = s.get("external")
         if name.startswith("GLM") and effort == "medium":
             # GLM-5.3-Flash's chat template has no "medium": the runs labelled medium actually ran at high
             effort = "high"
@@ -253,14 +267,17 @@ def load_runs(folder):
             "three": round(d["three"], 1) if d.get("three") is not None else None,
             "finished_only": round(S["answered_score"], 1) if S.get("answered_score") is not None else None,
             "answered": f"{S.get('tasks_answered')}/{S.get('tasks_total')}",
-            "minutes": d["minutes"], "tokens": S.get("tokens_total"), "thinking": S.get("reasoning_tokens_total"),
-            "answer_tokens": (S.get("tokens_total") or 0) - (S.get("reasoning_tokens_total") or 0),
+            "minutes": (round(gen_s / 60, 1) or None) if external else d["minutes"], "tokens": S.get("tokens_total") or (None if external else S.get("tokens_total")),
+            "thinking": S.get("reasoning_tokens_total") if S.get("tokens_total") or not external else None,
+            "answer_tokens": (S["tokens_total"] - (S.get("reasoning_tokens_total") or 0)) if S.get("tokens_total")
+            else None if external else 0,
             "gen_minutes": round(gen_s / 60, 1),
             # average speed from time: all generated tokens / total generation time (incl. prompt + first token)
             "tok_s_time": round(S["tokens_total"] / gen_s, 1) if gen_s and S.get("tokens_total") else None,
             "tokens_approx": any(r.get("tokens_approx") for r in d["results"]),
-            "tok_s": S.get("tok_per_s"), "vram_gb": R.get("vram_peak_gb"), "ram_gb": R.get("ram_peak_gb"),
-            "disk_read_gb": R.get("disk_read_gb"),
+            "tok_s": S.get("tok_per_s"), "vram_gb": None if external else R.get("vram_peak_gb"),
+            "ram_gb": None if external else R.get("ram_peak_gb"),
+            "disk_read_gb": None if external else R.get("disk_read_gb"),
             "tasks": {r["id"]: (round(r["score"] * 100), r["status"]) for r in d["results"]},
             # per task: tokens, generation seconds, tokens estimated? (for the per-task speed rankings)
             "task_stats": {r["id"]: (r.get("tokens") or 0, r.get("gen_seconds") or 0, bool(r.get("tokens_approx")))
@@ -268,11 +285,11 @@ def load_runs(folder):
             "tools": round(d["tools"], 1) if d.get("tools") is not None else None,
             "n_tasks": len(d["results"]),
             "broken": sum(is_broken(r) for r in d["results"]),
-            "practical": round(practical_score(d["results"]), 1),
+            "practical": None if external and not gen_s else round(practical_score(d["results"]), 1),
             "limits": s.get("limits") or ("lenient" if (s.get("max_tokens") or 0) > PRACTICAL_TOKENS else "practical"),
             "answers": {r["id"]: answer_hash(f.parent / r["id"]) for r in d["results"]},
         })
-    runs.sort(key=lambda r: (-r["overall"], r["minutes"]))
+    runs.sort(key=lambda r: (-r["overall"], r["minutes"] or 1e9))
     return runs
 
 
@@ -293,8 +310,8 @@ def main():
                 w.writerow([r[c] for c in cols] + [r["tasks"].get(t, ("", ""))[0] for t in all_ids])
 
         lines = [title, "", note, "",
-                 "Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5 (the GPU column says "
-                 "which). All runs: temperature 1.0, sampling preset recommended by the model maker, "
+                 "Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5; since 12 Dec also "
+                 "RTX 5090 + RTX 4080 in one PC (the GPU column says which). All runs: temperature 1.0, sampling preset recommended by the model maker, "
                  + {"results_scene": "60-minute and 98,304-token limit for the task (30 minutes in the first runs).",
                     "results_engineering": "120-minute and 196,608-token limit per task."}.get(
                      folder, "60-minute and 65,536-token limit per task (98,304 tokens in the runs from 30 Sep).") + " Settings that were run more than once "
@@ -569,10 +586,10 @@ def section(runs, best_table=False):
     for key, rs in groups.items():
         tok = [r["tokens"] for r in rs if r["tokens"]]
         gen = sum(r["gen_minutes"] for r in rs)
-        agg.append((key, rs, mean([r["overall"] for r in rs]), mean([r["minutes"] for r in rs]), mean(tok),
+        agg.append((key, rs, mean([r["overall"] for r in rs]), mean([r["minutes"] for r in rs if r["minutes"] is not None]), mean(tok),
                     sum(tok) / (gen * 60) if gen and len(tok) == len(rs) else None,
                     max((r["vram_gb"] for r in rs if r["vram_gb"] is not None), default=None)))
-    agg.sort(key=lambda a: (-a[2], a[3]))
+    agg.sort(key=lambda a: (-a[2], a[3] or 1e9))
     lines = ["## Mean per setting", "",
              "**Score @10 min/32k** = the score if every task had to finish within 10 minutes and 32,768 tokens "
              "(the `--limits practical` profile; later tasks count as 0). **Broken** = share of tasks where "
@@ -585,10 +602,10 @@ def section(runs, best_table=False):
         lo, hi = min(r["overall"] for r in rs), max(r["overall"] for r in rs)
         ap = "~" if any(r["tokens_approx"] for r in rs) else ""
         rng = f"{n(lo, 0)}–{n(hi, 0)}" if len(rs) > 1 else "–"
-        prac = mean([r["practical"] for r in rs])
+        prac = mean([r["practical"] for r in rs if r["practical"] is not None])
         broken = 100 * sum(r["broken"] for r in rs) / max(1, sum(r["n_tasks"] for r in rs))
         lines.append(f"| {i} | {model} | {quant} | {backend} | {gpu} | {effort} | {len(rs)} | **{n(sc)}%** "
-                     f"| {rng} | {n(prac)}% | {n(broken, 0)}% | {n(mins)} | {ap}{k(tok)} | {n(tps)} | {n(vram)} |")
+                     f"| {rng} | {n(prac)}{'%' if prac is not None else ''} | {n(broken, 0)}% | {n(mins)} | {ap}{k(tok)} | {n(tps)} | {n(vram)} |")
 
     lines += stability_table(groups)
 

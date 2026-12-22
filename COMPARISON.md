@@ -65,8 +65,8 @@ Base has no by-eye ratings.
 | GLM | GSQ-RCO 3.5-bit | Maya | high | 5 | 92.2 | 1,919 | +190 % | 62.3 | 20.1 |
 | GLM | GSQ-RCO 3.5-bit | llama.cpp | high | 1 | 93.9 | 1,354 | – | 47.1 | 14.4 |
 | GLM | Maya-M | Maya | high | 2 | 85.1 | 2,301 | – | 69.4 | 24.2 |
-| ERNIE | MXFP4 | llama.cpp | low | 2 | 86.1 | 2,850 | (base) | 79.2 | 43.5 |
-| ERNIE | MXFP4 | llama.cpp | medium | 1 | 100.0 | 4,468 | +57 % | 83.9 | 37.7 |
+| ERNIE | MXFP4 | basalt | low | 2 | 86.1 | 2,850 | (base) | 79.2 | 43.5 |
+| ERNIE | MXFP4 | basalt | medium | 1 | 100.0 | 4,468 | +57 % | 83.9 | 37.7 |
 | Qwen3.8-Flash-Next | EXL3 5.05 bpw | ExLlamaV3 | medium | 1 | 90.6 | 2,504 | – | 71.8 | 36.2 |
 | Qwen3.8-Flash-Next | EXL3 5.05 bpw | ExLlamaV3 | xhigh | 1 | 79.2 | 17,598 | – | 97.1 | 34.5 |
 | Qwen3.8-Flash-Next | GSQ-RCO IQ1_M | Strata | medium | 1 | 45.1 | 2,992 | – | 75.9 | 174.3 |
