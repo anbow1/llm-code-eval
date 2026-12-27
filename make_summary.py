@@ -26,6 +26,9 @@ def describe(label, model):
                else "basalt" if re.search(r"[_-]basalt(?![a-z0-9])", m)
                else "Claude Code harness" if "claude-code" in m  # an agent run; the label does not name the engine
                else "ExLlamaV3" if "exl3" in m else "llama.cpp")
+    harness = "Claude Code" if "claude-code" in m else "Deep Code" if "deepcode" in m else ""
+    if harness and not backend.startswith(harness):
+        backend += f" + {harness}"  # a coding agent on a named engine
     bit = re.search(r"(\d\.\d+)\s*-?bit", m)
     bpw = re.search(r"(\d\.\d+)\s*-?bpw|(\d\.\d+)_exl3|exl3-(\d)(\d{2})", m)
     if re.search(r"27b|3\.8-27[_-]", m):
@@ -75,6 +78,8 @@ def describe(label, model):
             quant = f"EXL2 2.{exl2.group(1)} bpw"
         elif gguf:
             quant = gsq_prefix + gguf.group(0).upper()
+        elif "stq" in m:
+            quant = "STQ" + (f" {float(bpw.group(1)):g} bpw" if bpw and bpw.group(1) else "")
         elif bit:
             quant = gsq_prefix + f"{bit.group(1)}-bit"
         elif re.search(r"maya-xs(?![a-z0-9])", m):
@@ -89,7 +94,7 @@ def describe(label, model):
             quant += " (fixed by hand)"  # one line of the model's code was corrected: not the model's own result
         return name, quant, backend
     if "ernie" in m:  # ERNIE-5.5-Flash preview: every run was made in basalt, also those that do not say so
-        return "ERNIE-5.5-Flash", "MXFP4" if "mxfp4" in m else "STQ" if "stq" in m else "?", "basalt"
+        return "ERNIE-5.5-Flash", "MXFP4" if "mxfp4" in m else "STQ" if "stq" in m else "?", "basalt" + (f" + {harness}" if harness else "")
     if "qwen4" in m:  # Qwen4-35B-A3B (unsloth/Qwen4-35B-A3B-GGUF)
         gguf = re.search(r"(ud-)?i?q\d_[a-z0-9]+(_[a-z]{1,2})?", m)
         quant = gguf.group(0).upper() if gguf else "?"
@@ -133,6 +138,8 @@ def default_effort(name, backend):
         # Maya: Ling has only Off / High, Inkling defaults to high (0.9). Strata's Inkling runs used a run config
         # with reasoning_effort "high" (Strata's run config takes none / low / medium / high only)
         return "high (Strata config)" if backend == "Strata" else "default (high)"
+    if name.endswith(" 1214") and backend.startswith("basalt"):
+        return "default (high)"  # what basalt reports for this model
     return "default (xhigh)"
 
 
