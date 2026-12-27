@@ -95,6 +95,10 @@ def describe(label, model):
         return name, quant, backend
     if "ernie" in m:  # ERNIE-5.5-Flash preview: every run was made in basalt, also those that do not say so
         return "ERNIE-5.5-Flash", "MXFP4" if "mxfp4" in m else "STQ" if "stq" in m else "?", "basalt" + (f" + {harness}" if harness else "")
+    if re.search(r"(?<![a-z])hy4", m):  # Tencent Hy4 / Hy4.1-flash
+        quant = ("STQ" + (f" {float(bpw.group(1)):g} bpw" if bpw and bpw.group(1) else "") if "stq" in m
+                 else "NVFP4" if "nvfp4" in m else "?")
+        return "Hy4.1-Flash" if re.search(r"hy4[._]1", m) else "Hy4-Flash", quant, backend
     if "qwen4" in m:  # Qwen4-35B-A3B (unsloth/Qwen4-35B-A3B-GGUF)
         gguf = re.search(r"(ud-)?i?q\d_[a-z0-9]+(_[a-z]{1,2})?", m)
         quant = gguf.group(0).upper() if gguf else "?"
@@ -138,8 +142,8 @@ def default_effort(name, backend):
         # Maya: Ling has only Off / High, Inkling defaults to high (0.9). Strata's Inkling runs used a run config
         # with reasoning_effort "high" (Strata's run config takes none / low / medium / high only)
         return "high (Strata config)" if backend == "Strata" else "default (high)"
-    if name.endswith(" 1214") and backend.startswith("basalt"):
-        return "default (high)"  # what basalt reports for this model
+    if name.startswith("Hy4") or name.endswith(" 1214") and backend.startswith("basalt"):
+        return "default (high)"  # what basalt reports for these models
     return "default (xhigh)"
 
 
