@@ -1,0 +1,16 @@
+{
+  "20261227-203013_DeepSeek-V4.1-Flash-1214-STQ-2.75bpw-basalt-claude-code-GAME": {
+    "vehicle": 2,
+    "surroundings": 4.5,
+    "motion": 4,
+    "overall": 2.5,
+    "note": "the hull and the turret are missing (one constant is used before it is set, so their size is not a number): only side skirts, tracks, wheels and a floating gun barrel can be seen; plain cone trees, a white band at the shore; the water colour is good"
+  },
+  "20261227-212142_Hy4.1-Flash-STQ-4.00bpw-basalt-claude-code-GAME": {
+    "vehicle": 7,
+    "surroundings": 7,
+    "motion": 7.5,
+    "overall": 7,
+    "note": "a recognisable BMP-1 with a flat turret, hatches, antenna, dirty skirts and a trim vane that comes up in the water; layered trees in haze, muddy banks, water with waves, depth colour, wake and spray; still low-poly, wheels and tracks are simple"
+  }
+}

@@ -284,11 +284,12 @@ def load_runs(folder):
             "answered": f"{S.get('tasks_answered')}/{S.get('tasks_total')}",
             "minutes": (round(gen_s / 60, 1) or None) if external else d["minutes"], "tokens": S.get("tokens_total") or (None if external else S.get("tokens_total")),
             "thinking": S.get("reasoning_tokens_total") if S.get("tokens_total") or not external else None,
-            "answer_tokens": (S["tokens_total"] - (S.get("reasoning_tokens_total") or 0)) if S.get("tokens_total")
+            "answer_tokens": (S["tokens_total"] - (S.get("reasoning_tokens_total") or 0))
+            if S.get("tokens_total") and not (external and S.get("reasoning_tokens_total") is None)
             else None if external else 0,
             "gen_minutes": round(gen_s / 60, 1),
             # average speed from time: all generated tokens / total generation time (incl. prompt + first token)
-            "tok_s_time": round(S["tokens_total"] / gen_s, 1) if gen_s and S.get("tokens_total") else None,
+            "tok_s_time": round(S["tokens_total"] / gen_s, 1) if gen_s and S.get("tokens_total") and not external else None,  # an agent's time includes its tools
             "tokens_approx": any(r.get("tokens_approx") for r in d["results"]),
             "tok_s": S.get("tok_per_s"), "vram_gb": None if external else R.get("vram_peak_gb"),
             "ram_gb": None if external else R.get("ram_peak_gb"),
@@ -338,6 +339,8 @@ def main():
             lines += eye_table(runs)
         if folder == "results_engineering":
             lines += eye_table_engineering(runs)
+        if folder == "results_game":
+            lines += eye_table_game(runs)
         lines += ["- **Avg tok/s (from time)** = all generated tokens ÷ total generation time of all tasks "
                   "(including prompt processing and waiting for the first token). This is the real working speed.",
                   "- **tok/s (decode)** = average over tasks, measured from the first token to the end (pure writing "
@@ -532,6 +535,23 @@ def eye_table_engineering(runs):
     return out + [""]
 
 
+def eye_table_game(runs):
+    """The game runs with their automatic score next to the by-eye rating (ratings_game.json)."""
+    p = HERE / "ratings_game.json"
+    rt = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
+    rows = [(rt[r["run"]], r) for r in runs if r["run"] in rt]
+    if not rows:
+        return []
+    out = ["## By eye", "", "How real it looks, 1-10 (from [ratings_game.json](ratings_game.json): rated from land.png, entry.png, "
+           "river.png and exit.png, software renderer).", "",
+           "| Run | Model | Quant | Backend | Effort | Auto score | Overall | Vehicle | Surroundings | Motion | Notes |",
+           "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for e, r in sorted(rows, key=lambda x: -x[0]["overall"]):
+        out.append(f"| {when(r['run'])} | {r['model']} | {r['quant']} | {r['backend']} | {r['effort']} | {r['overall']:.0f}% | "
+                   f"**{e['overall']:g}** | {e['vehicle']:g} | {e['surroundings']:g} | {e['motion']:g} | {e['note']} |")
+    return out + [""]
+
+
 def eye_table(runs):
     """The scene runs with their automatic score next to the by-eye rating."""
     rt = scene_ratings()
@@ -603,7 +623,7 @@ def section(runs, best_table=False):
         tok = [r["tokens"] for r in rs if r["tokens"]]
         gen = sum(r["gen_minutes"] for r in rs)
         agg.append((key, rs, mean([r["overall"] for r in rs]), mean([r["minutes"] for r in rs if r["minutes"] is not None]), mean(tok),
-                    sum(tok) / (gen * 60) if gen and len(tok) == len(rs) else None,
+                    sum(tok) / (gen * 60) if gen and len(tok) == len(rs) and all(r["tok_s_time"] for r in rs) else None,
                     max((r["vram_gb"] for r in rs if r["vram_gb"] is not None), default=None)))
     agg.sort(key=lambda a: (-a[2], a[3] or 1e9))
     lines = ["## Mean per setting", "",
