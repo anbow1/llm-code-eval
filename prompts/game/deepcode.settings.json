@@ -1,0 +1,20 @@
+{
+  "env": {
+    "MODEL": "deepseek-v4.1-flash-1214",
+    "BASE_URL": "http://127.0.0.1:8081/v1",
+    "API_KEY": "local"
+  },
+  "contextWindow": "128K",
+  "autoCompactWindow": "100K",
+  "thinkingEnabled": true,
+  "reasoningEffort": "high",
+  "temperature": 1.0,
+  "multimodal": "off",
+  "telemetryEnabled": false,
+  "subagent": { "maxDepth": 0 },
+  "permissions": {
+    "allow": ["read-in-cwd", "write-in-cwd", "delete-in-cwd"],
+    "deny": ["network", "mcp", "write-out-cwd", "delete-out-cwd", "mutate-git-log"],
+    "defaultMode": "allowAll"
+  }
+}
