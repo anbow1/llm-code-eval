@@ -503,6 +503,45 @@ The checks were tested with a reference solution ([reference/s1_ocean_island.ts]
 
 Test fixes on 28 Oct (re-graded with `regrade.py`): the escape wheel was measured at exactly t = 1 s, where 120 summed steps of 1/120 s land just before the 5th beat, so every correct `floor(5*t)` lost a beat (now measured at 1.1 s); the exploded view was read from local positions and right after `explode()`, which missed parts on a moving parent and animated views (now world positions, after the parts stop moving; the prompt now says `explode(f)` applies at once); a blank white frame passed the flame-core and smoke checks (now rejected); the flame check needed a deep orange and the space check a mean brightness, which failed a realistic white-yellow flame and a sun in the frame (now a warm colour and the median); the resize check waited 0.4 s, too short for heavy scenes in the software renderer (now 3 s).
 
+## Game suite: a swimming BWP-1
+
+One Three.js task about building a game scene with real physics ([tasks_game.py](tasks_game.py)), 60 minutes. A BMP-1 / BWP-1
+drives down a river bank, swims across and climbs out. It has to float because of its volume and mass: the checks change the
+mass, the start and the attitude, so a prepared animation fails. There is no shooting. 25 checks plus the 5 usual ones:
+
+- **model:** real proportions, named parts, drawn where the physics says it is, in frame on the four pictures;
+- **floating:** submerged volume = mass / 1000 at 10.5, 13.2 and 15 t, deeper when loaded, sinks at 21 t, deck above the water;
+- **motion:** heave, roll and pitch die out, 7 km/h in the water, coasts to a stop, turns both ways, moves with the waves;
+- **land and banks:** stands on its tracks, accelerates, wheels roll without slipping, the banks change the pitch, no jumps;
+- **time:** the result does not depend on how the time is split into steps.
+
+How real it looks is rated by eye from `land.png`, `entry.png`, `river.png` and `exit.png`. The reference
+([reference/g1_amphibious.ts](reference/g1_amphibious.ts)) passes 30 of 30. Broken versions (one draught for every mass, no damping,
+no righting moment, a fast boat, swapped steering, coarse time steps, sliding wheels, a wake on land, a drawn vehicle that
+leaves the physics) each lost the right checks.
+
+A model alone: `python run_eval.py --suite game --label <name>` and the usual server options. With a coding agent:
+
+```
+python make_game_kit.py --out G:\runs\bwp-1214
+```
+
+makes a folder with the task, the working rules (`AGENTS.md`, the same text as `CLAUDE.md`), settings for Deep Code (set the port
+and the model name in `.deepcode/settings.json`) and `check.py`, which the agent runs to test its work and to see the time used.
+Then either let local-coder's executor do it without an architect:
+
+```
+python -m local_coder run --backend maya --cwd G:\runs\bwp-1214 --max-turns 150 --task "Read AGENTS.md and TASK.md, then do the task in TASK.md."
+```
+
+or start `deepcode` in that folder and paste the same sentence. Grade it with
+
+```
+python make_game_kit.py --grade G:\runs\bwp-1214 --label <Model>-<quant>-<harness> --tokens 98000 --reasoning-tokens 60000
+```
+
+The time comes from the clock of `check.py`; work after minute 60 is not graded. The token counts are optional.
+
 ## Engineering suite: tasks
 
 Two Three.js tasks that test physics and mechanics, not only the picture. Run with `--suite engineering` (120 min and 196,608 tokens per task, 1280 x 720; slow setups at about 25 tok/s need that much). Each run saves a `scene.html` per task, like the scene suite. The checks read the simulation through hooks, so they test the numbers:

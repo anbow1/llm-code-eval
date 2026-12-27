@@ -13,13 +13,14 @@ from pathlib import Path
 
 import tasks as T
 import tasks_engineering as TEN
+import tasks_game as TG
 import tasks_scene as TSC
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "prompts"
 JOBS = [("scene", TSC, "s1_ocean_island"), ("engineering", TEN, "e1_watch_unitas"),
-        ("engineering", TEN, "e2_rocket_launch")]
-LIMITS = {"scene": "60 min and 98,304 tokens", "engineering": "120 min and 196,608 tokens"}
+        ("engineering", TEN, "e2_rocket_launch"), ("game", TG, "g1_amphibious")]
+LIMITS = {"scene": "60 min and 98,304 tokens", "engineering": "120 min and 196,608 tokens", "game": "60 min and 131,072 tokens"}
 
 
 def three_version():

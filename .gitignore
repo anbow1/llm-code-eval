@@ -9,3 +9,4 @@ __pycache__/
 results_scene/*/*/bundle.js
 results_engineering/*/*/bundle.js
 video_work/
+results_game/*/*/bundle.js

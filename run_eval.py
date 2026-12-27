@@ -37,6 +37,7 @@ import tasks_practical as TP
 import tasks_tools as TT
 import tasks_scene as TSC
 import tasks_engineering as TEN
+import tasks_game as TG
 
 SUITES = {  # module, results folder, run-name suffix
     "base": (T, "results", ""),
@@ -45,17 +46,18 @@ SUITES = {  # module, results folder, run-name suffix
     "tools": (TT, "results_tools", "-TOOLS"),
     "scene": (TSC, "results_scene", "-SCENE"),
     "engineering": (TEN, "results_engineering", "-ENG"),
+    "game": (TG, "results_game", "-GAME"),
 }
 # --limits. practical: what is still useful in daily work. 95% of the fully solved tasks so far took under
 # 10 minutes and under 19k tokens; above 32k tokens only about half were solved. lenient: the old defaults.
 LIMITS = {
-    "practical": {"max_tokens": 32768, "task_timeout_min": {"tools": 5, "scene": 60, "engineering": 120},
+    "practical": {"max_tokens": 32768, "task_timeout_min": {"tools": 5, "scene": 60, "engineering": 120, "game": 60},
                   "default_timeout_min": 10,
-                  "budget_min": {"base": 30, "hard": 30, "practical": 30, "tools": 15, "scene": 65, "engineering": 245}},
+                  "budget_min": {"base": 30, "hard": 30, "practical": 30, "tools": 15, "scene": 65, "engineering": 245, "game": 65}},
     # scene: one large task, 60 min (30 min was too short for the large models: they were cut off while still working)
     # engineering: 120 min per task (slow setups at ~25 tok/s need about 180k tokens in that time)
-    "lenient": {"max_tokens": 98304, "task_timeout_min": {"scene": 60, "engineering": 120}, "default_timeout_min": 60,
-                "budget_min": {"scene": 65, "engineering": 245}, "suite_max_tokens": {"engineering": 196608}},
+    "lenient": {"max_tokens": 98304, "task_timeout_min": {"scene": 60, "engineering": 120, "game": 60}, "default_timeout_min": 60,
+                "budget_min": {"scene": 65, "engineering": 245, "game": 65}, "suite_max_tokens": {"engineering": 196608, "game": 131072}},
 }
 
 HERE = Path(__file__).resolve().parent
@@ -870,7 +872,8 @@ def main():
     ap.add_argument("--suite", choices=list(SUITES), default="base",
                     help="base = 10 original tasks, hard = 6 harder tasks, practical = 6 everyday tasks, "
                          "tools = 7 tool-calling tasks, scene = 1 large graphics task (ocean, boat, island), "
-                         "engineering = 2 physics and mechanics tasks (watch movement, rocket launch)")
+                         "engineering = 2 physics and mechanics tasks (watch movement, rocket launch), "
+                         "game = 1 game scene with physics (a swimming BWP-1)")
     ap.add_argument("--only", choices=["python", "three"], default=None)
     ap.add_argument("--tasks", default="", help="comma list of task ids, e.g. t5_raycast_click,p1_parse_duration")
     ap.add_argument("--headed", action="store_true", help="show the browser window")

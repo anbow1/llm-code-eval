@@ -200,10 +200,14 @@ SUITES = {
                     "Cape Canaveral (thrust-to-weight, burn, gravity turn, plume and steam at the pad, the Karman line "
                     "with a dark sky and stars). How real it looks is rated by eye from each run's pictures and "
                     "scene.html."),
+    "game": ("results_game", "RESULTS_TABLE_GAME.md", "# Results table: game suite (--suite game)",
+             "1 game scene with real physics (60 min): a BWP-1 drives down a river bank, swims across and climbs out "
+             "(Three.js). The checks change the mass, the start and the attitude and measure draught, damping, speed and "
+             "the crossing; how real it looks is rated by eye from the four saved pictures."),
 }
 # the suites the family tables (GLM, DeepSeek) and their mean cover; the scene suite has its own table and gallery
-FAMILY_SUITES = {k: v for k, v in SUITES.items() if k not in ("scene", "engineering")}
-N_TASKS = {"base": 10, "hard": 6, "practical": 6, "tools": 7, "scene": 1, "engineering": 2}
+FAMILY_SUITES = {k: v for k, v in SUITES.items() if k not in ("scene", "engineering", "game")}
+N_TASKS = {"base": 10, "hard": 6, "practical": 6, "tools": 7, "scene": 1, "engineering": 2, "game": 1}
 # "practical" limits, applied after the fact to runs made with the older, lenient ones
 PRACTICAL_SECONDS, PRACTICAL_TOKENS = 600, 32768
 BROKEN_STATUS = ("max_tokens", "task_timeout", "no_answer", "max_turns")
@@ -313,7 +317,8 @@ def main():
                  "Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5; since 12 Dec also "
                  "RTX 5090 + RTX 4080 in one PC (the GPU column says which). All runs: temperature 1.0, sampling preset recommended by the model maker, "
                  + {"results_scene": "60-minute and 98,304-token limit for the task (30 minutes in the first runs).",
-                    "results_engineering": "120-minute and 196,608-token limit per task."}.get(
+                    "results_engineering": "120-minute and 196,608-token limit per task.",
+                    "results_game": "60-minute limit for the task (131,072 tokens for a model without an agent)."}.get(
                      folder, "60-minute and 65,536-token limit per task (98,304 tokens in the runs from 30 Sep).") + " Settings that were run more than once "
                  "are averaged under \"Mean per setting\"" + (", and ranked by their best run under \"Best run per "
                  "setting\"" if folder == "results_hard" else "") + "; every single run is listed under \"Every run\".", ""]
