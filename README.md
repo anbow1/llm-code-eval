@@ -520,6 +520,8 @@ How real it looks is rated by eye from `land.png`, `entry.png`, `river.png` and 
 no righting moment, a fast boat, swapped steering, coarse time steps, sliding wheels, a wake on land, a drawn vehicle that
 leaves the physics) each lost the right checks.
 
+(On Linux use `python3` and paths such as `~/runs/bwp-1214`.)
+
 A model alone: `python run_eval.py --suite game --label <name>` and the usual server options. With a coding agent:
 
 ```

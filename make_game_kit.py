@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """A folder in which a coding agent (Claude Code with local-coder, Deep Code, ...) does a task of the game suite.
 
+(on Linux: python3, and a path such as ~/runs/bwp-1214)
+
     python make_game_kit.py --out G:\\runs\\bwp-1214                 make the folder
     python make_game_kit.py --grade G:\\runs\\bwp-1214 --label NAME [--tokens 98000 --reasoning-tokens 60000]
 
@@ -42,11 +44,21 @@ def task_text():
             "installed.\n\n## Rules for the file\n\n" + rules + "\n\n## What to build\n\n" + prompt + "\n")
 
 
+def python_cmd():
+    """How to call this same Python from the agent's shell: 'python', 'python3', or the full path (a venv)."""
+    for name in ("python", "python3"):
+        found = shutil.which(name)
+        if found and Path(found).absolute() == Path(sys.executable).absolute():
+            return name
+    return f'"{sys.executable}"' if " " in sys.executable else sys.executable
+
+
 def make(out):
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         sys.exit(f"{out} is not empty: choose a new folder")
     rules = (HERE / "prompts" / "game" / "AGENTS.md").read_text(encoding="utf-8")
+    rules = rules.replace("python check.py", f"{python_cmd()} check.py")
     (out / ".deepcode").mkdir()
     shutil.copy(HERE / "prompts" / "game" / "deepcode.settings.json", out / ".deepcode" / "settings.json")
     for name, text in (("AGENTS.md", rules), ("CLAUDE.md", rules), ("TASK.md", task_text()), ("check.py", CHECK_PY),
