@@ -19,5 +19,12 @@
     "motion": 6.5,
     "overall": 6.5,
     "note": "the best vehicle so far: a sharp nose, camouflage paint, turret, long barrel, wheels with hubs and separate track links, a trim vane in the water; the surroundings are weaker: faceted bushes, simple cone trees, smooth water with a white blob of sun and a hard white shore band; the draught in the text line is wrong on land"
+  },
+  "20261228-075902_DeepSeek-V4.1-Flash-1214-STQ-2.25bpw-24k-basalt-claude-code-GAME": {
+    "vehicle": 5,
+    "surroundings": 6,
+    "motion": 6.5,
+    "overall": 5.5,
+    "note": "a complete but plain vehicle: slab sides, a cone for a turret, black wheels without detail, a noisy camouflage texture and a trim vane that is much too large; the river is good, with waves, depth colour and foam along the bank; simple cone trees in haze"
   }
 }
