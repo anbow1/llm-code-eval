@@ -12,6 +12,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5; since 12
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Hy4.1-Flash | STQ 4 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | 1 | **100.0%** | – | 0.0% | 0% | 15.6 | 57.1k | n/a | n/a |
 | 2 | DeepSeek-V4.1-Flash 1214 | STQ 2.75 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | 1 | **100.0%** | – | 0.0% | 0% | 34.1 | 92.4k | n/a | n/a |
+| 3 | Hy4.1-Flash | STQ 4 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k, high quality (120 min) | 1 | **100.0%** | – | 0.0% | 0% | 79.0 | n/a | n/a | n/a |
 
 ## Every run
 
@@ -19,6 +20,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5; since 12
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 28.12 09:24 | Hy4.1-Flash | STQ 4 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | **100.0%** | n/a | 100.0 | 15.6 | 57.1k | n/a | n/a | **n/a** | n/a | n/a | n/a |
 | 2 | 28.12 08:58 | DeepSeek-V4.1-Flash 1214 | STQ 2.75 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | **100.0%** | n/a | 100.0 | 34.1 | 92.4k | n/a | n/a | **n/a** | n/a | n/a | n/a |
+| 3 | 28.12 12:40 | Hy4.1-Flash | STQ 4 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k, high quality (120 min) | **100.0%** | n/a | 100.0 | 79.0 | n/a | n/a | n/a | **n/a** | n/a | n/a | n/a |
 
 ## Score per task (%)
 
@@ -26,6 +28,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5; since 12
 |---|---|---|
 | 28.12 09:24 | Hy4.1-Flash STQ 4 bpw (basalt + Claude Code) / thinking limit 24k | 100 |
 | 28.12 08:58 | DeepSeek-V4.1-Flash 1214 STQ 2.75 bpw (basalt + Claude Code) / thinking limit 24k | 100 |
+| 28.12 12:40 | Hy4.1-Flash STQ 4 bpw (basalt + Claude Code) / thinking limit 24k, high quality (120 min) | 100 |
 
 ## By eye
 
@@ -33,6 +36,7 @@ How real it looks, 1-10 (from [ratings_model3d.json](ratings_model3d.json): rate
 
 | Run | Model | Quant | Backend | Effort | Auto score | Overall | Likeness | Detail | Materials | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 28.12 12:40 | Hy4.1-Flash | STQ 4 bpw | basalt + Claude Code | thinking limit 24k, high quality (120 min) | 100% | **8.5** | 8.5 | 8.5 | 8 | the closest to the photo: faded paint with dust and ragged dried mud on the lower part, stepped side armour with bolts and handles, headlight boxes in the right place, a thin gun, the tan inside of the open hatch, brown wheels and rusty track. Wrong: the nose and mudguards are one curved piece, the shackles are large hoops, the tiles are only thin lines, the open hatch sits on the turret instead of the hull, the track bends sharply at the front, the side armour still reaches past the rear |
 | 28.12 09:24 | Hy4.1-Flash | STQ 4 bpw | basalt + Claude Code | thinking limit 24k | 100% | **7.5** | 8 | 8 | 6 | close to the photo: two stepped layers on the side, the lower one with handles, a tiled front plate in two blocks, mudguards, a well-shaped turret with a mantlet, sights, stowage and a ribbed launcher, a gun of the right length, a track that goes round the wheels, a rear ramp with a door. Wrong: the headlights sit at the top of the front plate, a black gap under it, the side armour reaches past the rear, sprocket and idler are too low; mud as small flat rectangles, no dust |
 | 28.12 08:58 | DeepSeek-V4.1-Flash 1214 | STQ 2.75 bpw | basalt + Claude Code | thinking limit 24k | 100% | **6.5** | 7 | 6.5 | 5.5 | clearly an M2A2: a tiled front plate in two blocks with bolts, headlight boxes with orange signals, the launcher on the left, a turret with hatches and grenade launchers, wheels with hubs. Wrong: the gun reaches 0.8 m past the hull and has a thick muzzle, the side is one flat wall instead of two stepped layers, the track is a band with sharp corners, the turret is low and too far forward; clean, even paint with almost no dust |
 
