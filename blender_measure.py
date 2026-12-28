@@ -80,6 +80,24 @@ def topology(o):
             "print": sum(x * x + 2 * y * y + 3 * z * z for x, y, z in key)}  # tells two builds apart
 
 
+def image_color(socket):
+    """The image that feeds a socket: its median colour (0-1) and the share of it where green is not below red, or None."""
+    todo, seen = [l.from_node for l in socket.links], set()
+    while todo:
+        n = todo.pop()
+        if n.name in seen:
+            continue
+        seen.add(n.name)
+        if n.type == "TEX_IMAGE" and n.image and n.image.size[0]:
+            import numpy as np
+            px = np.empty(len(n.image.pixels), dtype=np.float32)
+            n.image.pixels.foreach_get(px)
+            px = px.reshape(-1, n.image.channels)[::37, :3]
+            return {"median": [float(v) for v in np.median(px, axis=0)], "green": float((px[:, 1] >= px[:, 0]).mean())}
+        todo += [l.from_node for i in n.inputs for l in i.links]
+    return None
+
+
 def measure():
     objs = load()
     every = {o.name: o for o in bpy.context.scene.objects}
@@ -106,6 +124,9 @@ def measure():
         if o.name.startswith(("wheel_", "sprocket_", "idler_")):  # turned about its axle it must stay in place
             r = Matrix.Translation(origin) @ Matrix.Rotation(math.radians(47), 4, "Y") @ Matrix.Translation(-origin)
             rec["turned"] = box(points(fam, r))
+        if o.name.startswith("track_"):
+            low = [p.x for p in points(fam) if p.z < 0.03]
+            rec["contact"] = [min(low), max(low)] if low else None  # the part of the track that lies on the ground
         if o.name == "turret":
             r = Matrix.Translation(origin) @ Matrix.Rotation(math.radians(180), 4, "Z") @ Matrix.Translation(-origin)
             rec["turned"] = box(points(fam, r))
@@ -115,6 +136,7 @@ def measure():
         if b:
             g = lambda k: b.inputs[k].default_value if k in b.inputs else None
             data["materials"][m.name] = {"color": list(g("Base Color"))[:3], "textured": b.inputs["Base Color"].is_linked,
+                                         "image": image_color(b.inputs["Base Color"]),
                                          "rough": g("Roughness"), "metal": g("Metallic")}
     data["no_material"] = [o.name for o in objs if not any(s.material for s in o.material_slots)]
     data["box"] = box(points([o for o in objs if o.name != "antenna" and "gun_barrel" not in

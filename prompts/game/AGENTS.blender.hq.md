@@ -8,15 +8,18 @@ the work, not the end.
 
 1. **Look (5 min).** Run `python check.py --start`. Open `reference.png`, every `ref_*.png` (enlarged parts of it) and, if they exist,
    `reference_front.png`, `reference_side.png`, `reference_rear.png` and
-   `reference_extra*.png` (the same version from other sides). Read each shape from at
+   `reference_extra*.png` (the same version from other sides, black and white on purpose: they are for the shapes only). Read each shape from at
    least two photos: a photo from the side gives heights and lengths, one from the front gives widths. Write what you see into
    `REVIEW.md`: at least 25 separate shapes, each with its place, its size against the length of the vehicle, and its colour.
-2. **Build (to about minute 35).** All shapes, until `python check.py` passes every check.
+   Then **measure**: in the side photo a road wheel is 0.61 m high. That gives the pixels per metre: write a table of the places and heights of the
+   wheels (their gaps are not all equal), skirts, side armour, turret, launcher and ramp in metres, and build from that table.
+2. **Build (to about minute 40).** All shapes, until `python check.py` passes every check.
 3. **Review rounds (to about minute 105).** At least 8 rounds. In each round:
    - run `python check.py --shots` and open `shots/compare.png` (the photo beside your model). If there are `compare_front.png`,
      `compare_side.png` and `compare_rear.png`, open a different one of them in each round;
    - write the 5 biggest differences into `REVIEW.md`, the worst first: proportions, then outline, then shapes, then surface;
    - fix all 5, run `python check.py`, and start the next round.
+   When a shape is still wrong after two rounds, delete its function and build it again from the table. Do not add small parts to a wrong shape.
    Every round must find something new. "Looks good" is not a result: look at another part (nose, lights, front plate, side armour, skirts,
    wheels, track, turret front, sights, launcher, roof, rear).
 4. **Surface: at least 3 of the rounds.** See below.
@@ -46,7 +49,10 @@ Even, clean colour is what makes a model look like a toy. Plain material values 
   places. Leave out what `reference.png` does not have: camouflage nets, ropes, bags, crew, dark or brown panels fixed to the side,
   boxes on the hatches, and an extra sight on a post at the right rear of the turret.
 - `TASK.md` comes before the photo: hatches are closed even if they are open in a photo, and the driver's hatch is on the hull.
-- The track follows the wheels, the sprocket and the idler in smooth curves, without a corner.
+- Objects of their own, besides the names in `TASK.md`: `mudguard_L`, `mudguard_R` (rounded, over the front of each track), `shackle_1` to
+  `shackle_4` (a small eye with a U-shaped shackle, in two pairs on the nose), `ramp_door` (the oval door in the ramp, with hinges and a
+  handle), `rear_box_L`, `rear_box_R` (the boxes beside the ramp, with the tail lights above them).
+- The track lies on the ground only under the road wheels and rises to the sprocket and the idler directly from the first and the last wheel. It follows the wheels, the sprocket and the idler in smooth curves, without a corner.
 - Nothing floats and nothing passes through something else. Look for black gaps and parts that stick out, also from the rear.
 
 ## Tools and rules

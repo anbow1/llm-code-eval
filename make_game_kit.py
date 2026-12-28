@@ -94,7 +94,7 @@ def make(out, T, photo, high=False, views=None, start=None):
         img.save(out / "reference.png")
         settings["multimodal"] = "on"
         for name, f in (views or {}).items():
-            v = Image.open(f).convert("RGB")
+            v = Image.open(f).convert("L")  # black and white: they are for the shapes, the paint comes from reference.png
             v.thumbnail((1600, 1600))
             v.save(out / f"reference_{name}.png")
         if high:  # six enlarged, overlapping parts: a model sees a whole photo only at a low resolution
@@ -153,11 +153,30 @@ def goals(kit, m, passed):
     O, M, box = m["objects"], m["materials"], lambda n: m["objects"][n]["box"]
     paint = [M[x] for n in ("hull", "turret", "skirt_L") for x in O[n]["materials"][:1] if x in M]
     front = m["box"][1][0]
+    size = lambda n: [box(n)[1][i] - box(n)[0][i] for i in range(3)]
+    here = lambda *names: all(n in O for n in names)
+    c = O["track_L"].get("contact")
+    past = [c[1] - O["wheel_L1"]["origin"][0], O["wheel_L6"]["origin"][0] - c[0]] if c else None
+    pic = next((p["image"] for p in paint if p.get("image")), None)
     out = [("paint, wheels and tracks use images", bool(paint) and all(p["textured"] for p in paint) and
             all(any(M[x]["textured"] for x in O[n]["materials"] if x in M) for n in ("wheel_L1", "track_L"))),
            ("the gun ends near the front of the hull", front - 1.2 <= box("gun_barrel")[1][0] <= front + 0.3),
            ("headlights low, just above the mudguards", 1.3 <= (box("headlight_L")[0][2] + box("headlight_L")[1][2]) / 2 <= 1.85),
            ("no part reaches more than 5 cm past 6.55 m of length", m["box"][1][0] - m["box"][0][0] <= 6.65),
+           ("the paint is a dark olive green, not sand: in the image, green is not below red in at least 40% of the pixels and the median "
+            "green is at most 0.42 (the light in the pictures is warm)" + (f"; now {pic['green'] * 100:.0f}% and {pic['median'][1]:.2f}" if pic else ""),
+            bool(pic) and pic["green"] >= 0.4 and pic["median"][1] <= 0.42),
+           (f"the lower skirt ends near the top of the wheels, at 0.60 to 0.80 m (now {box('skirt_L')[0][2]:.2f})", 0.60 <= box("skirt_L")[0][2] <= 0.80),
+           ("the track leaves the ground at the first and the last road wheel, at most 0.20 m past their axles" + (f" (now {past[0]:.2f} and {past[1]:.2f})" if past else ""),
+            bool(past) and max(past) <= 0.20),
+           ("mudguard_L and mudguard_R are objects of their own, 0.45 to 0.75 m wide",
+            here("mudguard_L", "mudguard_R") and all(0.45 <= size(n)[1] <= 0.75 for n in ("mudguard_L", "mudguard_R"))),
+           ("shackle_1 to shackle_4 on the nose, each at most 0.35 m",
+            here(*(f"shackle_{i}" for i in range(1, 5))) and all(max(size(f"shackle_{i}")) <= 0.35 for i in range(1, 5))),
+           ("ramp_door on the ramp, 0.5 to 0.95 m wide and 0.8 to 1.35 m high",
+            here("ramp_door") and 0.5 <= size("ramp_door")[1] <= 0.95 and 0.8 <= size("ramp_door")[2] <= 1.35),
+           ("rear_box_L and rear_box_R beside the ramp, standing out at least 0.2 m",
+            here("rear_box_L", "rear_box_R") and all(size(n)[0] >= 0.2 for n in ("rear_box_L", "rear_box_R"))),
            ("at least 1000 small pieces", sum(o["pieces"] for n, o in O.items() if not n.startswith("track")) >= 1000),
            ("at least 80,000 triangles", sum(o["tris"] for o in O.values()) >= 80000)]
     for text, ok in out:
@@ -187,7 +206,8 @@ def check_model(kit, script, shots):
                 (f"reference_{v}.png", f"{v}.png", f"compare_{v}.png") for v in ("front", "side", "rear")]:
             if not ((kit / ref).exists() and (kit / "shots" / mine).exists()):
                 continue
-            a, c = Image.open(kit / ref).convert("RGB"), Image.open(kit / "shots" / mine).convert("RGB")
+            mode = "RGB" if ref == "reference.png" else "L"
+            a, c = (Image.open(x).convert(mode).convert("RGB") for x in (kit / ref, kit / "shots" / mine))
             a, c = (x.resize((round(x.width * 800 / x.height), 800)) for x in (a, c))
             both = Image.new("RGB", (a.width + c.width + 10, 800))
             both.paste(a, (0, 0))
