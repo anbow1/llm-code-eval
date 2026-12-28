@@ -1,0 +1,38 @@
+# Results table: 3D modelling suite (--suite model3d)
+
+1 vehicle as a game asset (60 min): a Blender script builds an M2A2 Bradley from a photo and real dimensions. The checks measure the exported model (proportions, named parts, axes of rotation, closed meshes, triangles); likeness and realism are rated by eye from four fixed renders.
+
+Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5; since 12 Dec also RTX 5090 + RTX 4080 in one PC (the GPU column says which). All runs: temperature 1.0, sampling preset recommended by the model maker, 60-minute limit for the task (131,072 tokens for a model without an agent). Settings that were run more than once are averaged under "Mean per setting"; every single run is listed under "Every run".
+
+## Mean per setting
+
+**Score @10 min/32k** = the score if every task had to finish within 10 minutes and 32,768 tokens (the `--limits practical` profile; later tasks count as 0). **Broken** = share of tasks where generation itself failed: ran out of tokens or time, stopped mid-thought, looped, or gave no final answer.
+
+| # | Model | Quant | Backend | GPU | Reasoning effort | Runs | Mean score | Min–max | Score @10 min/32k | Broken | Mean time (min) | Mean tokens | Avg tok/s (from time) | VRAM GB |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | DeepSeek-V4.1-Flash 1214 | STQ 2.75 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | 1 | **100.0%** | – | 0.0% | 0% | 34.1 | n/a | n/a | n/a |
+
+## Every run
+
+| # | Run | Model | Quant | Backend | GPU | Reasoning effort | Score | Python | Three.js | Time (min) | Total tokens | of which thinking | Answer | Avg tok/s (from time) | tok/s (decode) | VRAM GB | RAM GB |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 28.12 08:58 | DeepSeek-V4.1-Flash 1214 | STQ 2.75 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | **100.0%** | n/a | 100.0 | 34.1 | n/a | n/a | n/a | **n/a** | n/a | n/a | n/a |
+
+## Score per task (%)
+
+| Run | Model / effort | m1_bradley |
+|---|---|---|
+| 28.12 08:58 | DeepSeek-V4.1-Flash 1214 STQ 2.75 bpw (basalt + Claude Code) / thinking limit 24k | 100 |
+
+## By eye
+
+How real it looks, 1-10 (from [ratings_model3d.json](ratings_model3d.json): rated from photo.png, side.png, rear.png and detail.png, Blender Cycles).
+
+| Run | Model | Quant | Backend | Effort | Auto score | Overall | Likeness | Detail | Materials | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 28.12 08:58 | DeepSeek-V4.1-Flash 1214 | STQ 2.75 bpw | basalt + Claude Code | thinking limit 24k | 100% | **6.5** | 7 | 6.5 | 5.5 | clearly an M2A2: a tiled front plate in two blocks with bolts, headlight boxes with orange signals, the launcher on the left, a turret with hatches and grenade launchers, wheels with hubs. Wrong: the gun reaches 0.8 m past the hull and has a thick muzzle, the side is one flat wall instead of two stepped layers, the track is a band with sharp corners, the turret is low and too far forward; clean, even paint with almost no dust |
+
+- **Avg tok/s (from time)** = all generated tokens ÷ total generation time of all tasks (including prompt processing and waiting for the first token). This is the real working speed.
+- **tok/s (decode)** = average over tasks, measured from the first token to the end (pure writing speed).
+- `~` = token count partly estimated: the server did not report it for some tasks, or under-reported it (ExLlamaV3 / TabbyAPI on long answers), so it was estimated from the text length (see `fix_token_counts.py`).
+- (limit) = ran out of tokens, (time) = hit the 60-minute limit, (none) = stopped while still thinking, no answer.
