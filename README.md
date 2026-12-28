@@ -527,12 +527,14 @@ First runs (27–28 Dec 2026, Claude Code on basalt, RTX 5090 + RTX 4080; table:
 | Model | Checks | By eye | Time | Output tokens |
 |---|---|---|---|---|
 | Hy4.1-Flash STQ 4.00 bpw | **30 / 30** | **7** | 34 min | 103k |
-| DeepSeek-V4.1-Flash 1214 STQ 2.75 bpw, thinking limit 24k | **30 / 30** | 6.5 | 43 min | not recorded |
+| DeepSeek-V4.1-Flash 1214 STQ 2.75 bpw, thinking limit 24k | **30 / 30** | 6.5 | 43 min | 97k |
 | DeepSeek-V4.1-Flash 1214 STQ 2.75 bpw | 25 / 30 | 2.5 | 55 min | 131k |
 
 Without a limit, DeepSeek spent 85% of its tokens on thinking (one thought took about 15 minutes), wrote the file in one go and
 corrected it once. Its physics passes every check; all five failures come from one mistake, a constant used before it is set, so
-the hull and the turret are not drawn. With at most 24k tokens per thought it passes everything, 12 minutes sooner (one run each).
+the hull and the turret are not drawn. In the run with at most 24k tokens per thought it worked in small steps
+(28 edits) and passes everything, 12 minutes sooner. Its longest thought was about 15k tokens, below the limit, so the limit may not
+be the reason: one run each, `python3 analyze_agent.py <folder>` shows where the time of a run went.
 
 A model alone: `python run_eval.py --suite game --label <name>` and the usual server options. With a coding agent:
 
