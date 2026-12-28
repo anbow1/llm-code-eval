@@ -10,7 +10,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5; since 12
 
 | # | Model | Quant | Backend | GPU | Reasoning effort | Runs | Mean score | Min–max | Score @10 min/32k | Broken | Mean time (min) | Mean tokens | Avg tok/s (from time) | VRAM GB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | DeepSeek-V4.1-Flash 1214 | STQ 2.25 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | 1 | **100.0%** | – | 0.0% | 0% | 27.7 | n/a | n/a | n/a |
+| 1 | DeepSeek-V4.1-Flash 1214 | STQ 2.25 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | 1 | **100.0%** | – | 0.0% | 0% | 27.7 | 94.3k | n/a | n/a |
 | 2 | Hy4.1-Flash | STQ 4 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | default (high) | 1 | **100.0%** | – | 0.0% | 0% | 34.2 | 103.2k | n/a | n/a |
 | 3 | DeepSeek-V4.1-Flash 1214 | STQ 2.75 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | 1 | **100.0%** | – | 0.0% | 0% | 43.1 | 96.8k | n/a | n/a |
 | 4 | DeepSeek-V4.1-Flash 1214 | STQ 2.75 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | default (high) | 1 | **83.3%** | – | 0.0% | 0% | 55.1 | 131.0k | n/a | n/a |
@@ -19,7 +19,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5; since 12
 
 | # | Run | Model | Quant | Backend | GPU | Reasoning effort | Score | Python | Three.js | Time (min) | Total tokens | of which thinking | Answer | Avg tok/s (from time) | tok/s (decode) | VRAM GB | RAM GB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 28.12 07:59 | DeepSeek-V4.1-Flash 1214 | STQ 2.25 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | **100.0%** | n/a | 100.0 | 27.7 | n/a | n/a | n/a | **n/a** | n/a | n/a | n/a |
+| 1 | 28.12 07:59 | DeepSeek-V4.1-Flash 1214 | STQ 2.25 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | **100.0%** | n/a | 100.0 | 27.7 | 94.3k | n/a | n/a | **n/a** | n/a | n/a | n/a |
 | 2 | 27.12 21:21 | Hy4.1-Flash | STQ 4 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | default (high) | **100.0%** | n/a | 100.0 | 34.2 | 103.2k | n/a | n/a | **n/a** | n/a | n/a | n/a |
 | 3 | 28.12 06:57 | DeepSeek-V4.1-Flash 1214 | STQ 2.75 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | **100.0%** | n/a | 100.0 | 43.1 | 96.8k | n/a | n/a | **n/a** | n/a | n/a | n/a |
 | 4 | 27.12 20:30 | DeepSeek-V4.1-Flash 1214 | STQ 2.75 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | default (high) | **83.3%** | n/a | 83.3 | 55.1 | 131.0k | n/a | n/a | **n/a** | n/a | n/a | n/a |

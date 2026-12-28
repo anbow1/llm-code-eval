@@ -528,7 +528,7 @@ First runs (27–28 Dec 2026, Claude Code on basalt, RTX 5090 + RTX 4080; table:
 |---|---|---|---|---|
 | Hy4.1-Flash STQ 4.00 bpw | **30 / 30** | **7** | 34 min | 103k |
 | DeepSeek-V4.1-Flash 1214 STQ 2.75 bpw, thinking limit 24k | **30 / 30** | 6.5 | 43 min | 97k |
-| DeepSeek-V4.1-Flash 1214 STQ 2.25 bpw, thinking limit 24k | **30 / 30** | 5.5 | **28 min** | not recorded |
+| DeepSeek-V4.1-Flash 1214 STQ 2.25 bpw, thinking limit 24k | **30 / 30** | 5.5 | **28 min** | 94k |
 | DeepSeek-V4.1-Flash 1214 STQ 2.75 bpw | 25 / 30 | 2.5 | 55 min | 131k |
 
 Without a limit, DeepSeek spent 85% of its tokens on thinking (one thought took about 15 minutes), wrote the file in one go and
