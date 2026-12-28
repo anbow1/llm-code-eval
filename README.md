@@ -584,6 +584,7 @@ First runs (28 Dec 2026, Claude Code on basalt, RTX 5090 + RTX 4080; table: [RES
 |---|---|---|---|---|
 | Hy4.1-Flash STQ 4.00 bpw, thinking limit 24k, `--quality high` | **27 / 27** | **8.5** | 79 min | 228k |
 | the same model continued with photos from four sides (`-hq2-cont`) | **27 / 27** | 7.5 | +43 min | +121k |
+| the same model from nothing with photos from four sides and more goals (`-hq2`) | **27 / 27** | 8.5 | 94 min | 202k |
 | Hy4.1-Flash STQ 4.00 bpw, thinking limit 24k | **27 / 27** | 7.5 | **16 min** | 57k |
 | DeepSeek-V4.1-Flash 1214 STQ 2.75 bpw, thinking limit 24k | **27 / 27** | 6.5 | 34 min | 92k |
 
@@ -593,7 +594,7 @@ Grading also writes `view.html`, one file to look at the model in 3D in a browse
 `--quality high` makes a harder folder: 120 minutes, enlarged parts of the photo, the photo beside the model after every render, at
 least 8 rounds of finding and fixing the 5 biggest differences, and goals for painted textures with dust, mud and wear
 ([rules](prompts/game/AGENTS.blender.hq.md)). `--front`, `--side` and `--rear` add photos of the same version, each compared with a render from
-that side (label `-hq2`); `--extra` adds photos to look at only. `--start-from FOLDER` goes on from an earlier model instead of from nothing (label `-hq2-cont`). `check.py` says `READY` only then. The 27 checks are the same; end the label with `-hq`.
+that side (label `-hq2`); `--extra` adds photos to look at only. The model gets all photos but the main one in black and white, so that another vehicle's paint does not change the colour. `--start-from FOLDER` goes on from an earlier model instead of from nothing (label `-hq2-cont`). `check.py` says `READY` only then. The 27 checks are the same; end the label with `-hq`.
 
 The photo is not in this repository, because its licence is unknown: use your own photo of an M2A2 from the front left. Without
 `--photo` the agent works from the description alone; add `-nophoto` to the label. `blender` must be on PATH, or set `BLENDER`.

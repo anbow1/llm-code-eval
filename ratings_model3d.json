@@ -18,7 +18,7 @@
     "detail": 8.5,
     "materials": 8,
     "overall": 8.5,
-    "note": "the closest to the photo: faded paint with dust and ragged dried mud on the lower part, stepped side armour with bolts and handles, headlight boxes in the right place, a thin gun, the tan inside of the open hatch, brown wheels and rusty track. Wrong: the nose and mudguards are one curved piece, the shackles are large hoops, the tiles are only thin lines, the open hatch sits on the turret instead of the hull, the track bends sharply at the front, the side armour still reaches past the rear"
+    "note": "the most convincing surface: faded paint with dust and ragged dried mud on the lower part, stepped side armour with bolts and handles, headlight boxes in the right place, a thin gun, the tan inside of the open hatch, brown wheels and rusty track. Wrong: the nose and mudguards are one curved piece, the shackles are large hoops, the tiles are only thin lines, the open hatch sits on the turret instead of the hull, the track bends sharply at the front, the side armour still reaches past the rear"
   },
   "20261228-175933_Hy4.1-Flash-STQ-4.00bpw-24k-basalt-claude-code-hq2-cont-M3D": {
     "likeness": 7.5,
@@ -26,5 +26,12 @@
     "materials": 6.5,
     "overall": 7.5,
     "note": "continued from the high quality model with photos from four sides, and on the whole a step back. Better: raised armour tiles, separate arched mudguards, closed hatches, side armour that ends with the hull, fixing blocks on it. Worse: the paint drifted to a blotchy sand colour and the mud is gone; odd round plates on the nose instead of shackles, a dark disc on a flat rear wall instead of the ramp door, a louvre copied from another vehicle's panel; the corner in the track and the low skirts are unchanged"
+  },
+  "20261228-210322_Hy4.1-Flash-STQ-4.00bpw-24k-basalt-claude-code-hq2-M3D": {
+    "likeness": 9,
+    "detail": 8.5,
+    "materials": 6,
+    "overall": 8.5,
+    "note": "from nothing, with photos from four sides; the best shape so far, the side view is the closest to the photo of all: stepped side with low handles above clearly visible wheels, a track that rises to sprocket and idler, separate mudguards, raised tiles, a rear with boxes, lights and a cable ring. Wrong: pale vertical streaks on the paint like a bar code, no ragged mud, the upper side armour stands away from the narrow hull like a fence, long hoops instead of shackles, a dark wedge in front of the first skirt, a launcher that is too large, no open hatch"
   }
 }
