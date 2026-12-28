@@ -3,6 +3,8 @@
 
     --task bwp       a scene with a swimming BWP-1, TypeScript + Three.js (default)
     --task bradley   a 3D model of an M2A2 Bradley, a Blender script; add --photo FILE, the reference photo (not in the repo)
+    --quality high   with bradley: 120 minutes, at least 8 rounds of comparing the model with the photo, goals for the surface.
+                     The score is the same 27 checks; end the label with -hq, so that the runs are not mixed
 
 (on Linux: python3, and a path such as ~/runs/bwp-1214)
 
@@ -56,6 +58,14 @@ def task_of(kit):
     return next(t for t in TASKS.values() if t["id"] == tid)
 
 
+def info(kit):
+    return json.loads((kit / "kit.json").read_text(encoding="utf-8"))
+
+
+def limit_of(kit):
+    return info(kit).get("limit", LIMIT_MIN)
+
+
 def python_cmd():
     """How to call this same Python from the agent's shell: 'python', 'python3', or the full path (a venv:
     the agent may start from a terminal or an app in which it is not active)."""
@@ -66,11 +76,11 @@ def python_cmd():
     return f'"{sys.executable}"' if " " in sys.executable else sys.executable
 
 
-def make(out, T, photo):
+def make(out, T, photo, high=False):
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         sys.exit(f"{out} is not empty: choose a new folder")
-    rules = (HERE / "prompts" / "game" / T["rules"]).read_text(encoding="utf-8")
+    rules = (HERE / "prompts" / "game" / (T["rules"].replace(".md", ".hq.md") if high else T["rules"])).read_text(encoding="utf-8")
     rules = rules.replace("python check.py", f"{python_cmd()} check.py")
     (out / ".deepcode").mkdir()
     settings = json.loads((HERE / "prompts" / "game" / "deepcode.settings.json").read_text(encoding="utf-8"))
@@ -80,9 +90,16 @@ def make(out, T, photo):
         img.thumbnail((1600, 1600))
         img.save(out / "reference.png")
         settings["multimodal"] = "on"
+        if high:  # six enlarged, overlapping parts: a model sees a whole photo only at a low resolution
+            big = Image.open(photo).convert("RGB")
+            w, h = big.size
+            for i in range(6):
+                x, y = (i % 3) * 0.31 * w, (i // 3) * 0.42 * h
+                part = big.crop((int(x), int(y + 0.05 * h), int(x + 0.38 * w), int(y + 0.53 * h)))
+                part.resize((1200, round(1200 * part.height / part.width))).save(out / f"ref_{i + 1}.png")
     (out / ".deepcode" / "settings.json").write_text(json.dumps(settings, indent=2), encoding="utf-8")
     for name, text in (("AGENTS.md", rules), ("CLAUDE.md", rules), ("TASK.md", task_text(T)), ("check.py", CHECK_PY),
-                       ("kit.json", json.dumps({"repo": str(HERE), "task": T["id"]}, indent=1)),
+                       ("kit.json", json.dumps({"repo": str(HERE), "task": T["id"], **({"limit": 120, "rounds": 8} if high else {})}, indent=1)),
                        (".gitignore", ".check/\nshots/\n__pycache__/\n")):
         (out / name).write_text(text, encoding="utf-8")
     if shutil.which("git"):  # local-coder shows the agent's changes with git diff
@@ -113,8 +130,29 @@ def report(kit, res, measured, notes):
         print(f"{'ok  ' if ok else 'FAIL'} {k}" + (f": {measured[k]}" if measured.get(k) else ""))
     for n in notes[:12]:
         print("note:", n)
-    print(f"{sum(res.values())}/{len(res)} passed, {minutes_used(kit):.0f} of {LIMIT_MIN} minutes used")
+    print(f"{sum(res.values())}/{len(res)} passed, {minutes_used(kit):.0f} of {limit_of(kit)} minutes used")
     return 0 if all(res.values()) else 1
+
+
+def goals(kit, m, passed):
+    """High quality only: what the checks do not cover. Printed for the agent, not part of the score."""
+    O, M, box = m["objects"], m["materials"], lambda n: m["objects"][n]["box"]
+    paint = [M[x] for n in ("hull", "turret", "skirt_L") for x in O[n]["materials"][:1] if x in M]
+    front = m["box"][1][0]
+    out = [("paint, wheels and tracks use images", bool(paint) and all(p["textured"] for p in paint) and
+            all(any(M[x]["textured"] for x in O[n]["materials"] if x in M) for n in ("wheel_L1", "track_L"))),
+           ("the gun ends near the front of the hull", front - 1.2 <= box("gun_barrel")[1][0] <= front + 0.3),
+           ("headlights low, just above the mudguards", 1.3 <= (box("headlight_L")[0][2] + box("headlight_L")[1][2]) / 2 <= 1.85),
+           ("at least 1000 small pieces", sum(o["pieces"] for n, o in O.items() if not n.startswith("track")) >= 1000),
+           ("at least 80,000 triangles", sum(o["tris"] for o in O.values()) >= 80000)]
+    for text, ok in out:
+        print(f"{'goal met ' if ok else 'GOAL OPEN'} {text}")
+    f = kit / ".check" / "rounds"
+    done, need, mins = int(f.read_text()) if f.exists() else 0, info(kit)["rounds"], minutes_used(kit)
+    if (passed and done >= need and all(ok for _t, ok in out)) or mins >= 105:
+        print(f"READY: {done} rounds. Write NOTES.md and stop.")
+    else:
+        print(f"NOT READY: {done} of {need} review rounds. Run check.py --shots, open shots/compare.png, fix the 5 biggest differences.")
 
 
 def check_model(kit, script, shots):
@@ -129,7 +167,28 @@ def check_model(kit, script, shots):
             if (kit / ".check" / "run" / name).exists():
                 shutil.move(str(kit / ".check" / "run" / name), str(kit / "shots" / name))
                 print(f"wrote shots/{name}")
-    return report(kit, res, measured, notes)
+        if (kit / "shots" / "photo.png").exists() and (kit / "reference.png").exists():
+            from PIL import Image
+            a, c = Image.open(kit / "reference.png").convert("RGB"), Image.open(kit / "shots" / "photo.png").convert("RGB")
+            a, c = (x.resize((round(x.width * 800 / x.height), 800)) for x in (a, c))
+            both = Image.new("RGB", (a.width + c.width + 10, 800))
+            both.paste(a, (0, 0))
+            both.paste(c, (a.width + 10, 0))
+            both.save(kit / "shots" / "compare.png")
+            print("wrote shots/compare.png: the photo on the left, your model on the right")
+        f = kit / ".check" / "rounds"
+        # a round counts only when the script has changed since the last one
+        seen = kit / ".check" / "last_round.py"
+        if res["script_runs"] and (not seen.exists() or seen.read_text(encoding="utf-8") != code):
+            seen.write_text(code, encoding="utf-8")
+            f.write_text(str((int(f.read_text()) if f.exists() else 0) + 1))
+    rc = report(kit, res, measured, notes)
+    if "rounds" in info(kit) and not shots and measured.get("_data"):
+        try:
+            goals(kit, measured["_data"], rc == 0)
+        except (KeyError, IndexError, TypeError) as e:
+            print(f"NOT READY: the goals cannot be measured yet ({e})")
+    return rc
 
 
 def check(kit, argv):
@@ -139,7 +198,7 @@ def check(kit, argv):
     if "--start" in argv:
         if not (work / "started").exists():
             (work / "started").write_text(str(time.time()))
-        print(f"Clock started. {LIMIT_MIN} minutes.")
+        print(f"Clock started. {limit_of(kit)} minutes.")
         return 0
     T = task_of(kit)
     main_ts = kit / T["file"]
@@ -190,13 +249,14 @@ def grade(kit, label, tokens, reasoning):
     if (work / "started").exists():
         t0 = float((work / "started").read_text())
         mins = max(0.0, (main_ts.stat().st_mtime - t0) / 60)
-        if mins > LIMIT_MIN:
-            old = [f for f in sorted((work / "history").glob("*" + main_ts.suffix)) if float(f.stem) <= LIMIT_MIN]
+        limit = limit_of(kit)
+        if mins > limit:
+            old = [f for f in sorted((work / "history").glob("*" + main_ts.suffix)) if float(f.stem) <= limit]
             if not old:
-                sys.exit(f"{main_ts.name} is from minute {mins:.0f} and check.py saw no version within {LIMIT_MIN} minutes")
+                sys.exit(f"{main_ts.name} is from minute {mins:.0f} and check.py saw no version within {limit} minutes")
             src = old[-1]
             print(f"{main_ts.name} is from minute {mins:.0f}: grading the version of minute {float(src.stem):.0f} instead")
-            mins = float(LIMIT_MIN)
+            mins = float(limit)
     out = HERE / f"answers_{T['suite']}" / label
     out.mkdir(parents=True, exist_ok=True)
     shutil.copy(src, out / (T["id"] + main_ts.suffix))
@@ -211,6 +271,7 @@ def main():
     ap.add_argument("--out", type=Path, help="make a new task folder here")
     ap.add_argument("--task", choices=sorted(TASKS), default="bwp", help="which task --out prepares (default bwp)")
     ap.add_argument("--photo", type=Path, default=None, help="--task bradley: the reference photo, copied as reference.png")
+    ap.add_argument("--quality", choices=["normal", "high"], default="normal", help="--task bradley: high = 120 min and review rounds")
     ap.add_argument("--grade", type=Path, help="grade the work in a task folder")
     ap.add_argument("--label", default="", help="run name for --grade, e.g. DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-32k-deepcode")
     ap.add_argument("--tokens", type=int, default=None)
@@ -221,7 +282,9 @@ def main():
             ap.error(f"no such photo: {a.photo}")
         if a.task == "bradley" and not a.photo:
             print("No --photo: the agent gets only the description. Say so in the label, e.g. -nophoto.")
-        make(a.out.resolve(), TASKS[a.task], a.photo)
+        if a.quality == "high" and (a.task != "bradley" or not a.photo):
+            ap.error("--quality high needs --task bradley and --photo")
+        make(a.out.resolve(), TASKS[a.task], a.photo, a.quality == "high")
     elif a.grade and a.label:
         sys.exit(grade(a.grade.resolve(), a.label, a.tokens, a.reasoning_tokens))
     else:

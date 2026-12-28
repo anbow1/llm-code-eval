@@ -207,6 +207,7 @@ def run_blender_task(task, code, wd, shots=True, checks=True, say=None):
     d, n2 = measured(glb, wd, shots)
     notes += n2
     if d and checks:
+        say("_data", d)
         res.update(check(d, say))
         glb2, _s, _n = build(code, wd, "build2")
         d2 = measured(glb2, wd, False)[0] if glb2 else None

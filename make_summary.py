@@ -265,6 +265,8 @@ def load_runs(folder):
         budget = re.search(r"-(\d+)k(?![a-z0-9])", label.lower())
         if name.endswith((" 1214", "4.1-Flash")) and budget and not s.get("reasoning_effort"):
             effort = f"thinking limit {budget.group(1)}k"
+        if re.search(r"-hq(?![a-z0-9])", label.lower()):
+            effort += ", high quality (120 min)"  # make_game_kit.py --quality high
         # graded from a file: "minutes", VRAM and RAM are those of the grading, not of the model
         external = s.get("external")
         if name.startswith("GLM") and effort == "medium":

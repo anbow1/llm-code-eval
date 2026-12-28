@@ -588,6 +588,10 @@ First runs (28 Dec 2026, Claude Code on basalt, RTX 5090 + RTX 4080; table: [RES
 Grading also writes `view.html`, one file to look at the model in 3D in a browser and to turn the turret, the gun and the wheels;
 `python view_model.py <folder or .glb>` makes it for any model.
 
+`--quality high` makes a harder folder: 120 minutes, enlarged parts of the photo, the photo beside the model after every render, at
+least 8 rounds of finding and fixing the 5 biggest differences, and goals for painted textures with dust, mud and wear
+([rules](prompts/game/AGENTS.blender.hq.md)). `check.py` says `READY` only then. The 27 checks are the same; end the label with `-hq`.
+
 The photo is not in this repository, because its licence is unknown: use your own photo of an M2A2 from the front left. Without
 `--photo` the agent works from the description alone; add `-nophoto` to the label. `blender` must be on PATH, or set `BLENDER`.
 
