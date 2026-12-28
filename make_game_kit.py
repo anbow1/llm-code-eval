@@ -6,6 +6,7 @@
     --quality high   with bradley: 120 minutes, at least 8 rounds of comparing the model with the photo, goals for the surface.
                      The score is the same 27 checks; end the label with -hq, so that the runs are not mixed
     --front/--side/--rear FILE   more photos of the same version, with --quality high; end the label with -hq2
+    --extra FILE ...      photos to look at only, not compared with a render
     --start-from FOLDER   go on from the build_vehicle.py of an earlier task folder; end the label with -hq2-cont
 
 (on Linux: python3, and a path such as ~/runs/bwp-1214)
@@ -290,6 +291,7 @@ def main():
     ap.add_argument("--photo", type=Path, default=None, help="--task bradley: the reference photo, copied as reference.png")
     for v in ("front", "side", "rear"):
         ap.add_argument(f"--{v}", type=Path, default=None, help=f"--quality high: a photo of the same version from the {v}")
+    ap.add_argument("--extra", type=Path, nargs="+", default=[], help="--quality high: more photos of the same version, to look at")
     ap.add_argument("--start-from", type=Path, default=None, help="--quality high: an earlier task folder, or its build_vehicle.py")
     ap.add_argument("--quality", choices=["normal", "high"], default="normal", help="--task bradley: high = 120 min and review rounds")
     ap.add_argument("--grade", type=Path, help="grade the work in a task folder")
@@ -305,8 +307,9 @@ def main():
         if a.quality == "high" and (a.task != "bradley" or not a.photo):
             ap.error("--quality high needs --task bradley and --photo")
         views = {v: getattr(a, v) for v in ("front", "side", "rear") if getattr(a, v)}
+        views.update({f"extra{i}": f for i, f in enumerate(a.extra, 1)})
         if views and a.quality != "high":
-            ap.error("--front, --side and --rear need --quality high")
+            ap.error("--front, --side, --rear and --extra need --quality high")
         for f in views.values():
             if not f.is_file():
                 ap.error(f"no such photo: {f}")

@@ -7,7 +7,8 @@ the work, not the end.
 ## Order of work
 
 1. **Look (5 min).** Run `python check.py --start`. Open `reference.png`, every `ref_*.png` (enlarged parts of it) and, if they exist,
-   `reference_front.png`, `reference_side.png` and `reference_rear.png` (the same version from other sides). Read each shape from at
+   `reference_front.png`, `reference_side.png`, `reference_rear.png` and
+   `reference_extra*.png` (the same version from other sides). Read each shape from at
    least two photos: a photo from the side gives heights and lengths, one from the front gives widths. Write what you see into
    `REVIEW.md`: at least 25 separate shapes, each with its place, its size against the length of the vehicle, and its colour.
 2. **Build (to about minute 35).** All shapes, until `python check.py` passes every check.
@@ -41,6 +42,9 @@ Even, clean colour is what makes a model look like a toy. Plain material values 
   panels, vision blocks, grilles with real slats, track pins and guide teeth, holes in the sprocket.
 - Two shapes that are separate in the photo are separate in the model: the mudguards and the nose, the upper and the lower side armour, each
   shackle and its eye. Armour tiles are raised plates with thickness and a gap between them, never lines on a flat plate.
+- `reference.png` decides. Take paint, colour and dirt only from it: the other photos can show another colour. Use them for shapes, sizes and
+  places. Leave out what `reference.png` does not have: camouflage nets, ropes, bags, crew, dark or brown panels fixed to the side,
+  boxes on the hatches, and an extra sight on a post at the right rear of the turret.
 - `TASK.md` comes before the photo: hatches are closed even if they are open in a photo, and the driver's hatch is on the hull.
 - The track follows the wheels, the sprocket and the idler in smooth curves, without a corner.
 - Nothing floats and nothing passes through something else. Look for black gaps and parts that stick out, also from the rear.

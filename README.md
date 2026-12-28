@@ -592,7 +592,7 @@ Grading also writes `view.html`, one file to look at the model in 3D in a browse
 `--quality high` makes a harder folder: 120 minutes, enlarged parts of the photo, the photo beside the model after every render, at
 least 8 rounds of finding and fixing the 5 biggest differences, and goals for painted textures with dust, mud and wear
 ([rules](prompts/game/AGENTS.blender.hq.md)). `--front`, `--side` and `--rear` add photos of the same version, each compared with a render from
-that side (label `-hq2`). `--start-from FOLDER` goes on from an earlier model instead of from nothing (label `-hq2-cont`). `check.py` says `READY` only then. The 27 checks are the same; end the label with `-hq`.
+that side (label `-hq2`); `--extra` adds photos to look at only. `--start-from FOLDER` goes on from an earlier model instead of from nothing (label `-hq2-cont`). `check.py` says `READY` only then. The 27 checks are the same; end the label with `-hq`.
 
 The photo is not in this repository, because its licence is unknown: use your own photo of an M2A2 from the front left. Without
 `--photo` the agent works from the description alone; add `-nophoto` to the label. `blender` must be on PATH, or set `BLENDER`.

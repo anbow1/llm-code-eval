@@ -20,7 +20,7 @@ SHOTS = {  # name: camera position, point it looks at, lens in mm
 }
 
 
-DRAFT_ONLY = {"front": ((13.0, 0.0, 1.7), (0.0, 0.0, 1.35), 56)}  # for the agent's rounds, not judged
+DRAFT_ONLY = {"front": ((9.6, -5.4, 0.75), (0.1, -0.1, 1.4), 44)}  # for the agent's rounds, not judged
 
 
 def load():
