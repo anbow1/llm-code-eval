@@ -6,11 +6,14 @@ the work, not the end.
 
 ## Order of work
 
-1. **Look (5 min).** Run `python check.py --start`. Open `reference.png` and every `ref_*.png` (enlarged parts of it). Write what you see into
+1. **Look (5 min).** Run `python check.py --start`. Open `reference.png`, every `ref_*.png` (enlarged parts of it) and, if they exist,
+   `reference_front.png`, `reference_side.png` and `reference_rear.png` (the same version from other sides). Read each shape from at
+   least two photos: a photo from the side gives heights and lengths, one from the front gives widths. Write what you see into
    `REVIEW.md`: at least 25 separate shapes, each with its place, its size against the length of the vehicle, and its colour.
 2. **Build (to about minute 35).** All shapes, until `python check.py` passes every check.
 3. **Review rounds (to about minute 105).** At least 8 rounds. In each round:
-   - run `python check.py --shots` and open `shots/compare.png` (the photo beside your model), and one or two of the other pictures;
+   - run `python check.py --shots` and open `shots/compare.png` (the photo beside your model). If there are `compare_front.png`,
+     `compare_side.png` and `compare_rear.png`, open a different one of them in each round;
    - write the 5 biggest differences into `REVIEW.md`, the worst first: proportions, then outline, then shapes, then surface;
    - fix all 5, run `python check.py`, and start the next round.
    Every round must find something new. "Looks good" is not a result: look at another part (nose, lights, front plate, side armour, skirts,
@@ -36,12 +39,16 @@ Even, clean colour is what makes a model look like a toy. Plain material values 
 - No sharp edges anywhere: bevel every edge (3 to 15 mm) with 2 segments, and use weighted normals.
 - Add the small shapes that give scale: weld beads, bolts with washers, hinges, handles, hooks, cables to the lights, gaps between
   panels, vision blocks, grilles with real slats, track pins and guide teeth, holes in the sprocket.
+- Two shapes that are separate in the photo are separate in the model: the mudguards and the nose, the upper and the lower side armour, each
+  shackle and its eye. Armour tiles are raised plates with thickness and a gap between them, never lines on a flat plate.
+- `TASK.md` comes before the photo: hatches are closed even if they are open in a photo, and the driver's hatch is on the hull.
+- The track follows the wheels, the sprocket and the idler in smooth curves, without a corner.
 - Nothing floats and nothing passes through something else. Look for black gaps and parts that stick out, also from the rear.
 
 ## Tools and rules
 
 - `python check.py` builds the model twice, measures it, and prints the checks, the goals and the minutes used.
-- `python check.py --shots` renders the pictures that are judged and `shots/compare.png`. It takes one to three minutes.
+- `python check.py --shots` renders quick versions of the pictures that are judged, a front view, and the comparisons with the photos.
 - Never say that you have seen a picture that you did not open. Do not render in any other way: the graphics card is busy.
 - Write all code in `build_vehicle.py`, section by section, at most about 300 lines in one tool call, and change it with small edits.
   The script must finish within 120 seconds and give the same result every time.

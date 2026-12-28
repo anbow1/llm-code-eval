@@ -1,6 +1,6 @@
 """Runs inside Blender: measures vehicle.glb (JSON) and renders it. Used by tasks_blender.py.
 
-    blender --background --factory-startup --python-exit-code 1 --python blender_measure.py -- vehicle.glb out_dir [shots]
+    blender --background --factory-startup --python-exit-code 1 --python blender_measure.py -- vehicle.glb out_dir [shots] [draft]
 """
 import json
 import math
@@ -18,6 +18,9 @@ SHOTS = {  # name: camera position, point it looks at, lens in mm
     "rear": ((-8.2, -6.4, 3.6), (0.0, 0.0, 1.25), 42),
     "detail": ((5.3, 3.3, 3.1), (0.6, 0.0, 1.75), 40),
 }
+
+
+DRAFT_ONLY = {"front": ((13.0, 0.0, 1.7), (0.0, 0.0, 1.35), 56)}  # for the agent's rounds, not judged
 
 
 def load():
@@ -156,7 +159,11 @@ def render():
     sc.cycles.device, sc.cycles.samples, sc.cycles.use_denoising = "CPU", 28, True
     sc.cycles.max_bounces = 4
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 720, 100
-    for name, (pos, at, lens) in SHOTS.items():
+    shots = dict(SHOTS)
+    if "draft" in REST:  # about a third of the time
+        sc.render.resolution_percentage, sc.cycles.samples = 75, 16
+        shots.update(DRAFT_ONLY)
+    for name, (pos, at, lens) in shots.items():
         cam.location, cam.data.lens = pos, lens
         cam.rotation_euler = (Vector(at) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
         sc.render.filepath = str(OUT / f"{name}.png")

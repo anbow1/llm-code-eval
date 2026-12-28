@@ -5,6 +5,8 @@
     --task bradley   a 3D model of an M2A2 Bradley, a Blender script; add --photo FILE, the reference photo (not in the repo)
     --quality high   with bradley: 120 minutes, at least 8 rounds of comparing the model with the photo, goals for the surface.
                      The score is the same 27 checks; end the label with -hq, so that the runs are not mixed
+    --front/--side/--rear FILE   more photos of the same version, with --quality high; end the label with -hq2
+    --start-from FOLDER   go on from the build_vehicle.py of an earlier task folder; end the label with -hq2-cont
 
 (on Linux: python3, and a path such as ~/runs/bwp-1214)
 
@@ -76,7 +78,7 @@ def python_cmd():
     return f'"{sys.executable}"' if " " in sys.executable else sys.executable
 
 
-def make(out, T, photo, high=False):
+def make(out, T, photo, high=False, views=None, start=None):
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         sys.exit(f"{out} is not empty: choose a new folder")
@@ -90,6 +92,10 @@ def make(out, T, photo, high=False):
         img.thumbnail((1600, 1600))
         img.save(out / "reference.png")
         settings["multimodal"] = "on"
+        for name, f in (views or {}).items():
+            v = Image.open(f).convert("RGB")
+            v.thumbnail((1600, 1600))
+            v.save(out / f"reference_{name}.png")
         if high:  # six enlarged, overlapping parts: a model sees a whole photo only at a low resolution
             big = Image.open(photo).convert("RGB")
             w, h = big.size
@@ -99,9 +105,16 @@ def make(out, T, photo, high=False):
                 part.resize((1200, round(1200 * part.height / part.width))).save(out / f"ref_{i + 1}.png")
     (out / ".deepcode" / "settings.json").write_text(json.dumps(settings, indent=2), encoding="utf-8")
     for name, text in (("AGENTS.md", rules), ("CLAUDE.md", rules), ("TASK.md", task_text(T)), ("check.py", CHECK_PY),
-                       ("kit.json", json.dumps({"repo": str(HERE), "task": T["id"], **({"limit": 120, "rounds": 8} if high else {})}, indent=1)),
+                       ("kit.json", json.dumps({"repo": str(HERE), "task": T["id"], **({"limit": 120, "rounds": 8, "views": sorted(views or {})} if high else {})}, indent=1)),
                        (".gitignore", ".check/\nshots/\n__pycache__/\n")):
         (out / name).write_text(text, encoding="utf-8")
+    if start:
+        shutil.copy(start, out / T["file"])
+        note = ("\n## This folder does not start from nothing\n\n`build_vehicle.py` already builds a finished model. Keep what is good, "
+                "above all the paint and dirt, and improve it: skip step 2, look at its pictures and begin with the review rounds. "
+                "Work on the shapes first. You may rewrite the function of one part completely, never the whole file.\n")
+        for name in ("AGENTS.md", "CLAUDE.md"):
+            (out / name).write_text(rules + note, encoding="utf-8")
     if shutil.which("git"):  # local-coder shows the agent's changes with git diff
         for a in (["init", "-q"], ["add", "-A"],
                   ["-c", "user.name=kit", "-c", "user.email=kit@localhost", "commit", "-qm", "Task"]):
@@ -143,6 +156,7 @@ def goals(kit, m, passed):
             all(any(M[x]["textured"] for x in O[n]["materials"] if x in M) for n in ("wheel_L1", "track_L"))),
            ("the gun ends near the front of the hull", front - 1.2 <= box("gun_barrel")[1][0] <= front + 0.3),
            ("headlights low, just above the mudguards", 1.3 <= (box("headlight_L")[0][2] + box("headlight_L")[1][2]) / 2 <= 1.85),
+           ("no part reaches more than 5 cm past 6.55 m of length", m["box"][1][0] - m["box"][0][0] <= 6.65),
            ("at least 1000 small pieces", sum(o["pieces"] for n, o in O.items() if not n.startswith("track")) >= 1000),
            ("at least 80,000 triangles", sum(o["tris"] for o in O.values()) >= 80000)]
     for text, ok in out:
@@ -159,23 +173,26 @@ def check_model(kit, script, shots):
     import tasks_blender as TB
     code, measured = remember(kit, script), {}
     task = TB.BLENDER_TASKS[0]
-    res, notes = TB.run_blender_task(task, code, kit / ".check" / "run", shots=shots, checks=not shots, say=measured.__setitem__)
+    res, notes = TB.run_blender_task(task, code, kit / ".check" / "run", shots=("draft" if "rounds" in info(kit) else True) if shots else False, checks=not shots, say=measured.__setitem__)
     if shots:
         res = {"script_runs": res["script_runs"]}
         (kit / "shots").mkdir(exist_ok=True)
-        for name in TB.SHOTS:
+        for name in (*TB.SHOTS, "front.png"):
             if (kit / ".check" / "run" / name).exists():
                 shutil.move(str(kit / ".check" / "run" / name), str(kit / "shots" / name))
                 print(f"wrote shots/{name}")
-        if (kit / "shots" / "photo.png").exists() and (kit / "reference.png").exists():
-            from PIL import Image
-            a, c = Image.open(kit / "reference.png").convert("RGB"), Image.open(kit / "shots" / "photo.png").convert("RGB")
+        from PIL import Image
+        for ref, mine, name in [("reference.png", "photo.png", "compare.png")] + [
+                (f"reference_{v}.png", f"{v}.png", f"compare_{v}.png") for v in ("front", "side", "rear")]:
+            if not ((kit / ref).exists() and (kit / "shots" / mine).exists()):
+                continue
+            a, c = Image.open(kit / ref).convert("RGB"), Image.open(kit / "shots" / mine).convert("RGB")
             a, c = (x.resize((round(x.width * 800 / x.height), 800)) for x in (a, c))
             both = Image.new("RGB", (a.width + c.width + 10, 800))
             both.paste(a, (0, 0))
             both.paste(c, (a.width + 10, 0))
-            both.save(kit / "shots" / "compare.png")
-            print("wrote shots/compare.png: the photo on the left, your model on the right")
+            both.save(kit / "shots" / name)
+            print(f"wrote shots/{name}: the photo on the left, your model on the right")
         f = kit / ".check" / "rounds"
         # a round counts only when the script has changed since the last one
         seen = kit / ".check" / "last_round.py"
@@ -271,6 +288,9 @@ def main():
     ap.add_argument("--out", type=Path, help="make a new task folder here")
     ap.add_argument("--task", choices=sorted(TASKS), default="bwp", help="which task --out prepares (default bwp)")
     ap.add_argument("--photo", type=Path, default=None, help="--task bradley: the reference photo, copied as reference.png")
+    for v in ("front", "side", "rear"):
+        ap.add_argument(f"--{v}", type=Path, default=None, help=f"--quality high: a photo of the same version from the {v}")
+    ap.add_argument("--start-from", type=Path, default=None, help="--quality high: an earlier task folder, or its build_vehicle.py")
     ap.add_argument("--quality", choices=["normal", "high"], default="normal", help="--task bradley: high = 120 min and review rounds")
     ap.add_argument("--grade", type=Path, help="grade the work in a task folder")
     ap.add_argument("--label", default="", help="run name for --grade, e.g. DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-32k-deepcode")
@@ -284,7 +304,18 @@ def main():
             print("No --photo: the agent gets only the description. Say so in the label, e.g. -nophoto.")
         if a.quality == "high" and (a.task != "bradley" or not a.photo):
             ap.error("--quality high needs --task bradley and --photo")
-        make(a.out.resolve(), TASKS[a.task], a.photo, a.quality == "high")
+        views = {v: getattr(a, v) for v in ("front", "side", "rear") if getattr(a, v)}
+        if views and a.quality != "high":
+            ap.error("--front, --side and --rear need --quality high")
+        for f in views.values():
+            if not f.is_file():
+                ap.error(f"no such photo: {f}")
+        start = a.start_from
+        if start:
+            start = start / "build_vehicle.py" if start.is_dir() else start
+            if a.quality != "high" or not start.is_file():
+                ap.error("--start-from needs --quality high and a folder with build_vehicle.py")
+        make(a.out.resolve(), TASKS[a.task], a.photo, a.quality == "high", views, start)
     elif a.grade and a.label:
         sys.exit(grade(a.grade.resolve(), a.label, a.tokens, a.reasoning_tokens))
     else:

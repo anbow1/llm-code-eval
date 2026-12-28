@@ -63,7 +63,8 @@ def build(code, wd, name):
 
 
 def measured(glb, out, shots):
-    rc, log = blender(HERE / "blender_measure.py", glb, out, *(["shots"] if shots else []), timeout=600)
+    rc, log = blender(HERE / "blender_measure.py", glb, out, *(["shots"] if shots else []),
+                      *(["draft"] if shots == "draft" else []), timeout=600)
     f = out / "measure.json"
     if rc != 0 or not f.exists():
         return None, error_lines(log)
