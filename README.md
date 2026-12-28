@@ -578,6 +578,12 @@ python make_game_kit.py --task bradley --photo ~/ref/bradley.webp --out ~/runs/b
 python make_game_kit.py --grade ~/runs/bradley-1214 --label <Model>-<quant>-<harness>
 ```
 
+First run (28 Dec 2026, Claude Code on basalt, RTX 5090 + RTX 4080; table: [RESULTS_TABLE_MODEL3D.md](RESULTS_TABLE_MODEL3D.md)):
+
+| Model | Checks | By eye | Time | Output tokens |
+|---|---|---|---|---|
+| DeepSeek-V4.1-Flash 1214 STQ 2.75 bpw, thinking limit 24k | **27 / 27** | 6.5 | 34 min | not recorded |
+
 Grading also writes `view.html`, one file to look at the model in 3D in a browser and to turn the turret, the gun and the wheels;
 `python view_model.py <folder or .glb>` makes it for any model.
 
