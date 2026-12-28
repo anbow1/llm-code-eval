@@ -214,6 +214,12 @@ def run_blender_task(task, code, wd, shots=True, checks=True, say=None):
         say("same_every_time", "built twice")
     for n in ("build1", "build2"):
         shutil.rmtree(wd / n, ignore_errors=True)
+    if shots and checks:  # the final grading: also a page to look at the model in 3D
+        try:
+            from view_model import make_view
+            make_view(wd / "vehicle.glb", wd / "view.html", "M2A2 Bradley")
+        except Exception as e:  # noqa: BLE001  only a convenience, never part of the score
+            notes.append(f"no view.html: {e}")
     return res, notes
 
 

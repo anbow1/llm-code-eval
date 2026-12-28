@@ -578,6 +578,9 @@ python make_game_kit.py --task bradley --photo ~/ref/bradley.webp --out ~/runs/b
 python make_game_kit.py --grade ~/runs/bradley-1214 --label <Model>-<quant>-<harness>
 ```
 
+Grading also writes `view.html`, one file to look at the model in 3D in a browser and to turn the turret, the gun and the wheels;
+`python view_model.py <folder or .glb>` makes it for any model.
+
 The photo is not in this repository, because its licence is unknown: use your own photo of an M2A2 from the front left. Without
 `--photo` the agent works from the description alone; add `-nophoto` to the label. `blender` must be on PATH, or set `BLENDER`.
 
