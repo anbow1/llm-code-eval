@@ -12,7 +12,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5; since 12
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Hy4.1-Flash | STQ 4 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | 1 | **100.0%** | – | 0.0% | 0% | 15.6 | 57.1k | n/a | n/a |
 | 2 | DeepSeek-V4.1-Flash 1214 | STQ 2.75 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | 1 | **100.0%** | – | 0.0% | 0% | 34.1 | 92.4k | n/a | n/a |
-| 3 | Hy4.1-Flash | STQ 4 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k, high quality (120 min) | 1 | **100.0%** | – | 0.0% | 0% | 79.0 | n/a | n/a | n/a |
+| 3 | Hy4.1-Flash | STQ 4 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k, high quality (120 min) | 1 | **100.0%** | – | 0.0% | 0% | 79.0 | 228.1k | n/a | n/a |
 
 ## Every run
 
@@ -20,7 +20,7 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5; since 12
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 28.12 09:24 | Hy4.1-Flash | STQ 4 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | **100.0%** | n/a | 100.0 | 15.6 | 57.1k | n/a | n/a | **n/a** | n/a | n/a | n/a |
 | 2 | 28.12 08:58 | DeepSeek-V4.1-Flash 1214 | STQ 2.75 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | **100.0%** | n/a | 100.0 | 34.1 | 92.4k | n/a | n/a | **n/a** | n/a | n/a | n/a |
-| 3 | 28.12 12:40 | Hy4.1-Flash | STQ 4 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k, high quality (120 min) | **100.0%** | n/a | 100.0 | 79.0 | n/a | n/a | n/a | **n/a** | n/a | n/a | n/a |
+| 3 | 28.12 12:40 | Hy4.1-Flash | STQ 4 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k, high quality (120 min) | **100.0%** | n/a | 100.0 | 79.0 | 228.1k | n/a | n/a | **n/a** | n/a | n/a | n/a |
 
 ## Score per task (%)
 

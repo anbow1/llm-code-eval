@@ -582,7 +582,7 @@ First runs (28 Dec 2026, Claude Code on basalt, RTX 5090 + RTX 4080; table: [RES
 
 | Model | Checks | By eye | Time | Output tokens |
 |---|---|---|---|---|
-| Hy4.1-Flash STQ 4.00 bpw, thinking limit 24k, `--quality high` | **27 / 27** | **8.5** | 79 min | not recorded |
+| Hy4.1-Flash STQ 4.00 bpw, thinking limit 24k, `--quality high` | **27 / 27** | **8.5** | 79 min | 228k |
 | Hy4.1-Flash STQ 4.00 bpw, thinking limit 24k | **27 / 27** | 7.5 | **16 min** | 57k |
 | DeepSeek-V4.1-Flash 1214 STQ 2.75 bpw, thinking limit 24k | **27 / 27** | 6.5 | 34 min | 92k |
 
