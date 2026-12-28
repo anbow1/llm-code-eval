@@ -263,7 +263,7 @@ def load_runs(folder):
         gen_s = sum(r.get("gen_seconds") or 0 for r in d["results"])
         effort = s.get("reasoning_effort") or default_effort(name, backend)
         budget = re.search(r"-(\d+)k(?![a-z0-9])", label.lower())
-        if name.endswith(" 1214") and budget and not s.get("reasoning_effort"):
+        if name.endswith((" 1214", "4.1-Flash")) and budget and not s.get("reasoning_effort"):
             effort = f"thinking limit {budget.group(1)}k"
         # graded from a file: "minutes", VRAM and RAM are those of the grading, not of the model
         external = s.get("external")

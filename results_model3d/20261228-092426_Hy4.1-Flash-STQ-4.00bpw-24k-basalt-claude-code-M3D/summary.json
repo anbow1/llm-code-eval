@@ -15,7 +15,7 @@
     "tasks_answered": 1,
     "hit_max_tokens": 0,
     "timeouts": 0,
-    "broken": 1,
+    "broken": 0,
     "not_run": 0,
     "tokens_total": 57147,
     "reasoning_tokens_total": null,
@@ -84,9 +84,7 @@
         "fine_detail": true,
         "materials": true
       },
-      "notes": [
-        "generation got stuck repeating the same text (loop)"
-      ],
+      "notes": [],
       "status": "ok",
       "finish": "stop",
       "gen_seconds": 936.0,

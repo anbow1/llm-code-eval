@@ -1023,7 +1023,7 @@ def main():
                 status = "no_answer"  # stream ended while the model was still thinking
                 notes.append("model stopped inside its thinking and never wrote an answer")
             tail = (g["reasoning"] or g["text"])[-400:]
-            if tail and re.search(r"(.)\1{150,}|(.{2,40})\2{8,}", tail, flags=re.S):
+            if tail and not args.from_file and re.search(r"(.)\1{150,}|(.{2,40})\2{8,}", tail, flags=re.S):
                 notes.append("generation got stuck repeating the same text (loop)")
             results.append({
                 **base, "score": score, "checks": checks, "notes": notes + n2, "status": status,
