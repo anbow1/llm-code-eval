@@ -45,8 +45,9 @@ def task_text():
 
 
 def python_cmd():
-    """How to call this same Python from the agent's shell: 'python', 'python3', or the full path (a venv)."""
-    for name in ("python", "python3"):
+    """How to call this same Python from the agent's shell: 'python', 'python3', or the full path (a venv:
+    the agent may start from a terminal or an app in which it is not active)."""
+    for name in ("python", "python3") if sys.prefix == sys.base_prefix else ():
         found = shutil.which(name)
         if found and Path(found).absolute() == Path(sys.executable).absolute():
             return name

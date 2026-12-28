@@ -26,7 +26,8 @@ def describe(label, model):
                else "basalt" if re.search(r"[_-]basalt(?![a-z0-9])", m)
                else "Claude Code harness" if "claude-code" in m  # an agent run; the label does not name the engine
                else "ExLlamaV3" if "exl3" in m else "llama.cpp")
-    harness = "Claude Code" if "claude-code" in m else "Deep Code" if "deepcode" in m else ""
+    harness = "Claude Code" if "claude-code" in m else "Deep Code" if "deepcode" in m \
+        else "DeepSeek Harness" if re.search(r"[_-]dsh(?![a-z0-9])", m) else ""
     if harness and not backend.startswith(harness):
         backend += f" + {harness}"  # a coding agent on a named engine
     bit = re.search(r"(\d\.\d+)\s*-?bit", m)
