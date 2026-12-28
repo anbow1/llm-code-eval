@@ -12,5 +12,12 @@
     "motion": 7.5,
     "overall": 7,
     "note": "a recognisable BMP-1 with a flat turret, hatches, antenna, dirty skirts and a trim vane that comes up in the water; layered trees in haze, muddy banks, water with waves, depth colour, wake and spray; still low-poly, wheels and tracks are simple"
+  },
+  "20261228-065729_DeepSeek-V4.1-Flash-1214-STQ-2.75bpw-24k-basalt-claude-code-GAME": {
+    "vehicle": 7.5,
+    "surroundings": 5,
+    "motion": 6.5,
+    "overall": 6.5,
+    "note": "the best vehicle so far: a sharp nose, camouflage paint, turret, long barrel, wheels with hubs and separate track links, a trim vane in the water; the surroundings are weaker: faceted bushes, simple cone trees, smooth water with a white blob of sun and a hard white shore band; the draught in the text line is wrong on land"
   }
 }
