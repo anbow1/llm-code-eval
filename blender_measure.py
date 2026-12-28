@@ -80,6 +80,32 @@ def topology(o):
             "print": sum(x * x + 2 * y * y + 3 * z * z for x, y, z in key)}  # tells two builds apart
 
 
+def streaks(grey):
+    """The share of an image (8 x 8 fields) with hard parallel stripes, like a bar code: much more change across than along."""
+    import numpy as np
+    h, w = grey.shape
+    k = max(1, w // 512)
+    h, w = h // k, w // k
+    g = grey[:h * k, :w * k].reshape(h, k, w, k).mean((1, 3))
+    dx, dy = np.abs(np.diff(g, axis=1))[:-1], np.abs(np.diff(g, axis=0))[:, :-1]
+    n, bad, s = 0, 0, max(1, min(h, w) // 8)
+    for a in range(0, h - s, s):
+        for b in range(0, w - s, s):
+            x, y = sorted((float(dx[a:a + s, b:b + s].mean()), float(dy[a:a + s, b:b + s].mean())), reverse=True)
+            n, bad = n + 1, bad + (x > 2.5 * y and x > 0.012)
+    return bad / max(1, n)
+
+
+def side_top():
+    """Looking straight down beside the turret ring: the lowest thing seen between the hull roof and the upper side armour."""
+    dg, low = bpy.context.evaluated_depsgraph_get(), 9.0
+    for y in (1.35, 1.5, 1.6, -1.35, -1.5, -1.6):
+        for x in (-2.2, -1.5, -0.8, -0.1, 0.6, 1.3):
+            hit = bpy.context.scene.ray_cast(dg, Vector((x, y, 2.12)), Vector((0, 0, -1)))
+            low = min(low, hit[1].z if hit[0] else 0.0)
+    return low
+
+
 def image_color(socket):
     """The image that feeds a socket: its median colour (0-1) and the share of it where green is not below red, or None."""
     todo, seen = [l.from_node for l in socket.links], set()
@@ -92,8 +118,10 @@ def image_color(socket):
             import numpy as np
             px = np.empty(len(n.image.pixels), dtype=np.float32)
             n.image.pixels.foreach_get(px)
+            w, h = n.image.size
+            grey = px.reshape(h, w, -1)[:, :, :3].mean(2)
             px = px.reshape(-1, n.image.channels)[::37, :3]
-            return {"median": [float(v) for v in np.median(px, axis=0)], "green": float((px[:, 1] >= px[:, 0]).mean())}
+            return {"streaks": streaks(grey), "median": [float(v) for v in np.median(px, axis=0)], "green": float((px[:, 1] >= px[:, 0]).mean())}
         todo += [l.from_node for i in n.inputs for l in i.links]
     return None
 
@@ -131,6 +159,7 @@ def measure():
             r = Matrix.Translation(origin) @ Matrix.Rotation(math.radians(180), 4, "Z") @ Matrix.Translation(-origin)
             rec["turned"] = box(points(fam, r))
         data["objects"][o.name] = rec
+    data["side_top"] = side_top()
     for m in bpy.data.materials:
         b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m.node_tree else None
         if b:

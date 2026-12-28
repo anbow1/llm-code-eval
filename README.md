@@ -594,7 +594,7 @@ Grading also writes `view.html`, one file to look at the model in 3D in a browse
 `--quality high` makes a harder folder: 120 minutes, enlarged parts of the photo, the photo beside the model after every render, at
 least 8 rounds of finding and fixing the 5 biggest differences, and goals for painted textures with dust, mud and wear
 ([rules](prompts/game/AGENTS.blender.hq.md)). `--front`, `--side` and `--rear` add photos of the same version, each compared with a render from
-that side (label `-hq2`); `--extra` adds photos to look at only. The model gets all photos but the main one in black and white, so that another vehicle's paint does not change the colour. `--start-from FOLDER` goes on from an earlier model instead of from nothing (label `-hq2-cont`). `check.py` says `READY` only then. The 27 checks are the same; end the label with `-hq`.
+that side (label `-hq2`); `--extra` adds photos to look at only. The model gets all photos but the main one in black and white, so that another vehicle's paint does not change the colour. `--start-from FOLDER` goes on from an earlier model instead of from nothing (label `-hq2-cont`); with `--fixes FILE` (a list of faults, for example [this one](prompts/game/FIXES.bradley-hq2.md)) and `--paint-from FOLDER` (an earlier model with better paint) it takes 75 minutes (label `-hq2-cont2`). `check.py` says `READY` only then. The 27 checks are the same; end the label with `-hq`.
 
 The photo is not in this repository, because its licence is unknown: use your own photo of an M2A2 from the front left. Without
 `--photo` the agent works from the description alone; add `-nophoto` to the label. `blender` must be on PATH, or set `BLENDER`.

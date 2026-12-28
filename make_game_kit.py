@@ -8,6 +8,8 @@
     --front/--side/--rear FILE   more photos of the same version, with --quality high; end the label with -hq2
     --extra FILE ...      photos to look at only, not compared with a render
     --start-from FOLDER   go on from the build_vehicle.py of an earlier task folder; end the label with -hq2-cont
+    --fixes FILE          with --start-from: the list of faults to correct, copied as FIXES.md; 75 minutes, 5 rounds
+    --paint-from FOLDER   with --start-from: an earlier build_vehicle.py whose paint is better, copied as paint_example.py
 
 (on Linux: python3, and a path such as ~/runs/bwp-1214)
 
@@ -79,7 +81,7 @@ def python_cmd():
     return f'"{sys.executable}"' if " " in sys.executable else sys.executable
 
 
-def make(out, T, photo, high=False, views=None, start=None):
+def make(out, T, photo, high=False, views=None, start=None, fixes=None, paint=None):
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         sys.exit(f"{out} is not empty: choose a new folder")
@@ -106,7 +108,7 @@ def make(out, T, photo, high=False, views=None, start=None):
                 part.resize((1200, round(1200 * part.height / part.width))).save(out / f"ref_{i + 1}.png")
     (out / ".deepcode" / "settings.json").write_text(json.dumps(settings, indent=2), encoding="utf-8")
     for name, text in (("AGENTS.md", rules), ("CLAUDE.md", rules), ("TASK.md", task_text(T)), ("check.py", CHECK_PY),
-                       ("kit.json", json.dumps({"repo": str(HERE), "task": T["id"], **({"limit": 120, "rounds": 8, "views": sorted(views or {})} if high else {})}, indent=1)),
+                       ("kit.json", json.dumps({"repo": str(HERE), "task": T["id"], **({"limit": 75 if fixes else 120, "rounds": 5 if fixes else 8, "views": sorted(views or {})} if high else {})}, indent=1)),
                        (".gitignore", ".check/\nshots/\n__pycache__/\n")):
         (out / name).write_text(text, encoding="utf-8")
     if start:
@@ -114,6 +116,18 @@ def make(out, T, photo, high=False, views=None, start=None):
         note = ("\n## This folder does not start from nothing\n\n`build_vehicle.py` already builds a finished model. Keep what is good, "
                 "above all the paint and dirt, and improve it: skip step 2, look at its pictures and begin with the review rounds. "
                 "Work on the shapes first. You may rewrite the function of one part completely, never the whole file.\n")
+        if fixes:
+            shutil.copy(fixes, out / "FIXES.md")
+            note = ("\n## This folder does not start from nothing: these rules come before the ones above\n\n`build_vehicle.py` already builds a "
+                    "finished model that passes every check. `FIXES.md` lists what is wrong with it. You have 75 minutes and at least 5 review "
+                    "rounds, not 120 and 8; `check.py` says `READY` after minute 60 at the latest. Skip step 2 and the 25 shapes of step 1.\n"
+                    "- Start with `check.py --start` and `check.py --shots`, look at the pictures beside the photos, and read `FIXES.md`.\n"
+                    "- Correct the faults in the order of the list, one or two in each round. Look at every correction in a picture before the next one.\n"
+                    "- Everything that `FIXES.md` does not name is good: leave it as it is. If a change makes another part worse, take it back.\n")
+        if paint:
+            shutil.copy(paint, out / "paint_example.py")
+            note += ("- `paint_example.py` built an earlier model of this vehicle, with better paint and mud. Only its images and the UV coordinates "
+                     "that belong to them are an example; its shapes are worse. Never import it, and do not change it.\n")
         for name in ("AGENTS.md", "CLAUDE.md"):
             (out / name).write_text(rules + note, encoding="utf-8")
     if shutil.which("git"):  # local-coder shows the agent's changes with git diff
@@ -166,13 +180,17 @@ def goals(kit, m, passed):
            ("the paint is a dark olive green, not sand: in the image, green is not below red in at least 40% of the pixels and the median "
             "green is at most 0.42 (the light in the pictures is warm)" + (f"; now {pic['green'] * 100:.0f}% and {pic['median'][1]:.2f}" if pic else ""),
             bool(pic) and pic["green"] >= 0.4 and pic["median"][1] <= 0.42),
+           ("no hard parallel stripes in the paint image" + (f" (now in {pic['streaks'] * 100:.0f}% of it, at most 5%)" if pic else ""),
+            bool(pic) and pic["streaks"] <= 0.05),
+           (f"no open gap between the hull roof and the upper side armour: seen from above, nothing lower than 1.80 m (now {m['side_top']:.2f})",
+            m["side_top"] >= 1.80),
            (f"the lower skirt ends near the top of the wheels, at 0.60 to 0.80 m (now {box('skirt_L')[0][2]:.2f})", 0.60 <= box("skirt_L")[0][2] <= 0.80),
            ("the track leaves the ground at the first and the last road wheel, at most 0.20 m past their axles" + (f" (now {past[0]:.2f} and {past[1]:.2f})" if past else ""),
             bool(past) and max(past) <= 0.20),
            ("mudguard_L and mudguard_R are objects of their own, 0.45 to 0.75 m wide",
             here("mudguard_L", "mudguard_R") and all(0.45 <= size(n)[1] <= 0.75 for n in ("mudguard_L", "mudguard_R"))),
-           ("shackle_1 to shackle_4 on the nose, each at most 0.35 m",
-            here(*(f"shackle_{i}" for i in range(1, 5))) and all(max(size(f"shackle_{i}")) <= 0.35 for i in range(1, 5))),
+           ("shackle_1 to shackle_4 on the nose, each at most 0.25 m",
+            here(*(f"shackle_{i}" for i in range(1, 5))) and all(max(size(f"shackle_{i}")) <= 0.25 for i in range(1, 5))),
            ("ramp_door on the ramp, 0.5 to 0.95 m wide and 0.8 to 1.35 m high",
             here("ramp_door") and 0.5 <= size("ramp_door")[1] <= 0.95 and 0.8 <= size("ramp_door")[2] <= 1.35),
            ("rear_box_L and rear_box_R beside the ramp, standing out at least 0.2 m",
@@ -183,7 +201,7 @@ def goals(kit, m, passed):
         print(f"{'goal met ' if ok else 'GOAL OPEN'} {text}")
     f = kit / ".check" / "rounds"
     done, need, mins = int(f.read_text()) if f.exists() else 0, info(kit)["rounds"], minutes_used(kit)
-    if (passed and done >= need and all(ok for _t, ok in out)) or mins >= 105:
+    if (passed and done >= need and all(ok for _t, ok in out)) or mins >= limit_of(kit) - 15:
         print(f"READY: {done} rounds. Write NOTES.md and stop.")
     else:
         print(f"NOT READY: {done} of {need} review rounds. Run check.py --shots, open shots/compare.png, fix the 5 biggest differences.")
@@ -313,6 +331,8 @@ def main():
         ap.add_argument(f"--{v}", type=Path, default=None, help=f"--quality high: a photo of the same version from the {v}")
     ap.add_argument("--extra", type=Path, nargs="+", default=[], help="--quality high: more photos of the same version, to look at")
     ap.add_argument("--start-from", type=Path, default=None, help="--quality high: an earlier task folder, or its build_vehicle.py")
+    ap.add_argument("--fixes", type=Path, default=None, help="--start-from: a list of faults to correct")
+    ap.add_argument("--paint-from", type=Path, default=None, help="--start-from: an earlier task folder, or script, with better paint")
     ap.add_argument("--quality", choices=["normal", "high"], default="normal", help="--task bradley: high = 120 min and review rounds")
     ap.add_argument("--grade", type=Path, help="grade the work in a task folder")
     ap.add_argument("--label", default="", help="run name for --grade, e.g. DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-32k-deepcode")
@@ -338,7 +358,13 @@ def main():
             start = start / "build_vehicle.py" if start.is_dir() else start
             if a.quality != "high" or not start.is_file():
                 ap.error("--start-from needs --quality high and a folder with build_vehicle.py")
-        make(a.out.resolve(), TASKS[a.task], a.photo, a.quality == "high", views, start)
+        paint = a.paint_from
+        if paint and paint.is_dir():
+            paint = paint / "build_vehicle.py"
+        for f in (a.fixes, paint):
+            if f and not (start and f.is_file()):
+                ap.error(f"--fixes and --paint-from need --start-from and a file that exists: {f}")
+        make(a.out.resolve(), TASKS[a.task], a.photo, a.quality == "high", views, start, a.fixes, paint)
     elif a.grade and a.label:
         sys.exit(grade(a.grade.resolve(), a.label, a.tokens, a.reasoning_tokens))
     else:

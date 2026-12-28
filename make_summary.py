@@ -267,7 +267,7 @@ def load_runs(folder):
             effort = f"thinking limit {budget.group(1)}k"
         if re.search(r"-hq2?(?![a-z0-9])", label.lower()):
             effort += ", high quality (120 min)" + (", several photos" if "-hq2" in label.lower() else "") \
-                + (", continued from an earlier model" if "-cont" in label.lower() else "")  # make_game_kit.py --quality high
+                + (", continued from an earlier model" + (" with a list of faults" if "-cont2" in label.lower() else "") if "-cont" in label.lower() else "")  # make_game_kit.py --quality high
         # graded from a file: "minutes", VRAM and RAM are those of the grading, not of the model
         external = s.get("external")
         if name.startswith("GLM") and effort == "medium":
