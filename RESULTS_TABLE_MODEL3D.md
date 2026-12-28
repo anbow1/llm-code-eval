@@ -10,18 +10,21 @@ Hardware: RTX 5090 32 GB + 128 GB RAM, and RTX 4080 16 GB + 32 GB DDR5; since 12
 
 | # | Model | Quant | Backend | GPU | Reasoning effort | Runs | Mean score | Min–max | Score @10 min/32k | Broken | Mean time (min) | Mean tokens | Avg tok/s (from time) | VRAM GB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | DeepSeek-V4.1-Flash 1214 | STQ 2.75 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | 1 | **100.0%** | – | 0.0% | 0% | 34.1 | n/a | n/a | n/a |
+| 1 | Hy4.1-Flash | STQ 4 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | default (high) | 1 | **100.0%** | – | 0.0% | 100% | 15.6 | 57.1k | n/a | n/a |
+| 2 | DeepSeek-V4.1-Flash 1214 | STQ 2.75 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | 1 | **100.0%** | – | 0.0% | 0% | 34.1 | 92.4k | n/a | n/a |
 
 ## Every run
 
 | # | Run | Model | Quant | Backend | GPU | Reasoning effort | Score | Python | Three.js | Time (min) | Total tokens | of which thinking | Answer | Avg tok/s (from time) | tok/s (decode) | VRAM GB | RAM GB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 28.12 08:58 | DeepSeek-V4.1-Flash 1214 | STQ 2.75 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | **100.0%** | n/a | 100.0 | 34.1 | n/a | n/a | n/a | **n/a** | n/a | n/a | n/a |
+| 1 | 28.12 09:24 | Hy4.1-Flash | STQ 4 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | default (high) | **100.0%** | n/a | 100.0 | 15.6 | 57.1k | n/a | n/a | **n/a** | n/a | n/a | n/a |
+| 2 | 28.12 08:58 | DeepSeek-V4.1-Flash 1214 | STQ 2.75 bpw | basalt + Claude Code | RTX 5090 32 GB + RTX 4080 16 GB + 192 GB RAM | thinking limit 24k | **100.0%** | n/a | 100.0 | 34.1 | 92.4k | n/a | n/a | **n/a** | n/a | n/a | n/a |
 
 ## Score per task (%)
 
 | Run | Model / effort | m1_bradley |
 |---|---|---|
+| 28.12 09:24 | Hy4.1-Flash STQ 4 bpw (basalt + Claude Code) / default (high) | 100 |
 | 28.12 08:58 | DeepSeek-V4.1-Flash 1214 STQ 2.75 bpw (basalt + Claude Code) / thinking limit 24k | 100 |
 
 ## By eye
@@ -30,6 +33,7 @@ How real it looks, 1-10 (from [ratings_model3d.json](ratings_model3d.json): rate
 
 | Run | Model | Quant | Backend | Effort | Auto score | Overall | Likeness | Detail | Materials | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 28.12 09:24 | Hy4.1-Flash | STQ 4 bpw | basalt + Claude Code | default (high) | 100% | **7.5** | 8 | 8 | 6 | close to the photo: two stepped layers on the side, the lower one with handles, a tiled front plate in two blocks, mudguards, a well-shaped turret with a mantlet, sights, stowage and a ribbed launcher, a gun of the right length, a track that goes round the wheels, a rear ramp with a door. Wrong: the headlights sit at the top of the front plate, a black gap under it, the side armour reaches past the rear, sprocket and idler are too low; mud as small flat rectangles, no dust |
 | 28.12 08:58 | DeepSeek-V4.1-Flash 1214 | STQ 2.75 bpw | basalt + Claude Code | thinking limit 24k | 100% | **6.5** | 7 | 6.5 | 5.5 | clearly an M2A2: a tiled front plate in two blocks with bolts, headlight boxes with orange signals, the launcher on the left, a turret with hatches and grenade launchers, wheels with hubs. Wrong: the gun reaches 0.8 m past the hull and has a thick muzzle, the side is one flat wall instead of two stepped layers, the track is a band with sharp corners, the turret is low and too far forward; clean, even paint with almost no dust |
 
 - **Avg tok/s (from time)** = all generated tokens ÷ total generation time of all tasks (including prompt processing and waiting for the first token). This is the real working speed.
