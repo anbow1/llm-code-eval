@@ -1,0 +1,168 @@
+"""Runs inside Blender: measures vehicle.glb (JSON) and renders it. Used by tasks_blender.py.
+
+    blender --background --factory-startup --python-exit-code 1 --python blender_measure.py -- vehicle.glb out_dir [shots]
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Matrix, Vector
+
+GLB, OUT, *REST = sys.argv[sys.argv.index("--") + 1:]
+OUT = Path(OUT)
+SHOTS = {  # name: camera position, point it looks at, lens in mm
+    "photo": ((8.6, 5.6, 2.1), (0.0, 0.1, 1.3), 42),        # about the view of the reference photo
+    "side": ((0.0, 13.5, 1.6), (0.0, 0.0, 1.35), 56),
+    "rear": ((-8.2, -6.4, 3.6), (0.0, 0.0, 1.25), 42),
+    "detail": ((5.3, 3.3, 3.1), (0.6, 0.0, 1.75), 40),
+}
+
+
+def load():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.gltf(filepath=str(GLB))
+    bpy.context.view_layer.update()
+    return [o for o in bpy.context.scene.objects if o.type == "MESH" and o.data.polygons]
+
+
+def points(objs, extra=None):
+    out = []
+    for o in objs:
+        m = (extra @ o.matrix_world) if extra else o.matrix_world
+        step = max(1, len(o.data.vertices) // 6000)
+        out += [m @ o.data.vertices[i].co for i in range(0, len(o.data.vertices), step)]
+    return out
+
+
+def box(pts):
+    if not pts:
+        return None
+    return [[min(p[i] for p in pts) for i in range(3)], [max(p[i] for p in pts) for i in range(3)]]
+
+
+def family(o):
+    """The object and everything parented below it, meshes only."""
+    return [x for x in [o, *o.children_recursive] if x.type == "MESH" and x.data.polygons]
+
+
+def topology(o):
+    """Triangles, separate pieces, and the share of open edges, after joining the vertices glTF splits at sharp edges."""
+    me = o.data
+    key, ids = {}, []
+    for v in me.vertices:
+        k = tuple(round(c, 4) for c in v.co)
+        ids.append(key.setdefault(k, len(key)))
+    root = list(range(len(key)))
+
+    def find(a):
+        while root[a] != a:
+            root[a] = root[root[a]]
+            a = root[a]
+        return a
+    edges, tris, vol = {}, 0, 0.0
+    for p in me.polygons:
+        vs = [ids[i] for i in p.vertices]
+        tris += len(vs) - 2
+        for a, b in zip(vs, vs[1:] + vs[:1]):
+            if a != b:
+                edges[(min(a, b), max(a, b))] = edges.get((min(a, b), max(a, b)), 0) + 1
+                root[find(a)] = find(b)
+        c = [me.vertices[i].co for i in p.vertices]
+        for i in range(1, len(c) - 1):
+            vol += c[0].dot(c[i].cross(c[i + 1])) / 6
+    return {"tris": tris, "pieces": len({find(i) for i in ids}), "open": sum(n == 1 for n in edges.values()) / max(1, len(edges)),
+            "volume": vol * o.matrix_world.determinant(),
+            "print": sum(x * x + 2 * y * y + 3 * z * z for x, y, z in key)}  # tells two builds apart
+
+
+def measure():
+    objs = load()
+    every = {o.name: o for o in bpy.context.scene.objects}
+    data = {"objects": {}, "materials": {}, "names": sorted(every)}
+    shared = {}
+    for o in objs:
+        if o.data.name not in shared:
+            shared[o.data.name] = topology(o)
+    for o in every.values():
+        fam = family(o)
+        if not fam:
+            continue
+        own = o in objs
+        origin = o.matrix_world.translation
+        rec = {"box": box(points(fam)), "own_box": box(points([o])) if own else None, "origin": list(origin),
+               "parents": [], "materials": [s.material.name for s in o.material_slots if s.material] if own else [],
+               **(shared[o.data.name] if own else {"tris": 0, "pieces": 0, "open": 0, "volume": 0})}
+        rec["family_open"] = max(shared[x.data.name]["open"] for x in fam)
+        rec["family_tris"] = sum(shared[x.data.name]["tris"] for x in fam)
+        p = o.parent
+        while p:
+            rec["parents"].append(p.name)
+            p = p.parent
+        if o.name.startswith(("wheel_", "sprocket_", "idler_")):  # turned about its axle it must stay in place
+            r = Matrix.Translation(origin) @ Matrix.Rotation(math.radians(47), 4, "Y") @ Matrix.Translation(-origin)
+            rec["turned"] = box(points(fam, r))
+        if o.name == "turret":
+            r = Matrix.Translation(origin) @ Matrix.Rotation(math.radians(180), 4, "Z") @ Matrix.Translation(-origin)
+            rec["turned"] = box(points(fam, r))
+        data["objects"][o.name] = rec
+    for m in bpy.data.materials:
+        b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m.node_tree else None
+        if b:
+            g = lambda k: b.inputs[k].default_value if k in b.inputs else None
+            data["materials"][m.name] = {"color": list(g("Base Color"))[:3], "textured": b.inputs["Base Color"].is_linked,
+                                         "rough": g("Roughness"), "metal": g("Metallic")}
+    data["no_material"] = [o.name for o in objs if not any(s.material for s in o.material_slots)]
+    data["box"] = box(points([o for o in objs if o.name != "antenna" and "gun_barrel" not in
+                              [o.name, *(q.name for q in _up(o))]]))
+    data["low"] = min(p.z for p in points(objs))
+    (OUT / "measure.json").write_text(json.dumps(data), encoding="utf-8")
+
+
+def _up(o):
+    while o.parent:
+        o = o.parent
+        yield o
+
+
+def render():
+    load()
+    sc = bpy.context.scene
+    for o in list(sc.objects):
+        if o.type in ("CAMERA", "LIGHT"):  # the light and the view are the same for every model
+            bpy.data.objects.remove(o)
+
+    def add(name, data):
+        o = bpy.data.objects.new(name, data)
+        sc.collection.objects.link(o)
+        return o
+    bpy.ops.mesh.primitive_plane_add(size=120, location=(0, 0, 0))
+    dirt = bpy.data.materials.new("studio_ground")
+    b = dirt.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (0.17, 0.13, 0.095, 1)
+    b.inputs["Roughness"].default_value = 0.95
+    bpy.context.object.data.materials.append(dirt)
+    sun = bpy.data.lights.new("studio_sun", "SUN")
+    sun.energy, sun.angle, sun.color = 3.2, 0.06, (1, 0.95, 0.87)
+    add("studio_sun", sun).rotation_euler = (math.radians(48), 0, math.radians(118))
+    w = sc.world or bpy.data.worlds.new("studio")
+    sc.world = w
+    bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND")
+    bg.inputs["Color"].default_value, bg.inputs["Strength"].default_value = (0.62, 0.72, 0.85, 1), 0.75
+    cam = add("studio_cam", bpy.data.cameras.new("studio_cam"))
+    sc.camera = cam
+    sc.render.engine = "CYCLES"
+    sc.cycles.device, sc.cycles.samples, sc.cycles.use_denoising = "CPU", 28, True
+    sc.cycles.max_bounces = 4
+    sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1280, 720, 100
+    for name, (pos, at, lens) in SHOTS.items():
+        cam.location, cam.data.lens = pos, lens
+        cam.rotation_euler = (Vector(at) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
+        sc.render.filepath = str(OUT / f"{name}.png")
+        bpy.ops.render.render(write_still=True)
+
+
+measure()
+if "shots" in REST:
+    render()

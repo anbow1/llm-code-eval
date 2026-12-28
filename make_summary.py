@@ -216,10 +216,14 @@ SUITES = {
              "1 game scene with real physics (60 min): a BWP-1 drives down a river bank, swims across and climbs out "
              "(Three.js). The checks change the mass, the start and the attitude and measure draught, damping, speed and "
              "the crossing; how real it looks is rated by eye from the four saved pictures."),
+    "model3d": ("results_model3d", "RESULTS_TABLE_MODEL3D.md", "# Results table: 3D modelling suite (--suite model3d)",
+                "1 vehicle as a game asset (60 min): a Blender script builds an M2A2 Bradley from a photo and real dimensions. "
+                "The checks measure the exported model (proportions, named parts, axes of rotation, closed meshes, triangles); "
+                "likeness and realism are rated by eye from four fixed renders."),
 }
 # the suites the family tables (GLM, DeepSeek) and their mean cover; the scene suite has its own table and gallery
-FAMILY_SUITES = {k: v for k, v in SUITES.items() if k not in ("scene", "engineering", "game")}
-N_TASKS = {"base": 10, "hard": 6, "practical": 6, "tools": 7, "scene": 1, "engineering": 2, "game": 1}
+FAMILY_SUITES = {k: v for k, v in SUITES.items() if k not in ("scene", "engineering", "game", "model3d")}
+N_TASKS = {"base": 10, "hard": 6, "practical": 6, "tools": 7, "scene": 1, "engineering": 2, "game": 1, "model3d": 1}
 # "practical" limits, applied after the fact to runs made with the older, lenient ones
 PRACTICAL_SECONDS, PRACTICAL_TOKENS = 600, 32768
 BROKEN_STATUS = ("max_tokens", "task_timeout", "no_answer", "max_turns")
@@ -331,7 +335,8 @@ def main():
                  "RTX 5090 + RTX 4080 in one PC (the GPU column says which). All runs: temperature 1.0, sampling preset recommended by the model maker, "
                  + {"results_scene": "60-minute and 98,304-token limit for the task (30 minutes in the first runs).",
                     "results_engineering": "120-minute and 196,608-token limit per task.",
-                    "results_game": "60-minute limit for the task (131,072 tokens for a model without an agent)."}.get(
+                    "results_game": "60-minute limit for the task (131,072 tokens for a model without an agent).",
+                    "results_model3d": "60-minute limit for the task (131,072 tokens for a model without an agent)."}.get(
                      folder, "60-minute and 65,536-token limit per task (98,304 tokens in the runs from 30 Sep).") + " Settings that were run more than once "
                  "are averaged under \"Mean per setting\"" + (", and ranked by their best run under \"Best run per "
                  "setting\"" if folder == "results_hard" else "") + "; every single run is listed under \"Every run\".", ""]
@@ -341,7 +346,11 @@ def main():
         if folder == "results_engineering":
             lines += eye_table_engineering(runs)
         if folder == "results_game":
-            lines += eye_table_game(runs)
+            lines += eye_table_parts(runs, "ratings_game.json", ("vehicle", "surroundings", "motion"),
+                                     "land.png, entry.png, river.png and exit.png, software renderer")
+        if folder == "results_model3d":
+            lines += eye_table_parts(runs, "ratings_model3d.json", ("likeness", "detail", "materials"),
+                                     "photo.png, side.png, rear.png and detail.png, Blender Cycles")
         lines += ["- **Avg tok/s (from time)** = all generated tokens ÷ total generation time of all tasks "
                   "(including prompt processing and waiting for the first token). This is the real working speed.",
                   "- **tok/s (decode)** = average over tasks, measured from the first token to the end (pure writing "
@@ -536,20 +545,19 @@ def eye_table_engineering(runs):
     return out + [""]
 
 
-def eye_table_game(runs):
-    """The game runs with their automatic score next to the by-eye rating (ratings_game.json)."""
-    p = HERE / "ratings_game.json"
+def eye_table_parts(runs, ratings, parts, pictures):
+    """The runs of a one-task suite with their automatic score next to the by-eye rating, whole and per part."""
+    p = HERE / ratings
     rt = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
     rows = [(rt[r["run"]], r) for r in runs if r["run"] in rt]
     if not rows:
         return []
-    out = ["## By eye", "", "How real it looks, 1-10 (from [ratings_game.json](ratings_game.json): rated from land.png, entry.png, "
-           "river.png and exit.png, software renderer).", "",
-           "| Run | Model | Quant | Backend | Effort | Auto score | Overall | Vehicle | Surroundings | Motion | Notes |",
-           "|---|---|---|---|---|---|---|---|---|---|---|"]
+    out = ["## By eye", "", f"How real it looks, 1-10 (from [{ratings}]({ratings}): rated from {pictures}).", "",
+           "| Run | Model | Quant | Backend | Effort | Auto score | Overall | " + " | ".join(x.capitalize() for x in parts) + " | Notes |",
+           "|---|---|---|---|---|---|---|" + "---|" * len(parts) + "---|"]
     for e, r in sorted(rows, key=lambda x: -x[0]["overall"]):
         out.append(f"| {when(r['run'])} | {r['model']} | {r['quant']} | {r['backend']} | {r['effort']} | {r['overall']:.0f}% | "
-                   f"**{e['overall']:g}** | {e['vehicle']:g} | {e['surroundings']:g} | {e['motion']:g} | {e['note']} |")
+                   f"**{e['overall']:g}** | " + " | ".join(f"{e[x]:g}" for x in parts) + f" | {e['note']} |")
     return out + [""]
 
 

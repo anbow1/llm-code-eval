@@ -561,6 +561,25 @@ python make_game_kit.py --grade G:\runs\bwp-1214 --label <Model>-<quant>-<harnes
 
 The time comes from the clock of `check.py`; work after minute 60 is not graded. The token counts are optional.
 
+## 3D modelling suite: a Bradley in Blender
+
+The model writes one Blender script, `build_vehicle.py`, that builds an M2A2 Bradley as a game asset from a photo and real
+dimensions ([tasks_blender.py](tasks_blender.py)), 60 minutes, meant for a coding agent. Tested with Blender 5.3.1. 27 checks on the
+exported `vehicle.glb`: size, named parts in the right places, a turret, a gun and wheels that turn about their own axes, tracks with
+links around the wheels, closed meshes with outward normals, 15,000 to 300,000 triangles, small pieces, materials, and the same model
+from two builds. Likeness, detail and materials are rated by eye from four fixed renders (`photo.png`, `side.png`, `rear.png`,
+`detail.png`), made on the CPU in the same light for every model. The reference ([reference/m1_bradley.py](reference/m1_bradley.py))
+passes 27 of 27; broken versions (wrong scale, reversed, a loose or mirrored launcher, wrong wheel origins, holes, random numbers, a
+crash) each lost the right checks.
+
+```
+python make_game_kit.py --task bradley --photo ~/ref/bradley.webp --out ~/runs/bradley-1214
+python make_game_kit.py --grade ~/runs/bradley-1214 --label <Model>-<quant>-<harness>
+```
+
+The photo is not in this repository, because its licence is unknown: use your own photo of an M2A2 from the front left. Without
+`--photo` the agent works from the description alone; add `-nophoto` to the label. `blender` must be on PATH, or set `BLENDER`.
+
 ## Engineering suite: tasks
 
 Two Three.js tasks that test physics and mechanics, not only the picture. Run with `--suite engineering` (120 min and 196,608 tokens per task, 1280 x 720; slow setups at about 25 tok/s need that much). Each run saves a `scene.html` per task, like the scene suite. The checks read the simulation through hooks, so they test the numbers:

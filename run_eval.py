@@ -37,6 +37,7 @@ import tasks_practical as TP
 import tasks_tools as TT
 import tasks_scene as TSC
 import tasks_engineering as TEN
+import tasks_blender as TB
 import tasks_game as TG
 
 SUITES = {  # module, results folder, run-name suffix
@@ -47,17 +48,18 @@ SUITES = {  # module, results folder, run-name suffix
     "scene": (TSC, "results_scene", "-SCENE"),
     "engineering": (TEN, "results_engineering", "-ENG"),
     "game": (TG, "results_game", "-GAME"),
+    "model3d": (TB, "results_model3d", "-M3D"),
 }
 # --limits. practical: what is still useful in daily work. 95% of the fully solved tasks so far took under
 # 10 minutes and under 19k tokens; above 32k tokens only about half were solved. lenient: the old defaults.
 LIMITS = {
-    "practical": {"max_tokens": 32768, "task_timeout_min": {"tools": 5, "scene": 60, "engineering": 120, "game": 60},
+    "practical": {"max_tokens": 32768, "task_timeout_min": {"tools": 5, "scene": 60, "engineering": 120, "game": 60, "model3d": 60},
                   "default_timeout_min": 10,
-                  "budget_min": {"base": 30, "hard": 30, "practical": 30, "tools": 15, "scene": 65, "engineering": 245, "game": 65}},
+                  "budget_min": {"base": 30, "hard": 30, "practical": 30, "tools": 15, "scene": 65, "engineering": 245, "game": 65, "model3d": 65}},
     # scene: one large task, 60 min (30 min was too short for the large models: they were cut off while still working)
     # engineering: 120 min per task (slow setups at ~25 tok/s need about 180k tokens in that time)
-    "lenient": {"max_tokens": 98304, "task_timeout_min": {"scene": 60, "engineering": 120, "game": 60}, "default_timeout_min": 60,
-                "budget_min": {"scene": 65, "engineering": 245, "game": 65}, "suite_max_tokens": {"engineering": 196608, "game": 131072}},
+    "lenient": {"max_tokens": 98304, "task_timeout_min": {"scene": 60, "engineering": 120, "game": 60, "model3d": 60}, "default_timeout_min": 60,
+                "budget_min": {"scene": 65, "engineering": 245, "game": 65, "model3d": 65}, "suite_max_tokens": {"engineering": 196608, "game": 131072, "model3d": 131072}},
 }
 
 HERE = Path(__file__).resolve().parent
@@ -873,7 +875,8 @@ def main():
                     help="base = 10 original tasks, hard = 6 harder tasks, practical = 6 everyday tasks, "
                          "tools = 7 tool-calling tasks, scene = 1 large graphics task (ocean, boat, island), "
                          "engineering = 2 physics and mechanics tasks (watch movement, rocket launch), "
-                         "game = 1 game scene with physics (a swimming BWP-1)")
+                         "game = 1 game scene with physics (a swimming BWP-1), "
+                         "model3d = 1 vehicle modelled with a Blender script (needs Blender)")
     ap.add_argument("--only", choices=["python", "three"], default=None)
     ap.add_argument("--tasks", default="", help="comma list of task ids, e.g. t5_raycast_click,p1_parse_duration")
     ap.add_argument("--headed", action="store_true", help="show the browser window")
@@ -923,6 +926,7 @@ def main():
     for i in range(max(len(py), len(th))):
         jobs += th[i:i + 1] + py[i:i + 1]
     jobs += [("tools", t) for t in getattr(S_, "TASKS", [])]
+    jobs += [("blender", t) for t in getattr(S_, "BLENDER_TASKS", [])]
     if args.tasks:
         want = {x.strip() for x in args.tasks.split(",") if x.strip()}
         jobs = [(k, t) for k, t in jobs if t["id"] in want]
@@ -944,7 +948,8 @@ def main():
     server_down = False
     try:
         for kind, task in jobs:
-            base = {"id": task["id"], "kind": kind, "score": 0.0, "checks": {}, "notes": [],
+            base = {"id": task["id"], "kind": "three" if kind == "blender" else kind,  # both are 3D tasks
+                     "score": 0.0, "checks": {}, "notes": [],
                     "status": "ok"}
             left = deadline - time.perf_counter()
             if server_down:
@@ -998,6 +1003,9 @@ def main():
                 (wd / "answer.json").write_text(extract_code(g["text"], {"json"}), encoding="utf-8")
                 code = 'import json\nDATA = json.loads(open("answer.json", encoding="utf-8").read())\n'
                 checks, n2 = run_python_task(task, code, wd)
+            elif kind == "blender":
+                code = extract_code(g["text"], {"python", "py"})
+                checks, n2 = TB.run_blender_task(task, code, wd)
             elif kind == "python":
                 code = extract_code(g["text"], {"python", "py"})
                 checks, n2 = run_python_task(task, code, wd)
@@ -1051,13 +1059,15 @@ def external_answer(args, task_id):
     if src.is_file():
         f = src
     else:
-        cands = [src / f"{task_id}{ext}" for ext in (".md", ".ts", ".txt")] + [src / task_id / "main.ts"]
+        cands = [src / f"{task_id}{ext}" for ext in (".md", ".ts", ".py", ".txt")] + [src / task_id / "main.ts"]
         f = next((c for c in cands if c.exists()), None)
         if f is None:
             raise FileNotFoundError(f"no answer for {task_id} in {src} (expected {task_id}.md, .ts or {task_id}/main.ts)")
     text = f.read_text(encoding="utf-8")
     if f.suffix == ".ts" and "```" not in text:
         text = "```ts\n" + text + "\n```"
+    if f.suffix == ".py" and "```" not in text:
+        text = "```python\n" + text + "\n```"
     meta = {}
     side = (src if src.is_dir() else src.parent) / f"{task_id}.json"
     if side.exists():
