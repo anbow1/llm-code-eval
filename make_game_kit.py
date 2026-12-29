@@ -137,7 +137,7 @@ def make(out, T, photo, high=False, views=None, start=None, fixes=None, paint=No
             old = (out / name).read_text(encoding="utf-8")
             (out / name).write_text(old + "\n## In this program\n\nOpen every picture with `read_image`. A run of `check.py` can take some minutes: let `bash` wait for it "
                                     "(`timeoutMs` 600000), never start it in the background or twice at once.\n", encoding="utf-8")
-        (out / "run_dsh.sh").write_text(f'#!/bin/bash\n# ./run_dsh.sh       in this terminal\n# ./run_dsh.sh web   in the browser\n'
+        (out / "run_dsh.sh").write_text(f'#!/bin/bash\n# ./run_dsh.sh       in this terminal\n# ./run_dsh.sh web   in the browser\n# ./run_dsh.sh app   in the desktop app\n'
                                         f'exec {shlex.quote(sys.executable)} {shlex.quote(str(HERE / "dsh_run.py"))} "$(dirname "$(realpath "$0")")" "$@"\n', encoding="utf-8")
         (out / "run_dsh.sh").chmod(0o755)
     if shutil.which("git"):  # local-coder shows the agent's changes with git diff

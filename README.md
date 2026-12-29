@@ -553,7 +553,7 @@ python -m local_coder run --backend maya --cwd G:\runs\bwp-1214 --max-turns 150 
 
 or start `deepcode` in that folder and paste the same sentence. For DeepSeek Harness add `--harness dsh`: the folder gets
 `run_dsh.sh`, which installs dsh and its own Node 24 once, connects them to the local server (`DSH_URL`, default port 8080), shows every step
-in the terminal, stops at the time limit and counts the tokens for `--grade`; `./run_dsh.sh web` opens the browser version with the same
+in the terminal, stops at the time limit and counts the tokens for `--grade`; `./run_dsh.sh web` and `./run_dsh.sh app` open the browser version and the desktop app with the same
 settings ([dsh_run.py](dsh_run.py)). It has full access to the computer, because `check.py` writes outside the folder. End such a run's label with `-dsh`. Grade it with
 
 ```
