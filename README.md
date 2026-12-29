@@ -562,6 +562,16 @@ python make_game_kit.py --grade G:\runs\bwp-1214 --label <Model>-<quant>-<harnes
 
 The time comes from the clock of `check.py`; work after minute 60 is not graded. The token counts are optional.
 
+`night_loop.py` goes on from a finished scene for hours, with the local model alone. In every round a new conversation that sees only the
+pictures lists the worst faults, a new Claude Code session corrects them, the program runs the checks and takes the pictures, and a judge
+compares old and new in both orders without knowing which is which. A version is kept only if no check is lost and it wins more than half
+of the 8 votes:
+
+```
+python night_loop.py ~/runs/bwp-loop --start answers_game/<run>/g1_amphibious.ts --hours 7
+python night_loop.py ~/runs/bwp-loop --grade <Model>-<quant>-<harness>-loop
+```
+
 ## 3D modelling suite: a Bradley in Blender
 
 The model writes one Blender script, `build_vehicle.py`, that builds an M2A2 Bradley as a game asset from a photo and real

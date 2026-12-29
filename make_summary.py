@@ -273,6 +273,8 @@ def load_runs(folder):
         if re.search(r"-hq2?(?![a-z0-9])", label.lower()):
             effort += f", high quality ({75 if '-cont2' in label.lower() else 120} min)" + (", several photos" if "-hq2" in label.lower() else "") \
                 + (", continued from an earlier model" + (" with a list of faults" if "-cont2" in label.lower() else "") if "-cont" in label.lower() else "")  # make_game_kit.py --quality high
+        if re.search(r"-loop(?![a-z0-9])", label.lower()):
+            effort += ", many rounds with a reviewer and a judge"  # night_loop.py
         # graded from a file: "minutes", VRAM and RAM are those of the grading, not of the model
         external = s.get("external")
         if name.startswith("GLM") and effort == "medium":

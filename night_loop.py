@@ -1,0 +1,440 @@
+#!/usr/bin/env python3
+"""Improves the BWP scene round by round, for hours, with a local model: review, build, check, compare, keep the better version.
+
+    python3 night_loop.py OUT --start answers_game/<run>/g1_amphibious.ts [--hours 7] [--photos FILE ...] [--fixes FILE]
+    python3 night_loop.py OUT                     go on with a loop that was stopped
+    python3 night_loop.py OUT --grade LABEL       grade the best version (end the label with -loop)
+
+Every round:
+  1. a reviewer (a new conversation that sees only the pictures) lists the worst faults: FIXES.md
+  2. a builder (a new Claude Code session on the same server) corrects them in a folder of its own, at most --round-min minutes
+  3. this program runs the checks and takes the pictures itself; a version that fails a check it passed before is thrown away
+  4. a judge (new conversations) sees old and new for four moments, in both orders, without knowing which is which. The new
+     version is kept only if it wins more than half of the 8 votes.
+
+OUT gets best/ (the best version and its pictures), rounds/NN/ (everything of each round), LOG.md and overview.jpg.
+The server must speak the OpenAI and the Anthropic API and see pictures (basalt with --vision dynamic). Ctrl+C stops; nothing is lost.
+"""
+import argparse
+import base64
+import io
+import json
+import os
+import random
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SHOTS = ("land.png", "entry.png", "river.png", "exit.png")
+FOCUS = [
+    ("the shape of the vehicle", "proportions, outline, turret, front plate, side skirts, wheels, tracks, missing or wrong parts"),
+    ("trees, bushes, reeds and grass", "their shapes, number, variety and place, the far tree line"),
+    ("the water and the banks", "waves, colour, reflections, foam, wake, the line where water meets the ground, mud"),
+    ("the surface of the vehicle", "paint, dirt, mud, wetness, wear, welds, bolts, hatches and other small parts"),
+    ("light, sky and colour", "sun, shadows, haze, sky, contrast, colours that look artificial, the ground"),
+    ("the whole picture", "whatever tells you first that this is not a photograph"),
+]
+REVIEW = """You review pictures of a 3D scene that should look like photographs of a real BMP-1 (BWP-1) tracked vehicle that drives into a river, swims
+across and climbs out. {photos}The other pictures are from the scene: four moments of the crossing, then enlarged parts with the vehicle.
+
+This time look at {focus}: {detail}.
+
+{history}List the 4 to 6 worst faults, the worst first. Each one must be something that you see in the pictures: name the picture and the place, say what is
+wrong, and what it should look like instead, so exactly that a programmer who sees the same pictures can correct it. No praise, no general advice.
+Answer only with JSON: {{"faults": [{{"where": "...", "wrong": "...", "should": "..."}}]}}"""
+JUDGE = """Two versions of the same moment in a 3D scene: a BMP-1 (BWP-1) tracked vehicle crosses a river. Picture A comes first, picture B second.
+Which one looks more like a photograph of the real thing? Look at the shape and the surface of the vehicle, the plants, the ground, the water and the light. Broken
+or missing parts, flicker, holes and glaring colours count heavily against a picture. More detail is better only if it looks natural.
+Answer only with JSON: {"winner": "A" or "B", "why": "one sentence"}"""
+PROMPT = "Read AGENTS.md, TASK.md and FIXES.md, then do the round."
+
+
+class Server:
+    def __init__(self, url):
+        self.url, self.tokens = url.rstrip("/"), 0
+        try:
+            self.model = json.load(urllib.request.urlopen(self.url + "/v1/models", timeout=10))["data"][0]["id"]
+        except (OSError, ValueError, LookupError) as e:
+            sys.exit(f"No model at {url}: start the server first ({e})")
+
+    def ask(self, text, pictures, max_tokens):
+        """A new conversation with pictures; returns the JSON object in the answer, or the plain text."""
+        content = [{"type": "text", "text": text}]
+        for name, img in pictures:
+            buf = io.BytesIO()
+            img.convert("RGB").save(buf, "PNG")
+            content += [{"type": "text", "text": name}, {"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()}}]
+        body = json.dumps({"model": self.model, "messages": [{"role": "user", "content": content}], "max_tokens": max_tokens}).encode()
+        req = urllib.request.Request(self.url + "/v1/chat/completions", body, {"content-type": "application/json", "authorization": "Bearer local"})
+        for attempt in range(3):
+            try:
+                r = json.load(urllib.request.urlopen(req, timeout=1200))
+                self.tokens += (r.get("usage") or {}).get("completion_tokens") or 0
+                answer = r["choices"][0]["message"].get("content") or ""
+                break
+            except urllib.error.HTTPError as e:
+                print(f"  the server refused: {e.code} {e.read()[:300]!r}")
+                answer = ""
+            except (OSError, ValueError, LookupError) as e:
+                print(f"  no answer from the server: {e}")
+                answer = ""
+            time.sleep(20 * (attempt + 1))
+        for m in sorted(re.findall(r"\{.*\}", answer, re.S), key=len, reverse=True):
+            try:
+                return json.loads(m)
+            except ValueError:
+                pass
+        return answer
+
+
+def evaluate(code, wd):
+    """The checks and the pictures of a version: {check: passed}, notes. In a process of its own: a scene can hang the browser."""
+    shutil.rmtree(wd, ignore_errors=True)
+    wd.mkdir(parents=True)
+    src = wd.with_name(wd.name + ".ts")
+    src.write_text(code, encoding="utf-8")
+    p = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "--evaluate", str(src), str(wd)], start_new_session=True)
+    try:
+        p.wait(timeout=1200)
+    except subprocess.TimeoutExpired:
+        print("  the scene hangs: checks stopped after 20 minutes")
+    finally:
+        if p.poll() is None:
+            os.killpg(p.pid, signal.SIGKILL)
+        src.unlink(missing_ok=True)
+    f = wd / "result.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else ({}, ["the checks did not finish"])
+
+
+def evaluate_here(code, wd):
+    """Pictures of twice the size lie in wd/big."""
+    import run_eval as R
+    import tasks_game as TG
+    from playwright.sync_api import sync_playwright
+    R.setup_ts_env()
+    task = dict(next(t for t in TG.THREE_TASKS if t["id"] == "g1_amphibious"), standalone=False)
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None,
+                                     args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+        try:
+            res, notes = R.run_three_task(task, code, wd, browser)
+            if all((wd / s).exists() for s in SHOTS):
+                (wd / "big").mkdir()
+                page = browser.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=2)
+                ctx = R.Ctx(page)
+                ctx.workdir = wd / "big"
+                try:
+                    page.goto((wd / "index.html").as_uri())
+                    page.wait_for_function("window.__ready === true", timeout=60000)
+                    cover = TG.pictures(ctx)
+                    (wd / "big" / "cover.json").write_text(json.dumps(cover))
+                except Exception as e:  # only the enlarged parts are missing then
+                    notes.append(f"no large pictures: {type(e).__name__}")
+        finally:
+            browser.close()
+    (wd / "result.json").write_text(json.dumps([{k: bool(v) for k, v in res.items()}, notes]), encoding="utf-8")
+
+
+def review_pictures(wd, photos):
+    from PIL import Image
+    out = [(f"Photo of the real vehicle or place {i}:", Image.open(p)) for i, p in enumerate(photos, 1)]
+    out += [(f"Scene, {s[:-4]}:", Image.open(wd / s)) for s in SHOTS]
+    f = wd / "big" / "cover.json"
+    for s, c in zip(SHOTS, json.loads(f.read_text()) if f.exists() else []):
+        if c and (wd / "big" / s).exists() and s in ("land.png", "river.png"):
+            img = Image.open(wd / "big" / s)
+            w, h = img.size
+            cx, cy, half = (c["cx"] + 1) / 2 * w, (1 - c["cy"]) / 2 * h, max(200, min(0.62 * c["w"] * w, w / 2))
+            x, y = min(max(cx - half, 0), w - 2 * half), min(max(cy - half * 0.56, 0), max(0, h - 1.12 * half))
+            out.append((f"Scene, {s[:-4]}, enlarged:", img.crop((int(x), int(y), int(x + 2 * half), int(y + 1.12 * half)))))
+    return out
+
+
+def judge(server, old, new, rng):
+    """Votes for the new version, of 8, and the reasons."""
+    from PIL import Image
+    votes, asked, why = 0, 0, []
+    for s in SHOTS:
+        first = rng.random() < 0.5
+        for new_is_a in (first, not first):
+            a, b = (new, old) if new_is_a else (old, new)
+            r = server.ask(JUDGE, [("Picture A:", Image.open(a / s)), ("Picture B:", Image.open(b / s))], 12000)
+            w = str(r.get("winner", "")).strip().upper() if isinstance(r, dict) else ""
+            if w not in ("A", "B"):
+                continue
+            asked += 1
+            votes += (w == "A") == new_is_a
+            why.append(f"{s[:-4]}: {'new' if (w == 'A') == new_is_a else 'old'} ({r.get('why', '')})")
+    return votes, asked, why
+
+
+def make_round(folder, code, faults, best, photos, minutes):
+    import make_game_kit as K
+    K.make(folder, K.TASKS["bwp"], None)
+    rules = (HERE / "prompts" / "game" / "AGENTS.loop.md").read_text(encoding="utf-8")
+    rules = rules.replace("LIMIT", str(minutes)).replace("python check.py", f"{K.python_cmd()} check.py")
+    for n in ("AGENTS.md", "CLAUDE.md"):
+        (folder / n).write_text(rules, encoding="utf-8")
+    info = json.loads((folder / "kit.json").read_text(encoding="utf-8"))
+    (folder / "kit.json").write_text(json.dumps({**info, "limit": minutes}, indent=1), encoding="utf-8")
+    (folder / "main.ts").write_text(code, encoding="utf-8")
+    (folder / "FIXES.md").write_text(faults, encoding="utf-8")
+    (folder / "before").mkdir()
+    for s in SHOTS:
+        shutil.copy(best / s, folder / "before" / s)
+    from PIL import Image
+    for i, p in enumerate(photos, 1):
+        img = Image.open(p).convert("RGB")
+        img.thumbnail((1600, 1600))
+        img.save(folder / f"photo_{i}.png")
+
+
+def build(server, folder, minutes):
+    """One Claude Code session on the local server. Returns its output tokens."""
+    from dsh_run import short
+    m = server.model
+    env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "CLAUDECODE")}
+    env.update({"ANTHROPIC_BASE_URL": server.url, "ANTHROPIC_AUTH_TOKEN": "local", "ANTHROPIC_MODEL": m, "ANTHROPIC_SMALL_FAST_MODEL": m,
+                "ANTHROPIC_DEFAULT_HAIKU_MODEL": m, "ANTHROPIC_DEFAULT_SONNET_MODEL": m, "ANTHROPIC_DEFAULT_OPUS_MODEL": m,
+                "CLAUDE_CODE_MAX_CONTEXT_TOKENS": os.environ.get("LOOP_CONTEXT") or "131072", "CLAUDE_CODE_MAX_OUTPUT_TOKENS": os.environ.get("LOOP_OUTPUT") or "32768",
+                "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_TELEMETRY": "1", "DISABLE_AUTOUPDATER": "1", "BASH_DEFAULT_TIMEOUT_MS": "600000", "BASH_MAX_TIMEOUT_MS": "600000"})
+    err = open(folder / ".check" / "claude.err", "w") if (folder / ".check").mkdir(exist_ok=True) is None else None
+    p = subprocess.Popen(["claude", "-p", PROMPT, "--output-format", "stream-json", "--verbose", "--permission-mode", "acceptEdits",
+                          "--allowedTools", "Read,Edit,Write,Glob,Grep,Bash", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}'],
+                         cwd=folder, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=err, text=True, encoding="utf-8", errors="replace", start_new_session=True)
+
+    def stop(sig=signal.SIGTERM):
+        if p.poll() is None:
+            os.killpg(p.pid, sig)
+
+    def late():
+        print("  the time of this round is over")
+        stop()
+        time.sleep(10)
+        stop(signal.SIGKILL)
+    timer = threading.Timer((minutes + 3) * 60, late)
+    timer.daemon = True
+    timer.start()
+    t0, tokens = time.time(), {}
+    try:
+        with open(folder / ".check" / "claude.jsonl", "w", encoding="utf-8") as log:
+            for line in p.stdout:
+                log.write(line)
+                try:
+                    e = json.loads(line)
+                except ValueError:
+                    continue
+                msg = e.get("message") if isinstance(e.get("message"), dict) else {}
+                if e.get("type") == "result" and (e.get("usage") or {}).get("output_tokens"):
+                    tokens = {"all": e["usage"]["output_tokens"]}
+                if e.get("type") != "assistant":
+                    continue
+                tokens[msg.get("id")] = max(tokens.get(msg.get("id"), 0), (msg.get("usage") or {}).get("output_tokens") or 0)
+                for b in msg.get("content") or []:
+                    at = f"  [{(time.time() - t0) / 60:4.1f}]"
+                    if b.get("type") == "tool_use":
+                        i = b.get("input") or {}
+                        print(f"{at} {b.get('name')}: {short(i.get('command') or i.get('file_path') or i.get('pattern') or '', 120)}", flush=True)
+                    elif b.get("type") == "text":
+                        print(f"{at} {short(b.get('text'), 200)}", flush=True)
+        p.wait()
+    except KeyboardInterrupt:
+        stop()
+        raise
+    finally:
+        timer.cancel()
+    if "all" not in tokens:  # stopped by the time limit: the stream lacks the totals, Claude Code's own transcript has them
+        for f in (Path.home() / ".claude" / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(folder))).glob("**/*.jsonl"):
+            for line in open(f, encoding="utf-8", errors="replace"):
+                try:
+                    msg = json.loads(line).get("message")
+                except (ValueError, AttributeError):
+                    continue
+                if isinstance(msg, dict) and msg.get("role") == "assistant" and msg.get("id"):
+                    tokens[msg["id"]] = max(tokens.get(msg["id"], 0), (msg.get("usage") or {}).get("output_tokens") or 0)
+    return sum(tokens.values())
+
+
+def candidates(folder, old):
+    """main.ts as the builder left it, then the last other version that check.py saw (the time may end in the middle of a change)."""
+    out = []
+    for f in [folder / "main.ts", *sorted((folder / ".check" / "history").glob("*.ts"), reverse=True)]:
+        code = f.read_text(encoding="utf-8") if f.exists() else ""
+        if code.strip() and code != old and code not in out:
+            out.append(code)
+    return out[:2]
+
+
+def overview(out, state):
+    """One row per kept version: the four moments."""
+    from PIL import Image, ImageDraw, ImageFont
+    rows = [("start", out / "rounds" / "00" / "result")] + [(f"round {r['n']}: {r['focus']} - {'kept' if r['kept'] else 'thrown away'}, {r['result']}", out / "rounds" / f"{r['n']:02d}" / "result")
+                                                          for r in state["rounds"]]
+    rows = [(t, d) for t, d in rows if all((d / s).exists() for s in SHOTS)]
+    w, h = 480, 270
+    img = Image.new("RGB", (4 * w, len(rows) * (h + 30)), (20, 20, 20))
+    g, font = ImageDraw.Draw(img), ImageFont.load_default(18)
+    for i, (t, d) in enumerate(rows):
+        g.text((8, i * (h + 30) + 4), t, fill="white", font=font)
+        for j, s in enumerate(SHOTS):
+            img.paste(Image.open(d / s).convert("RGB").resize((w, h)), (j * w, i * (h + 30) + 30))
+    img.save(out / "overview.jpg", quality=88)
+
+
+def save(out, state):
+    (out / "state.json").write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
+    text = [f"# {out.name}\n", f"Model {state['model']}, {state['minutes']:.0f} minutes, {state['tokens']} output tokens, "
+            f"{sum(r['kept'] for r in state['rounds'])} of {len(state['rounds'])} rounds kept.\n"]
+    for r in state["rounds"]:
+        text += [f"\n## Round {r['n']}: {r['focus']} - {'kept' if r['kept'] else 'thrown away'}\n", f"{r['result']}; {r['minutes']:.0f} min, {r['tokens']} tokens\n", r["faults"], *(f"- vote {w}" for w in r.get("why", []))]
+    (out / "LOG.md").write_text("\n".join(text) + "\n", encoding="utf-8")
+    overview(out, state)
+
+
+def one_round(out, state, server, a, rng):
+    n, best = len(state["rounds"]) + 1, out / "best"
+    focus, detail = FOCUS[(n - 1) % len(FOCUS)]
+    photos = sorted((out / "photos").glob("*"))
+    folder, t0, tok0 = out / "rounds" / f"{n:02d}", time.time(), server.tokens
+    shutil.rmtree(folder, ignore_errors=True)  # a round that was interrupted
+    print(f"\n=== Round {n}: {focus} ({state['minutes'] / 60:.1f} h so far) ===", flush=True)
+    given = out / "next_fixes.md"
+    if given.exists():
+        faults, focus = given.read_text(encoding="utf-8"), "a list of faults that was given"
+    else:
+        old = [f"- round {r['n']}, {r['focus']}: {'corrected' if r['kept'] else 'tried, but the result was worse and was thrown away'}: {'; '.join(r['titles'])}" for r in state["rounds"][-8:]]
+        history = "Earlier rounds:\n" + "\n".join(old) + "\n\n" if old else ""
+        r = server.ask(REVIEW.format(focus=focus, detail=detail, history=history, photos=f"The first {len(photos)} pictures are photographs: they show how it should look. " if photos else ""),
+                       review_pictures(best, photos), 24000)
+        items = [f for f in r.get("faults") or [] if isinstance(f, dict)] if isinstance(r, dict) else []
+        if items:
+            faults = f"# Faults, the worst first ({focus})\n\n" + "\n".join(f"{i}. **{f.get('where', '')}**: {f.get('wrong', '')} It should be: {f.get('should', '')}" for i, f in enumerate(items, 1)) + "\n"
+        elif isinstance(r, str) and len(r) > 100:
+            faults = f"# Faults ({focus})\n\n{r}\n"
+        else:
+            faults = f"# Faults ({focus})\n\nThe reviewer gave no list. Look at the pictures in `before/` yourself and correct the 3 worst faults in: {detail}.\n"
+    print(faults, flush=True)
+    code = (best / "main.ts").read_text(encoding="utf-8")
+    make_round(folder, code, faults, best, photos, a.round_min)
+    given.unlink(missing_ok=True)
+    tokens = build(server, folder, a.round_min)
+    kept, result, why = False, "the builder changed nothing", []
+    for new in candidates(folder, code):
+        wd = folder / "result"
+        res, notes = evaluate(new, wd)
+        (wd / "main.ts").write_text(new, encoding="utf-8")
+        lost = [k for k, ok in state["checks"].items() if ok and not res.get(k)]
+        if lost or not all((wd / s).exists() for s in SHOTS):
+            result = f"checks lost: {', '.join(lost) or 'no pictures'}"
+            print("  " + result, *notes[:3])
+            continue
+        print("  checks passed, comparing the pictures ...", flush=True)
+        votes, asked, why = judge(server, best, wd, rng)
+        kept, result = votes * 2 > asked, f"{votes} of {asked} votes for the new version"
+        if kept:
+            state["checks"] = {k: bool(v) for k, v in res.items()}
+            tmp = out / "best.new"
+            shutil.rmtree(tmp, ignore_errors=True)
+            shutil.copytree(wd, tmp)
+            shutil.rmtree(best)
+            tmp.rename(best)
+        break
+    minutes = (time.time() - t0) / 60
+    tokens += server.tokens - tok0
+    titles = re.findall(r"^\d+\. \*\*(.*?)\*\*", faults, re.M) or [focus]
+    state["rounds"].append({"n": n, "focus": focus, "kept": kept, "result": result, "minutes": minutes, "tokens": tokens, "titles": titles, "faults": faults, "why": why})
+    state["minutes"] += minutes
+    state["tokens"] += tokens
+    save(out, state)
+    print(f"--- Round {n}: {'KEPT' if kept else 'thrown away'}: {result} ({minutes:.0f} min, {tokens} tokens)", flush=True)
+
+
+def grade(out, label):
+    state = json.loads((out / "state.json").read_text(encoding="utf-8"))
+    dest = HERE / "answers_game" / label
+    dest.mkdir(parents=True, exist_ok=True)
+    shutil.copy(out / "best" / "main.ts", dest / "g1_amphibious.ts")
+    (dest / "g1_amphibious.json").write_text(json.dumps({"minutes": round(state["minutes"], 1), "tokens": state["tokens"]}), encoding="utf-8")
+    for f in ("LOG.md", "overview.jpg"):
+        shutil.copy(out / f, dest / f)
+    return subprocess.run([sys.executable, str(HERE / "run_eval.py"), "--suite", "game", "--from-file", str(dest), "--label", label], cwd=HERE).returncode
+
+
+def main():
+    if sys.argv[1:2] == ["--evaluate"]:
+        return evaluate_here(Path(sys.argv[2]).read_text(encoding="utf-8"), Path(sys.argv[3]))
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("out", type=Path)
+    ap.add_argument("--start", type=Path, help="the main.ts to begin with")
+    ap.add_argument("--hours", type=float, default=7, help="no new round starts that could end later (default 7)")
+    ap.add_argument("--round-min", type=int, default=35, help="minutes for the builder in a round (default 35)")
+    ap.add_argument("--photos", type=Path, nargs="+", default=[], help="photographs of the real vehicle or place")
+    ap.add_argument("--fixes", type=Path, help="a list of faults for the next round, instead of the reviewer")
+    ap.add_argument("--url", default=os.environ.get("LOOP_URL") or "http://127.0.0.1:8080")
+    ap.add_argument("--grade", metavar="LABEL")
+    a = ap.parse_args()
+    out = a.out.expanduser().resolve()
+    if a.grade:
+        sys.exit(grade(out, a.grade))
+    for f in [*a.photos, *([a.start] if a.start else []), *([a.fixes] if a.fixes else [])]:
+        if not f.is_file():
+            ap.error(f"no such file: {f}")
+    if not shutil.which("claude"):
+        sys.exit("The command claude is not on PATH")
+    begin, server = time.time(), Server(a.url)
+    print(f"Model {server.model}, folder {out}, about {a.hours:g} hours")
+    if (out / "state.json").exists():
+        state = json.loads((out / "state.json").read_text(encoding="utf-8"))
+        if not (out / "best").exists() and (out / "best.new").exists():
+            (out / "best.new").rename(out / "best")
+        if a.start:
+            ap.error(f"{out} already holds a loop: leave out --start to go on with it, or choose a new folder")
+    else:
+        if not a.start:
+            ap.error("a new loop needs --start FILE")
+        code = a.start.read_text(encoding="utf-8")
+        print("Checking the first version ...", flush=True)
+        res, notes = evaluate(code, out / "rounds" / "00" / "result")
+        if not all((out / "rounds" / "00" / "result" / s).exists() for s in SHOTS):
+            sys.exit(f"The first version makes no pictures: {notes}")
+        shutil.copytree(out / "rounds" / "00" / "result", out / "best", dirs_exist_ok=True)
+        (out / "best" / "main.ts").write_text(code, encoding="utf-8")
+        state = {"model": server.model, "checks": {k: bool(v) for k, v in res.items()}, "rounds": [], "minutes": 0, "tokens": 0}
+        print(f"{sum(state['checks'].values())}/{len(state['checks'])} checks passed")
+        save(out, state)
+    (out / "photos").mkdir(exist_ok=True)
+    for i, p in enumerate(a.photos, 1):
+        shutil.copy(p, out / "photos" / f"{i:02d}{p.suffix}")
+    if a.fixes:
+        shutil.copy(a.fixes, out / "next_fixes.md")
+    rng, bad = random.Random(), 0
+    try:
+        while (time.time() - begin) / 60 + a.round_min <= a.hours * 60:
+            t0 = time.time()
+            try:
+                one_round(out, state, server, a, rng)
+                empty = state["rounds"][-1]["result"] == "the builder changed nothing" and time.time() - t0 < 180
+            except Exception as e:  # one broken round must not end the night
+                print(f"  this round broke: {type(e).__name__}: {e}", flush=True)
+                empty = True
+            bad = bad + 1 if empty else 0
+            if bad == 4:
+                print("Four rounds in a row did nothing: is the server still running? See .check/claude.err in the last round.")
+                break
+            if empty:
+                time.sleep(60)
+    except KeyboardInterrupt:
+        print("\nStopped. The same command without --start goes on.")
+    print(f"\n{sum(r['kept'] for r in state['rounds'])} of {len(state['rounds'])} rounds kept. See {out / 'overview.jpg'} and {out / 'LOG.md'}; the scene: {out / 'best' / 'index.html'}")
+
+
+if __name__ == "__main__":
+    main()
