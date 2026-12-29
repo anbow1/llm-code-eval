@@ -83,8 +83,11 @@ def summary(events, kit):
     for k in ("thinking", "code", "text"):
         print(f"  {k:9} {100 * chars[k] / allc:3.0f}%  ~{tokens * chars[k] / allc:,.0f} tokens")
     print("  tool calls:", ", ".join(f"{k} {v}" for k, v in calls.most_common()))
-    if tokens:
-        (kit / ".check" / "usage.json").write_text(json.dumps({"tokens": tokens, "reasoning_tokens": round(tokens * chars["thinking"] / allc)}))
+    f = kit / ".check" / "usage.json"
+    if tokens and f.exists() and json.loads(f.read_text())["tokens"] > tokens:  # started once more after the real run
+        print(f"  (an earlier run in this folder used more tokens: --grade keeps its count, {json.loads(f.read_text())['tokens']})")
+    elif tokens:
+        f.write_text(json.dumps({"tokens": tokens, "reasoning_tokens": round(tokens * chars["thinking"] / allc)}))
 
 
 UNPACK = """const z=require("zlib"),b=require("fs").readFileSync(process.argv[1]),m=Buffer.from([0x28,0xb5,0x2f,0xfd]);
@@ -176,6 +179,9 @@ def main():
         else:
             print("No session was stored.")
         return 0
+    if (kit / ".check" / "dsh.jsonl").exists():  # keep the steps of an earlier run
+        old = kit / ".check" / "dsh.jsonl"
+        old.rename(old.with_name(time.strftime("dsh-%Y%m%d-%H%M%S.jsonl", time.localtime(old.stat().st_mtime))))
     log, err, t0, events = kit / ".check" / "dsh.jsonl", open(kit / ".check" / "dsh.err", "w"), time.time(), []
     p = subprocess.Popen([str(bins / "dsh"), "--profile", "headless", "--patch", str(patches / "dsh.patch.yml"), "--json", PROMPT],
                          cwd=kit, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=err, text=True, encoding="utf-8", errors="replace", start_new_session=True)

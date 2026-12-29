@@ -47,5 +47,12 @@
     "materials": 5.5,
     "overall": 7,
     "note": "DeepSeek Harness instead of Claude Code; proportions a little closer to the photo: a gun of about the right length, stepped mudguards, open headlight boxes with lamp and signal, raised tiles, a track of real links, a ramp with a door and rear boxes, a dull olive. Wrong: a dark triangular hole between the front plate and the side armour, the upper and lower side are one flat wall that covers half of the wheels, wheels all black, sharp corners in the track, two hooks instead of four shackles, a plain turret without a mantlet; one even colour without dust or mud"
+  },
+  "20261229-073156_Hy4.1-Flash-STQ-4.00bpw-24k-basalt-dsh-M3D": {
+    "likeness": 7,
+    "detail": 7.5,
+    "materials": 6,
+    "overall": 7,
+    "note": "DeepSeek Harness instead of Claude Code; painted textures with rust and a well-shaped track that rises to sprocket and idler, headlight boxes low and in the right place, two tiled blocks on the front plate, brown wheels, a ramp with a door. Wrong: the paint is mustard brown with a visible checkerboard instead of olive green, mudguards like thick sausages, a black wedge behind them, two thin hoops instead of four shackles, both side layers in one plane, a launcher that is too large, no mud"
   }
 }

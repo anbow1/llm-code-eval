@@ -253,12 +253,17 @@ def answer_hash(task_dir):
 
 
 def load_runs(folder):
-    runs = []
+    runs, graded = [], set()
     for f in sorted((HERE / folder).glob("*/summary.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         s, S, R = d.get("settings", {}), d.get("summary", {}), d.get("resources", {})
         # the folder name, not d["name"]: folders are sometimes renamed afterwards to fix a label
         label = re.sub(r"^\d{8}-\d{6}_", "", f.parent.name)
+        if s.get("external"):  # the same answer graded again under the same label is one run: the first grading counts
+            key = (label, *(answer_hash(f.parent / r["id"]) for r in d["results"]))
+            if None not in key and key in graded:
+                continue
+            graded.add(key)
         name, quant, backend = describe(label, d.get("model", ""))
         gen_s = sum(r.get("gen_seconds") or 0 for r in d["results"])
         effort = s.get("reasoning_effort") or default_effort(name, backend)
