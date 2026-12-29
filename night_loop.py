@@ -17,6 +17,7 @@ The server must speak the OpenAI and the Anthropic API and see pictures (basalt 
 """
 import argparse
 import base64
+import contextlib
 import io
 import json
 import os
@@ -178,7 +179,8 @@ def judge(server, old, new, rng):
 
 def make_round(folder, code, faults, best, photos, minutes):
     import make_game_kit as K
-    K.make(folder, K.TASKS["bwp"], None)
+    with contextlib.redirect_stdout(io.StringIO()):
+        K.make(folder, K.TASKS["bwp"], None)
     rules = (HERE / "prompts" / "game" / "AGENTS.loop.md").read_text(encoding="utf-8")
     rules = rules.replace("LIMIT", str(minutes)).replace("python check.py", f"{K.python_cmd()} check.py")
     for n in ("AGENTS.md", "CLAUDE.md"):
