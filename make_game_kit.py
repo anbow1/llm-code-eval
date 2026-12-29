@@ -174,8 +174,8 @@ def report(kit, res, measured, notes):
     return 0 if all(res.values()) else 1
 
 
-def goals(kit, m, passed):
-    """High quality only: what the checks do not cover. Printed for the agent, not part of the score."""
+def goal_list(m):
+    """High quality only: what the checks do not cover, as (text, met)."""
     O, M, box = m["objects"], m["materials"], lambda n: m["objects"][n]["box"]
     paint = [M[x] for n in ("hull", "turret", "skirt_L") for x in O[n]["materials"][:1] if x in M]
     front = m["box"][1][0]
@@ -184,7 +184,7 @@ def goals(kit, m, passed):
     c = O["track_L"].get("contact")
     past = [c[1] - O["wheel_L1"]["origin"][0], O["wheel_L6"]["origin"][0] - c[0]] if c else None
     pic = next((p["image"] for p in paint if p.get("image")), None)
-    out = [("paint, wheels and tracks use images", bool(paint) and all(p["textured"] for p in paint) and
+    return [("paint, wheels and tracks use images", bool(paint) and all(p["textured"] for p in paint) and
             all(any(M[x]["textured"] for x in O[n]["materials"] if x in M) for n in ("wheel_L1", "track_L"))),
            ("the gun ends near the front of the hull", front - 1.2 <= box("gun_barrel")[1][0] <= front + 0.3),
            ("headlights low, just above the mudguards", 1.3 <= (box("headlight_L")[0][2] + box("headlight_L")[1][2]) / 2 <= 1.85),
@@ -209,8 +209,15 @@ def goals(kit, m, passed):
             here("rear_box_L", "rear_box_R") and all(size(n)[0] >= 0.2 for n in ("rear_box_L", "rear_box_R"))),
            ("at least 1000 small pieces", sum(o["pieces"] for n, o in O.items() if not n.startswith("track")) >= 1000),
            ("at least 80,000 triangles", sum(o["tris"] for o in O.values()) >= 80000)]
+
+
+def goals(kit, m, passed):
+    """Printed for the agent, not part of the score."""
+    out = goal_list(m)
     for text, ok in out:
         print(f"{'goal met ' if ok else 'GOAL OPEN'} {text}")
+    if info(kit).get("loop"):  # night_loop.py: the list in FIXES.md and the time decide, not these goals
+        return
     f = kit / ".check" / "rounds"
     done, need, mins = int(f.read_text()) if f.exists() else 0, info(kit)["rounds"], minutes_used(kit)
     if (passed and done >= need and all(ok for _t, ok in out)) or mins >= limit_of(kit) - 15:

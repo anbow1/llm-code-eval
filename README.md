@@ -609,6 +609,14 @@ least 8 rounds of finding and fixing the 5 biggest differences, and goals for pa
 ([rules](prompts/game/AGENTS.blender.hq.md)). `--front`, `--side` and `--rear` add photos of the same version, each compared with a render from
 that side (label `-hq2`); `--extra` adds photos to look at only. The model gets all photos but the main one in black and white, so that another vehicle's paint does not change the colour. `--start-from FOLDER` goes on from an earlier model instead of from nothing (label `-hq2-cont`); with `--fixes FILE` (a list of faults, for example [this one](prompts/game/FIXES.bradley-hq2.md)) and `--paint-from FOLDER` (an earlier model with better paint) it takes 75 minutes (label `-hq2-cont2`). `check.py` says `READY` only then. The 27 checks are the same; end the label with `-hq`.
 
+`night_loop.py --task bradley` runs the same rounds as for the swimming BWP: the reviewer and the judge also see the photographs, the open goals
+that were measured go into the builder's list, and a version that meets fewer of them is thrown away:
+
+```
+python night_loop.py ~/runs/bradley-loop --task bradley --start answers_model3d/<run>/m1_bradley.py --photo ~/ref/bradley.webp --side ... --front ... --rear ...
+python night_loop.py ~/runs/bradley-loop --grade <Model>-<quant>-<harness>-loop
+```
+
 The photo is not in this repository, because its licence is unknown: use your own photo of an M2A2 from the front left. Without
 `--photo` the agent works from the description alone; add `-nophoto` to the label. `blender` must be on PATH, or set `BLENDER`.
 
