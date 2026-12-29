@@ -17,8 +17,8 @@
     "timeouts": 0,
     "broken": 0,
     "not_run": 0,
-    "tokens_total": 0,
-    "reasoning_tokens_total": 0,
+    "tokens_total": 55057,
+    "reasoning_tokens_total": 32396,
     "tok_per_s": null,
     "ttft_avg_s": null,
     "gen_minutes": 25.9
@@ -91,9 +91,9 @@
       "ttft_s": null,
       "think_seconds": 0.0,
       "prompt_tokens": null,
-      "tokens": null,
-      "reasoning_tokens": null,
-      "answer_tokens": null,
+      "tokens": 55057,
+      "reasoning_tokens": 32396,
+      "answer_tokens": 22661,
       "tokens_approx": false,
       "tok_per_s": null
     }
