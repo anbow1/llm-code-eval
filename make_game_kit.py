@@ -10,6 +10,7 @@
     --start-from FOLDER   go on from the build_vehicle.py of an earlier task folder; end the label with -hq2-cont
     --fixes FILE          with --start-from: the list of faults to correct, copied as FIXES.md; 75 minutes, 5 rounds
     --paint-from FOLDER   with --start-from: an earlier build_vehicle.py whose paint is better, copied as paint_example.py
+    --harness dsh         for DeepSeek Harness instead of Claude Code: adds run_dsh.sh (see dsh_run.py); end the label with -dsh
 
 (on Linux: python3, and a path such as ~/runs/bwp-1214)
 
@@ -23,6 +24,7 @@ later than 60 minutes does not count: the last version that check.py saw before 
 """
 import argparse
 import json
+import shlex
 import shutil
 import subprocess
 import sys
@@ -81,7 +83,7 @@ def python_cmd():
     return f'"{sys.executable}"' if " " in sys.executable else sys.executable
 
 
-def make(out, T, photo, high=False, views=None, start=None, fixes=None, paint=None):
+def make(out, T, photo, high=False, views=None, start=None, fixes=None, paint=None, harness=""):
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         sys.exit(f"{out} is not empty: choose a new folder")
@@ -130,10 +132,20 @@ def make(out, T, photo, high=False, views=None, start=None, fixes=None, paint=No
                      "that belong to them are an example; its shapes are worse. Never import it, and do not change it.\n")
         for name in ("AGENTS.md", "CLAUDE.md"):
             (out / name).write_text(rules + note, encoding="utf-8")
+    if harness == "dsh":
+        for name in ("AGENTS.md", "CLAUDE.md"):
+            old = (out / name).read_text(encoding="utf-8")
+            (out / name).write_text(old + "\n## In this program\n\nOpen every picture with `read_image`. A run of `check.py` can take some minutes: let `bash` wait for it "
+                                    "(`timeoutMs` 600000), never start it in the background or twice at once.\n", encoding="utf-8")
+        (out / "run_dsh.sh").write_text(f'#!/bin/bash\n# ./run_dsh.sh       in this terminal\n# ./run_dsh.sh web   in the browser\n'
+                                        f'exec {shlex.quote(sys.executable)} {shlex.quote(str(HERE / "dsh_run.py"))} "$(dirname "$(realpath "$0")")" "$@"\n', encoding="utf-8")
+        (out / "run_dsh.sh").chmod(0o755)
     if shutil.which("git"):  # local-coder shows the agent's changes with git diff
         for a in (["init", "-q"], ["add", "-A"],
                   ["-c", "user.name=kit", "-c", "user.email=kit@localhost", "commit", "-qm", "Task"]):
             subprocess.run(["git", *a], cwd=out, check=False)
+    if harness == "dsh":
+        return print(f"Made {out}. Start the model server, then:\n  {out / 'run_dsh.sh'}")
     print(f"Made {out}. Prompt for the agent:\n  Read AGENTS.md and TASK.md, then do the task in TASK.md.")
 
 
@@ -313,6 +325,9 @@ def grade(kit, label, tokens, reasoning):
             src = old[-1]
             print(f"{main_ts.name} is from minute {mins:.0f}: grading the version of minute {float(src.stem):.0f} instead")
             mins = float(limit)
+    if tokens is None and (work / "usage.json").exists():  # written by dsh_run.py
+        used = json.loads((work / "usage.json").read_text(encoding="utf-8"))
+        tokens, reasoning = used["tokens"], used["reasoning_tokens"]
     out = HERE / f"answers_{T['suite']}" / label
     out.mkdir(parents=True, exist_ok=True)
     shutil.copy(src, out / (T["id"] + main_ts.suffix))
@@ -334,6 +349,7 @@ def main():
     ap.add_argument("--fixes", type=Path, default=None, help="--start-from: a list of faults to correct")
     ap.add_argument("--paint-from", type=Path, default=None, help="--start-from: an earlier task folder, or script, with better paint")
     ap.add_argument("--quality", choices=["normal", "high"], default="normal", help="--task bradley: high = 120 min and review rounds")
+    ap.add_argument("--harness", choices=["claude", "dsh"], default="claude", help="the agent: dsh adds run_dsh.sh for DeepSeek Harness")
     ap.add_argument("--grade", type=Path, help="grade the work in a task folder")
     ap.add_argument("--label", default="", help="run name for --grade, e.g. DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-32k-deepcode")
     ap.add_argument("--tokens", type=int, default=None)
@@ -364,7 +380,7 @@ def main():
         for f in (a.fixes, paint):
             if f and not (start and f.is_file()):
                 ap.error(f"--fixes and --paint-from need --start-from and a file that exists: {f}")
-        make(a.out.resolve(), TASKS[a.task], a.photo, a.quality == "high", views, start, a.fixes, paint)
+        make(a.out.resolve(), TASKS[a.task], a.photo, a.quality == "high", views, start, a.fixes, paint, a.harness)
     elif a.grade and a.label:
         sys.exit(grade(a.grade.resolve(), a.label, a.tokens, a.reasoning_tokens))
     else:

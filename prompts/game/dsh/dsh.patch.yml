@@ -1,0 +1,44 @@
+# Settings for DeepSeek Harness (dsh 0.4): the model on the local server, nothing sent anywhere else.
+# run_dsh.sh fills in the DSH_LOCAL_* variables.
+- id: llm-pi-ai
+  config:
+    providers:
+      local:
+        displayName: Local server
+        apiKeyEnv: DSH_LOCAL_KEY
+        api: openai-completions
+        baseURL: !!js process.env.DSH_LOCAL_URL + '/v1'
+        streamIdleTimeoutMs: 1800000
+        timeoutMs: 3600000
+        compat:
+          maxTokensField: max_tokens
+          supportsStore: false
+        models:
+          - id: !!js process.env.DSH_LOCAL_MODEL
+            input: [text, image]
+            contextWindow: !!js Number(process.env.DSH_LOCAL_CONTEXT)
+            maxTokens: !!js Number(process.env.DSH_LOCAL_OUTPUT)
+- id: agent-default-model
+  config:
+    provider: local
+    model: !!js process.env.DSH_LOCAL_MODEL
+# check.py takes up to some minutes; the default limit of a command is 60 seconds
+- id: bash-sandbox
+  config:
+    timeoutMs: 600000
+# the rules of the task: no network, no subagents
+- id: tool-web
+  disabled: true
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: tool-agent-team
+  disabled: true
+# no extra requests for a title, no usage data
+- id: session-title-llm
+  disabled: true
+- id: session-telemetry-otel
+  disabled: true
+- id: session-log-deepseek
+  disabled: true

@@ -551,10 +551,10 @@ Then either let local-coder's executor do it without an architect:
 python -m local_coder run --backend maya --cwd G:\runs\bwp-1214 --max-turns 150 --task "Read AGENTS.md and TASK.md, then do the task in TASK.md."
 ```
 
-or start `deepcode` in that folder and paste the same sentence. In DeepSeek Harness (`npx @deepseek-ai/dsh web`, or the desktop
-app) add the local server under Settings, Models as a custom model API, choose the folder as the workspace, set the permission
-mode to full access (`check.py` writes outside the folder) and paste the same sentence; it reads `AGENTS.md` by itself. End such a
-run's label with `-dsh`. Grade it with
+or start `deepcode` in that folder and paste the same sentence. For DeepSeek Harness add `--harness dsh`: the folder gets
+`run_dsh.sh`, which installs dsh and its own Node 24 once, connects them to the local server (`DSH_URL`, default port 8080), shows every step
+in the terminal, stops at the time limit and counts the tokens for `--grade`; `./run_dsh.sh web` opens the browser version with the same
+settings ([dsh_run.py](dsh_run.py)). It has full access to the computer, because `check.py` writes outside the folder. End such a run's label with `-dsh`. Grade it with
 
 ```
 python make_game_kit.py --grade G:\runs\bwp-1214 --label <Model>-<quant>-<harness> --tokens 98000 --reasoning-tokens 60000

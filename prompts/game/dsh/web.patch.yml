@@ -1,0 +1,5 @@
+# In addition to dsh.patch.yml, only for the browser version
+- id: product-analytics
+  disabled: true
+- id: desktop-product-telemetry
+  disabled: true
