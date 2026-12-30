@@ -6,13 +6,16 @@
     python3 night_loop.py OUT                     go on with a loop that was stopped
     python3 night_loop.py OUT --grade LABEL       grade the best version (end the label with -loop)
 
-Every round:
-  1. a reviewer (a new conversation that sees only the pictures) lists the worst faults: FIXES.md
-  2. a builder (a new Claude Code session on the same server) corrects them in a folder of its own, at most --round-min minutes
+The work goes from large to small, in stages: 1. overall shape, 2. main parts, 3. small parts, 4. paint and light, 5. the whole picture. Every round:
+  1. a reviewer (a new conversation that sees only the pictures, black and white before stage 4) gives every known fault of this stage a new score
+     from 0 (gone) to 10 (seen at first glance) and adds new ones. Measured faults (the goals of check.py) have a fixed score of 7.
+  2. a builder (a new Claude Code session on the same server) gets only the 3 largest faults, in a folder of its own, at most --round-min minutes
   3. this program runs the checks and takes the pictures itself; a version that fails a check it passed before is thrown away
-  4. a judge (new conversations) sees old and new for four moments, in both orders, without knowing which is which. The new
-     version is kept only if it wins more than half of the 8 votes. Bradley: the judge also sees the photograph, a version that meets
-     fewer of the measured goals is thrown away, and one that meets more needs only half of the votes.
+  4. a judge (new conversations) sees old and new for four moments, in both orders, without knowing which is which, and looks only at what the
+     stage is about. The new version is kept only if it wins more than half of the 8 votes. Bradley: the judge also sees the photograph, a
+     version that meets fewer of the measured goals is thrown away, and one that meets more needs only half of the votes.
+  A fault that was tried twice without success goes to the end of the list. The next stage begins when no fault of 4 or more is left, after two lost
+  rounds in a row, or when the share of the time for this stage is used (30, 25, 15 and 30 %).
 
 OUT gets best/ (the best version and its pictures), rounds/NN/ (everything of each round), LOG.md and overview.jpg.
 The server must speak the OpenAI and the Anthropic API and see pictures (basalt with --vision dynamic). Ctrl+C stops; nothing is lost.
@@ -37,43 +40,54 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SHOTS = ("land.png", "entry.png", "river.png", "exit.png")
-FOCUS = [
-    ("the shape of the vehicle", "proportions, outline, turret, front plate, side skirts, wheels, tracks, missing or wrong parts"),
-    ("trees, bushes, reeds and grass", "their shapes, number, variety and place, the far tree line"),
-    ("the water and the banks", "waves, colour, reflections, foam, wake, the line where water meets the ground, mud"),
-    ("the surface of the vehicle", "paint, dirt, mud, wetness, wear, welds, bolts, hatches and other small parts"),
-    ("light, sky and colour", "sun, shadows, haze, sky, contrast, colours that look artificial, the ground"),
-    ("the whole picture", "whatever tells you first that this is not a photograph"),
+# the stages, from large to small: name, what belongs to it, what does not
+STAGES = [
+    ("the overall shape", "proportions and outline of the hull, the front plate, the nose, the sides and the turret, the place of the large masses; the lie of the banks and the river",
+     "small parts, colour, dirt, light"),
+    ("the main parts", "wheels, tracks, skirts, gun, trim vane, hatches; the shapes of trees, bushes, reeds and grass; the form of waves, wake and shore line", "bolts and other small parts, colour, dirt, light"),
+    ("the small parts", "welds, bolts, ribs, handles, periscopes, lamps, track links; leaves, stones, foam and spray", "the overall shape, colour, light"),
+    ("paint, colour and light", "paint, dust, mud, wetness, wear; colours of water, ground and plants; sun, shadows, haze, sky", "the shape of anything"),
+    ("the whole picture", "whatever tells you first that this is not a photograph", "nothing"),
 ]
+GREY_UNTIL = 3  # before this stage the reviewer and the judge see black and white pictures: colour must not decide about shapes
+SHARES = (0.30, 0.25, 0.15, 0.30)
+GOOD_ENOUGH, MEASURED = 4, 7  # a stage ends when every fault scores less; the score of an open goal
+GOAL_STAGE = (3, 0, 1, 0, 3, 3, 0, 0, 1, 1, 2, 1, 1, 2, 2)  # the stage of each goal of make_game_kit.goal_list, in its order
 REVIEW = """You review pictures of a 3D scene that should look like photographs of a real BMP-1 (BWP-1) tracked vehicle that drives into a river, swims
 across and climbs out. {photos}The other pictures are from the scene: four moments of the crossing, then enlarged parts with the vehicle.
 
-This time look at {focus}: {detail}.
+Look only at {focus}: {detail}. Leave out: {leave}.
 
-{history}List the 4 to 6 worst faults, the worst first. Each one must be something that you see in the pictures: name the picture and the place, say what is
-wrong, and what it should look like instead, so exactly that a programmer who sees the same pictures can correct it. No praise, no general advice.
-Answer only with JSON: {{"faults": [{{"where": "...", "wrong": "...", "should": "..."}}]}}"""
+{known}List the worst new faults, at most 5, the worst first. Each one must be something that you see in the pictures: name the
+picture and the place, say what is wrong, and what it should look like instead, so exactly that a programmer who sees the same pictures can correct
+it. No praise, no general advice. One fault is one thing, not a list.
+Score every fault from 1 to 10 by how much it spoils the likeness: 10 = seen at first glance even in a tiny picture; 7 = clear at normal size; 4 = seen only
+in a direct comparison; 1 = seen only when enlarged. Large shapes come before small ones. Do not give the same score to all.
+Answer only with JSON: {{"known": [{{"id": 1, "score": 0}}], "new": [{{"where": "...", "wrong": "...", "should": "...", "score": 1}}]}}"""
 JUDGE = """Two versions of the same moment in a 3D scene: a BMP-1 (BWP-1) tracked vehicle crosses a river. Picture A comes first, picture B second.
 Which one looks more like a photograph of the real thing? Look at the shape and the surface of the vehicle, the plants, the ground, the water and the light. Broken
 or missing parts, flicker, holes and glaring colours count heavily against a picture. More detail is better only if it looks natural.
 Answer only with JSON: {"winner": "A" or "B", "why": "one sentence"}"""
-FOCUS_BRADLEY = [
-    ("the outline and the proportions", "hull, front plate, nose, mudguards, side armour in two layers, turret, launcher, gun: heights, lengths, angles, holes and gaps"),
-    ("the surface", "paint colour, dust, dried mud with ragged edges, streaks, wear; what is too clean, too even or has a visible pattern"),
-    ("the running gear and the lower part", "wheels with hubs and tyres, track links and the path of the track, sprocket, idler, lower skirts, shackles, nose"),
-    ("the turret and the roof", "mantlet, gun, launcher, sights, hatches, vision blocks, smoke launchers, grilles, driver's hatch"),
-    ("the rear and the small parts", "ramp with its door, rear boxes, lights, cable, bolts, handles, hinges, armour tiles, headlight boxes"),
-    ("the whole picture", "whatever tells you first that this is not the vehicle in the photograph"),
+STAGES_BRADLEY = [
+    ("the overall shape", "proportions, outline and angles of the hull, front plate, nose, side armour in two layers, turret, launcher and gun: heights, lengths, widths, holes and gaps",
+     "small parts, colour, dirt"),
+    ("the main parts", "wheels, the path of the track, sprocket, idler, mudguards, mantlet, launcher, sights, hatches, headlight boxes, the ramp with its door, rear boxes: their shape, size and place",
+     "bolts and other small parts, colour, dirt"),
+    ("the small parts", "armour tiles, bolts, handles, hinges, shackles, vision blocks, grilles, track links, cable, smoke launchers, bevels", "the overall shape, colour, dirt"),
+    ("paint and dirt", "paint colour, dust, dried mud with ragged edges, streaks, wear; what is too clean, too even or has a visible pattern", "the shape of anything"),
+    ("the whole picture", "whatever tells you first that this is not the vehicle in the photograph", "nothing"),
 ]
 REVIEW_BRADLEY = """You review pictures of a 3D model that should look like a photograph of a real M2A2 Bradley. {photos}The other pictures are renders of the model: from
 the front left, the side, the rear right and close to the turret, then enlarged parts.
 
-This time look at {focus}: {detail}.
+Compare the model with the photographs. Look only at {focus}: {detail}. Leave out: {leave}.
 
-{history}Compare the model with the photographs. List the 4 to 6 worst faults, the worst first. Each one must be something that you see in the pictures: name the
-picture and the place, say what is wrong, and what it should look like instead, with sizes against the vehicle, so exactly that a programmer who sees
-the same pictures can correct it. The hatches are meant to be closed. Leave out crew, nets, ropes and bags, the ground and the background. No praise, no general advice.
-Answer only with JSON: {{"faults": [{{"where": "...", "wrong": "...", "should": "..."}}]}}"""
+{known}List the worst new faults, at most 5, the worst first. Each one must be something that you see in the pictures: name the
+picture and the place, say what is wrong, and what it should look like instead, with sizes against the vehicle, so exactly that a programmer who sees the same pictures can correct
+it. The hatches are meant to be closed. Leave out crew, nets, ropes and bags, the ground and the background. No praise, no general advice. One fault is one thing, not a list.
+Score every fault from 1 to 10 by how much it spoils the likeness: 10 = seen at first glance even in a tiny picture; 7 = clear at normal size; 4 = seen only
+in a direct comparison; 1 = seen only when enlarged. Large shapes come before small ones. Do not give the same score to all.
+Answer only with JSON: {{"known": [{{"id": 1, "score": 0}}], "new": [{{"where": "...", "wrong": "...", "should": "...", "score": 1}}]}}"""
 JUDGE_BRADLEY = """The first picture is a photograph of a real M2A2 Bradley. Then come two versions of a 3D model of it, seen from about the same side: picture A, then picture B.
 Which one looks more like a photograph of the real vehicle? Look at the outline and the proportions, the shape of the parts, the paint with its dust and mud, and the
 small parts. Leave out the background, crew and baggage; the photograph can be black and white, then the vehicle is still olive green. Holes, floating or broken parts and
@@ -81,8 +95,8 @@ artificial patterns count heavily against a picture. More detail is better only 
 Answer only with JSON: {"winner": "A" or "B", "why": "one sentence"}"""
 # per task: file of the work, id, suite, pictures that are judged, words for the reviewer and the judge, minutes of a round, rules for the builder
 TASKS = {
-    "bwp": {"file": "main.ts", "id": "g1_amphibious", "suite": "game", "shots": SHOTS, "focus": FOCUS, "review": REVIEW, "judge": JUDGE, "minutes": 35, "rules": "AGENTS.loop.md"},
-    "bradley": {"file": "build_vehicle.py", "id": "m1_bradley", "suite": "model3d", "shots": ("photo.png", "side.png", "rear.png", "detail.png"), "focus": FOCUS_BRADLEY,
+    "bwp": {"file": "main.ts", "id": "g1_amphibious", "suite": "game", "shots": SHOTS, "stages": STAGES, "review": REVIEW, "judge": JUDGE, "minutes": 35, "rules": "AGENTS.loop.md"},
+    "bradley": {"file": "build_vehicle.py", "id": "m1_bradley", "suite": "model3d", "shots": ("photo.png", "side.png", "rear.png", "detail.png"), "stages": STAGES_BRADLEY,
                 "review": REVIEW_BRADLEY, "judge": JUDGE_BRADLEY, "minutes": 45, "rules": "AGENTS.loop.blender.md"},
 }
 VIEWS = ("side", "front", "rear")
@@ -226,17 +240,22 @@ def photo_for(shot, photos):
     return (same or photos[:1] or [None])[0]
 
 
-def judge(server, old, new, photos, rng):
+def judge(server, old, new, photos, stage, rng):
     """Votes for the new version, of 8, and the reasons."""
     from PIL import Image
+    name, detail, _leave = T["stages"][stage]
+    text = T["judge"]
+    if stage < len(T["stages"]) - 1:
+        text = text.replace("Answer only", f"This time only {name} decides: {detail}. " + ("The pictures are black and white on purpose. " if stage < GREY_UNTIL else "") + "Answer only")
+    show = lambda f: Image.open(f).convert("L" if stage < GREY_UNTIL else "RGB")
     votes, asked, why = 0, 0, []
     for s in T["shots"]:
         ref = photo_for(s, photos) if T["suite"] == "model3d" else None
-        seen = [("Photograph:", Image.open(ref))] if ref else []
+        seen = [("Photograph:", show(ref))] if ref else []
         first = rng.random() < 0.5
         for new_is_a in (first, not first):
             a, b = (new, old) if new_is_a else (old, new)
-            r = server.ask(T["judge"], [*seen, ("Picture A:", Image.open(a / s)), ("Picture B:", Image.open(b / s))], 12000)
+            r = server.ask(T["judge"], [*seen, ("Picture A:", show(a / s)), ("Picture B:", show(b / s))], 12000)
             w = str(r.get("winner", "")).strip().upper() if isinstance(r, dict) else ""
             if w not in ("A", "B"):
                 continue
@@ -371,41 +390,127 @@ def save(out, state):
     (out / "state.json").write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
     text = [f"# {out.name}\n", f"Model {state['model']}, {state['minutes']:.0f} minutes, {state['tokens']} output tokens, "
             f"{sum(r['kept'] for r in state['rounds'])} of {len(state['rounds'])} rounds kept.\n"]
+    if state["rounds"]:
+        text += ["| Round | Stage | Open faults before it, points | Result | |", "|---|---|---|---|---|",
+                 *(f"| {r['n']} | {r.get('stage', '')} {r['focus']} | {r.get('points') if r.get('points') is not None else ''} | {'**kept**' if r['kept'] else 'thrown away'} | {r['result']} |" for r in state["rounds"])]
+    text += ["", *(f"- {h}" for h in state["history"])]
+    if state["faults"]:
+        text += ["\n## All faults\n", "| Points now | Stage | Tried | Fault |", "|---|---|---|---|",
+                 *(f"| {f['score'] or 'gone'} | {f['stage'] + 1} | {f['tries']} | {f['text'].replace('|', '/')} |" for f in sorted(state["faults"], key=lambda f: -f["score"]))]
     for r in state["rounds"]:
         text += [f"\n## Round {r['n']}: {r['focus']} - {'kept' if r['kept'] else 'thrown away'}\n", f"{r['result']}; {r['minutes']:.0f} min, {r['tokens']} tokens\n", r["faults"], *(f"- vote {w}" for w in r.get("why", []))]
     (out / "LOG.md").write_text("\n".join(text) + "\n", encoding="utf-8")
     overview(out, state)
 
 
+def quotas(state, a):
+    """How many rounds each unfinished stage may use: the time that is left, divided by their shares."""
+    rounds, stage = max(1, int((a.ends - time.time()) / 60 / (a.round_min + 10))), state["stage"]
+    left = SHARES[stage:]
+    return {stage + i: max(1, round(rounds * x / sum(left))) for i, x in enumerate(left)}
+
+
+def measured_faults(best, stage):
+    f = best / "goals.json"
+    g = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+    last = len(T["stages"]) - 1
+    return [{"id": f"m{i}", "text": f"**measured, not met yet**: {t}", "score": MEASURED, "stage": GOAL_STAGE[i]} for i, (t, ok) in enumerate(g) if not ok and stage in (GOAL_STAGE[i], last)]
+
+
+def review(state, server, best, photos, stage):
+    """Scores the known faults of the stage again and adds new ones to state["faults"]."""
+    name, detail, leave = T["stages"][stage]
+    last = len(T["stages"]) - 1
+    known = [f for f in state["faults"] if f["score"] > 0 and (f["stage"] == stage or stage == last)]
+    text = ""
+    if known:
+        text = ("Known faults from earlier reviews. The model has changed since then: give each one a new score, 0 if you no longer see it.\n"
+                + "\n".join(f"- id {f['id']} (was {f['score']}): {f['text']}" for f in known) + "\n\n")
+    ask = T["review"].format(focus=name, detail=detail, leave=leave, known=text,
+                             photos=f"The first {len(photos)} pictures are photographs: they show how it should look. " if photos else "")
+    if stage < GREY_UNTIL:
+        ask += "\nThe pictures are black and white on purpose."
+    pictures = [(n, p.convert("L") if stage < GREY_UNTIL else p) for n, p in review_pictures(best, photos)]
+    r = server.ask(ask, pictures, 24000)
+    if not isinstance(r, dict):
+        print("  the reviewer gave no list that can be read")
+        return False
+
+    def score(x):
+        try:
+            return max(0, min(10, round(float(x))))
+        except (TypeError, ValueError):
+            return 5
+    by_id = {str(f["id"]): f for f in known}
+    for k in r.get("known") or []:
+        if isinstance(k, dict) and str(k.get("id")) in by_id:
+            f, now = by_id[str(k["id"])], score(k.get("score"))
+            if now < f["score"]:
+                f["tries"] = 0  # it gets better: go on with it
+            f["score"] = now
+    for f in (r.get("new") or r.get("faults") or [])[:5]:
+        if isinstance(f, dict) and f.get("wrong"):
+            state["faults"].append({"id": len(state["faults"]) + 1, "stage": stage, "tries": 0, "score": max(1, score(f.get("score", 5))),
+                                    "text": f"**{f.get('where', '')}**: {f['wrong']} It should be: {f.get('should', '')}"})
+    return True
+
+
+def open_faults(state, best, stage):
+    """What is still wrong in this stage, the largest first; what was tried twice in vain comes last."""
+    last = len(T["stages"]) - 1
+    out = [f for f in state["faults"] if f["score"] > 0 and (f["stage"] == stage or stage == last)]
+    out += [{**f, "tries": state["measured_tries"].get(f["id"], 0)} for f in measured_faults(best, stage)]
+    return sorted(out, key=lambda f: (f["tries"] >= 2, -f["score"], f["stage"]))
+
+
+def next_stage(state, a, why):
+    print(f"\n>>> Stage {state['stage'] + 1} ({T['stages'][state['stage']][0]}) is finished: {why}", flush=True)
+    state["history"].append(f"stage {state['stage'] + 1} finished after round {len(state['rounds'])}: {why}")
+    state["stage"] += 1
+    state["stage_rounds"] = state["lost_in_a_row"] = 0
+    a.quotas = quotas(state, a)  # time that a stage did not need goes to the next ones
+
+
 def one_round(out, state, server, a, rng):
     n, best = len(state["rounds"]) + 1, out / "best"
-    focus, detail = T["focus"][(n - 1) % len(T["focus"])]
     photos = sorted((out / "photos").glob("*"), key=lambda p: (p.stem != "reference", p.name))
     folder, t0, tok0 = out / "rounds" / f"{n:02d}", time.time(), server.tokens
     shutil.rmtree(folder, ignore_errors=True)  # a round that was interrupted
-    print(f"\n=== Round {n}: {focus} ({state['minutes'] / 60:.1f} h so far) ===", flush=True)
-    given = out / "next_fixes.md"
+    given, last = out / "next_fixes.md", len(T["stages"]) - 1
+    chosen, total = [], None
     if given.exists():
         faults, focus = given.read_text(encoding="utf-8"), "a list of faults that was given"
     else:
-        old = [f"- round {r['n']}, {r['focus']}: {'corrected' if r['kept'] else 'tried, but the result was worse and was thrown away'}: {'; '.join(r['titles'])}" for r in state["rounds"][-8:]]
-        history = "Earlier rounds:\n" + "\n".join(old) + "\n\n" if old else ""
-        r = server.ask(T["review"].format(focus=focus, detail=detail, history=history, photos=f"The first {len(photos)} pictures are photographs: they show how it should look. " if photos else ""),
-                       review_pictures(best, photos), 24000)
-        items = [f for f in r.get("faults") or [] if isinstance(f, dict)] if isinstance(r, dict) else []
-        if items:
-            faults = f"# Faults, the worst first ({focus})\n\n" + "\n".join(f"{i}. **{f.get('where', '')}**: {f.get('wrong', '')} It should be: {f.get('should', '')}" for i, f in enumerate(items, 1)) + "\n"
-        elif isinstance(r, str) and len(r) > 100:
-            faults = f"# Faults ({focus})\n\n{r}\n"
+        while True:
+            stage = state["stage"]
+            if stage < last and state["stage_rounds"] >= a.quotas.get(stage, 1):
+                next_stage(state, a, "its share of the time is used")
+                continue
+            if stage < last and state["lost_in_a_row"] >= 2:
+                next_stage(state, a, "two rounds in a row brought nothing")
+                continue
+            print(f"\n=== Round {n}, stage {stage + 1} of {last + 1}: {T['stages'][stage][0]} ({state['minutes'] / 60:.1f} h so far) ===", flush=True)
+            read = review(state, server, best, photos, stage)
+            todo = open_faults(state, best, stage)
+            if read and stage < last and (not todo or max(f["score"] for f in todo) < GOOD_ENOUGH):
+                next_stage(state, a, f"no fault of {GOOD_ENOUGH} or more is left")
+                continue
+            break
+        focus, detail, leave = T["stages"][stage]
+        total = sum(f["score"] for f in todo)
+        chosen = todo[:3]
+        print(f"Open faults: {len(todo)}, together {total} points\n" + "\n".join(f"  {f['score']:2}  {f['text'][:150]}" + (f"  (tried {f['tries']}x)" if f["tries"] else "") for f in todo[:10]))
+        faults = f"# Round {n}: {focus}\n\nThis round is about {focus}: {detail}." + (f" Do not touch {leave}: other rounds do that." if stage < last else "") + "\n\n"
+        if chosen:
+            faults += ("The largest faults, scored from 1 to 10. Start with number 1 and go on only when it is clearly better in the picture:\n\n"
+                       + "\n".join(f"{i}. ({f['score']} points) {f['text']}" for i, f in enumerate(chosen, 1)) + "\n")
         else:
-            faults = f"# Faults ({focus})\n\nThe reviewer gave no list. Look at the pictures in `before/` yourself and correct the 3 worst faults in: {detail}.\n"
-    met, still_open = goals_of(best)
-    if still_open:
-        faults += "\n## Measured, still open\n\nCorrect those that belong to the faults above, or that are quick:\n\n" + "\n".join(f"- {t}" for t in still_open) + "\n"
-    print(faults, flush=True)
+            faults += "The reviewer gave no list. Compare the pictures in `before/` with the photographs yourself and correct the largest fault of this kind.\n"
+    stage = state["stage"]
     code = (best / T["file"]).read_text(encoding="utf-8")
     make_round(folder, code, faults, best, photos, a.round_min)
     given.unlink(missing_ok=True)
+    met, still_open = goals_of(best)
     tokens = build(server, folder, a.round_min)
     kept, result, why = False, "the builder changed nothing", []
     for new in candidates(folder, code):
@@ -417,13 +522,13 @@ def one_round(out, state, server, a, rng):
             result = f"checks lost: {', '.join(lost) or 'no pictures'}"
             print("  " + result, *notes[:3])
             continue
-        now, _open = goals_of(wd)
+        now, now_open = goals_of(wd)
         if now < met:
-            result = f"only {now} goals met, {met} before; now open: {'; '.join(t for t in _open if t not in still_open)[:300]}"
+            result = f"only {now} goals met, {met} before; now open: {'; '.join(t for t in now_open if t not in still_open)[:300]}"
             print("  " + result)
             continue
         print("  checks passed, comparing the pictures ...", flush=True)
-        votes, asked, why = judge(server, best, wd, photos, rng)
+        votes, asked, why = judge(server, best, wd, photos, stage if chosen else last, rng)
         kept = votes * 2 > asked or (now > met and asked and votes * 2 == asked)
         result = f"{votes} of {asked} votes for the new version" + (f", goals met: {now} ({met} before)" if now else "")
         if kept:
@@ -434,10 +539,16 @@ def one_round(out, state, server, a, rng):
             shutil.rmtree(best)
             tmp.rename(best)
         break
+    for f in chosen:  # a kept round: the next review says what the faults are worth now
+        if isinstance(f["id"], str):
+            state["measured_tries"][f["id"]] = f["tries"] + 1
+        else:
+            next(x for x in state["faults"] if x["id"] == f["id"])["tries"] += 1
     minutes = (time.time() - t0) / 60
     tokens += server.tokens - tok0
-    titles = re.findall(r"^\d+\. \*\*(.*?)\*\*", faults, re.M) or [focus]
-    state["rounds"].append({"n": n, "focus": focus, "kept": kept, "result": result, "minutes": minutes, "tokens": tokens, "titles": titles, "faults": faults, "why": why})
+    state["stage_rounds"] += 1
+    state["lost_in_a_row"] = 0 if kept else state["lost_in_a_row"] + 1
+    state["rounds"].append({"n": n, "stage": stage + 1, "focus": focus, "kept": kept, "result": result, "minutes": minutes, "tokens": tokens, "points": total, "faults": faults, "why": why})
     state["minutes"] += minutes
     state["tokens"] += tokens
     save(out, state)
@@ -496,6 +607,7 @@ def main():
     if not shutil.which("claude"):
         sys.exit("The command claude is not on PATH")
     begin, server = time.time(), Server(a.url)
+    a.ends = begin + a.hours * 3600
     if name == "bradley" and not (os.environ.get("BLENDER") or shutil.which("blender")):
         sys.exit("The command blender is not on PATH: set BLENDER")
     print(f"Task {name}, model {server.model}, folder {out}, about {a.hours:g} hours")
@@ -515,9 +627,14 @@ def main():
             sys.exit(f"The first version makes no pictures: {notes}")
         shutil.copytree(out / "rounds" / "00" / "result", out / "best", dirs_exist_ok=True)
         (out / "best" / T["file"]).write_text(code, encoding="utf-8")
-        state = {"task": name, "model": server.model, "checks": {k: bool(v) for k, v in res.items()}, "rounds": [], "minutes": 0, "tokens": 0}
+        state = {"task": name, "model": server.model, "checks": {k: bool(v) for k, v in res.items()}, "rounds": [], "minutes": 0, "tokens": 0, "stage": 0, "stage_rounds": 0, "lost_in_a_row": 0, "faults": [], "measured_tries": {}, "history": []}
         print(f"{sum(state['checks'].values())}/{len(state['checks'])} checks passed")
         save(out, state)
+    for k, v in {"stage": 0, "stage_rounds": 0, "lost_in_a_row": 0, "faults": [], "measured_tries": {}, "history": []}.items():
+        state.setdefault(k, v)  # a loop that began before there were stages goes on with stage 1
+    state["stage_rounds"] = 0
+    a.quotas = quotas(state, a)
+    print("Rounds planned: " + (", ".join(f"{T['stages'][i][0]} {q}" for i, q in a.quotas.items()) or "only the whole picture") + ", then the whole picture")
     (out / "photos").mkdir(exist_ok=True)
     for i, p in enumerate(a.photos, 1):
         shutil.copy(p, out / "photos" / f"{i:02d}{p.suffix}")
