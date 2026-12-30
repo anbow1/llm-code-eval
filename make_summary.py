@@ -134,6 +134,8 @@ def describe(label, model):
         # inclusionAI Ling-3.2-air, in one of the files made for Maya
         maya = re.search(r"maya-([sml])(?![a-z0-9])", m)
         return "Ling-3.2-air", ("Maya-" + maya.group(1).upper()) if maya else "?", backend
+    if m.startswith("reference"):
+        return "Reference", "cloud", "Claude Code"  # a commercial model, not one of the tested files
     return label, "?", backend
 
 
@@ -145,6 +147,8 @@ def default_effort(name, backend):
         return "high (Strata config)" if backend == "Strata" else "default (high)"
     if name.startswith("Hy4") or name.endswith(" 1214") and backend.startswith("basalt"):
         return "default (high)"  # what basalt reports for these models
+    if name == "Reference":
+        return "medium"
     return "default (xhigh)"
 
 
@@ -153,7 +157,7 @@ RAM_192_FROM = "20261023-2100"  # PC A got 192 GB RAM (128 GB before); runs from
 
 def gpu_short(gpu):
     """'5090' or '5090 +192G' for narrow table columns."""
-    return gpu.split()[1] + ("+4080" if "+ RTX 4080" in gpu else "") + (" +192G" if "192 GB" in gpu else "")
+    return gpu if gpu == "cloud" else gpu.split()[1] + ("+4080" if "+ RTX 4080" in gpu else "") + (" +192G" if "192 GB" in gpu else "")
 
 
 def hw_of(resources, model, quant, run):
@@ -173,6 +177,8 @@ def ram_of(gpu):
 def gpu_of(resources, model, quant):
     """GPU the run was made on. Newer runs record it. Of the older ones, the 2-3-bit Qwen3.8-27B
     runs were made on a second PC (RTX 4080 16 GB + 32 GB RAM), everything else on the RTX 5090 32 GB."""
+    if model == "Reference":
+        return "cloud"
     if resources.get("gpu"):
         return resources["gpu"]
     if model.startswith("Qwen3.8-27B") and "Q6" not in quant:

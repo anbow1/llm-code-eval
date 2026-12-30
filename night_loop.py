@@ -174,7 +174,7 @@ class Account:
             for i, (name, img) in enumerate(pictures, 1):
                 img.convert("RGB").save(Path(d) / f"{i:02d}.png")
                 names.append(f"- {i:02d}.png: {name}")
-            text = "First open every one of these pictures with Read, in this order:\n" + "\n".join(names) + "\n\n" + text
+            text = "First open every one of these pictures with Read, in this order:\n" + "\n".join(names) + "\n\nIn your answer call the pictures by these titles, never by the file names.\n\n" + text
             for attempt in range(3):
                 p = subprocess.run(["claude", "-p", text, *self.command({}), "--allowedTools", "Read", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}', "--output-format", "json"],
                                    cwd=d, capture_output=True, text=True, stdin=subprocess.DEVNULL)
@@ -440,7 +440,7 @@ def save(out, state):
                  *(f"| {r['n']} | {r.get('stage', '')} {r['focus']} | {r.get('points') if r.get('points') is not None else ''} | {'**kept**' if r['kept'] else 'thrown away'} | {r['result']} |" for r in state["rounds"])]
     text += ["", *(f"- {h}" for h in state["history"])]
     if state["faults"]:
-        text += ["\n## All faults\n", "| Points now | Stage | Tried | Fault |", "|---|---|---|---|",
+        text += ["\n## All faults\n", "The points are from the last review of that stage: what the last round of a stage corrected is still in the list.\n", "| Points | Stage | Tried | Fault |", "|---|---|---|---|",
                  *(f"| {f['score'] or 'gone'} | {f['stage'] + 1} | {f['tries']} | {f['text'].replace('|', '/')} |" for f in sorted(state["faults"], key=lambda f: -f["score"]))]
     for r in state["rounds"]:
         text += [f"\n## Round {r['n']}: {r['focus']} - {'kept' if r['kept'] else 'thrown away'}\n", f"{r['result']}; {r['minutes']:.0f} min, {r['tokens']} tokens\n", r["faults"], *(f"- vote {w}" for w in r.get("why", []))]

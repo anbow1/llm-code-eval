@@ -54,5 +54,12 @@
     "materials": 6,
     "overall": 7,
     "note": "DeepSeek Harness instead of Claude Code; painted textures with rust and a well-shaped track that rises to sprocket and idler, headlight boxes low and in the right place, two tiled blocks on the front plate, brown wheels, a ramp with a door. Wrong: the paint is mustard brown with a visible checkerboard instead of olive green, mudguards like thick sausages, a black wedge behind them, two thin hoops instead of four shackles, both side layers in one plane, a launcher that is too large, no mud"
+  },
+  "20261230-085214_Reference-cloud-claude-code-loop-M3D": {
+    "likeness": 9.5,
+    "detail": 9,
+    "materials": 7.5,
+    "overall": 9,
+    "note": "reference: the DeepSeek Harness model of the 2.75 bpw run improved in 7 rounds of night_loop.py by a commercial cloud model, 6 rounds kept; the best shape of all: a low front, side armour in two stepped rows over a lower skirt, wheels with dishes and tyres, a round mantlet, a sight housing, rear boxes, an oval door with a cable, four shackles, a track that rises in a curve. Wrong: the paint is a little too yellow with cloudy blotches, the mud is only a few small patches, the launcher front is a bare grey plate, crooked triangles where the front plate meets the side, all wheels at the same distance, large white lamps"
   }
 }
