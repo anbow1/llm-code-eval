@@ -18,6 +18,7 @@ The work goes from large to small, in stages: 1. overall shape, 2. main parts, 3
   rounds in a row, or when the share of the time for this stage is used (30, 25, 15 and 30 %).
 
 OUT gets best/ (the best version and its pictures), rounds/NN/ (everything of each round), LOG.md and overview.jpg.
+--claude MODEL [--effort medium] uses the Claude account of this computer for all three jobs instead of a local server; --rounds N stops after N rounds.
 The server must speak the OpenAI and the Anthropic API and see pictures (basalt with --vision dynamic). Ctrl+C stops; nothing is lost.
 """
 import argparse
@@ -32,6 +33,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.error
@@ -134,12 +136,58 @@ class Server:
                 print(f"  no answer from the server: {e}")
                 answer = ""
             time.sleep(20 * (attempt + 1))
-        for m in sorted(re.findall(r"\{.*\}", answer, re.S), key=len, reverse=True):
-            try:
-                return json.loads(m)
-            except ValueError:
-                pass
-        return answer
+        return parsed(answer)
+
+    def command(self, env):
+        """What the builder's Claude Code needs to talk to this server."""
+        m = self.model
+        env.pop("ANTHROPIC_API_KEY", None)
+        env.update({"ANTHROPIC_BASE_URL": self.url, "ANTHROPIC_AUTH_TOKEN": "local", "ANTHROPIC_MODEL": m, "ANTHROPIC_SMALL_FAST_MODEL": m,
+                    "ANTHROPIC_DEFAULT_HAIKU_MODEL": m, "ANTHROPIC_DEFAULT_SONNET_MODEL": m, "ANTHROPIC_DEFAULT_OPUS_MODEL": m,
+                    "CLAUDE_CODE_MAX_CONTEXT_TOKENS": os.environ.get("LOOP_CONTEXT") or "131072", "CLAUDE_CODE_MAX_OUTPUT_TOKENS": os.environ.get("LOOP_OUTPUT") or "32768",
+                    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_TELEMETRY": "1"})
+        return []
+
+
+def parsed(answer):
+    """The JSON object in an answer, or the plain text."""
+    for m in sorted(re.findall(r"\{.*\}", answer, re.S), key=len, reverse=True):
+        try:
+            return json.loads(m)
+        except ValueError:
+            pass
+    return answer
+
+
+class Account:
+    """The Claude account of this computer, through Claude Code, in place of a local server."""
+    def __init__(self, model, effort):
+        self.model, self.effort, self.tokens = model, effort, 0
+
+    def command(self, env):
+        # only the settings of the folder: hooks and plugins of the user do not belong to the test
+        return ["--model", self.model, "--effort", self.effort, "--setting-sources", "project", "--disable-slash-commands"]
+
+    def ask(self, text, pictures, max_tokens):
+        with tempfile.TemporaryDirectory() as d:
+            names = []
+            for i, (name, img) in enumerate(pictures, 1):
+                img.convert("RGB").save(Path(d) / f"{i:02d}.png")
+                names.append(f"- {i:02d}.png: {name}")
+            text = "First open every one of these pictures with Read, in this order:\n" + "\n".join(names) + "\n\n" + text
+            for attempt in range(3):
+                p = subprocess.run(["claude", "-p", text, *self.command({}), "--allowedTools", "Read", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}', "--output-format", "json"],
+                                   cwd=d, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+                try:
+                    r = json.loads(p.stdout)
+                    if not r.get("is_error"):
+                        self.tokens += (r.get("usage") or {}).get("output_tokens") or 0
+                        return parsed(r.get("result") or "")
+                except ValueError:
+                    pass
+                print(f"  no answer from Claude: {(p.stdout or p.stderr)[-300:]}")
+                time.sleep(60 * (attempt + 1))
+        return ""
 
 
 def evaluate(code, wd):
@@ -297,14 +345,11 @@ def make_round(folder, code, faults, best, photos, minutes):
 def build(server, folder, minutes):
     """One Claude Code session on the local server. Returns its output tokens."""
     from dsh_run import short
-    m = server.model
-    env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "CLAUDECODE")}
-    env.update({"ANTHROPIC_BASE_URL": server.url, "ANTHROPIC_AUTH_TOKEN": "local", "ANTHROPIC_MODEL": m, "ANTHROPIC_SMALL_FAST_MODEL": m,
-                "ANTHROPIC_DEFAULT_HAIKU_MODEL": m, "ANTHROPIC_DEFAULT_SONNET_MODEL": m, "ANTHROPIC_DEFAULT_OPUS_MODEL": m,
-                "CLAUDE_CODE_MAX_CONTEXT_TOKENS": os.environ.get("LOOP_CONTEXT") or "131072", "CLAUDE_CODE_MAX_OUTPUT_TOKENS": os.environ.get("LOOP_OUTPUT") or "32768",
-                "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_TELEMETRY": "1", "DISABLE_AUTOUPDATER": "1", "BASH_DEFAULT_TIMEOUT_MS": "600000", "BASH_MAX_TIMEOUT_MS": "600000"})
+    env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE"}
+    extra = server.command(env)
+    env.update({"DISABLE_AUTOUPDATER": "1", "BASH_DEFAULT_TIMEOUT_MS": "600000", "BASH_MAX_TIMEOUT_MS": "600000"})
     err = open(folder / ".check" / "claude.err", "w") if (folder / ".check").mkdir(exist_ok=True) is None else None
-    p = subprocess.Popen(["claude", "-p", PROMPT, "--output-format", "stream-json", "--verbose", "--permission-mode", "acceptEdits",
+    p = subprocess.Popen(["claude", "-p", PROMPT, *extra, "--output-format", "stream-json", "--verbose", "--permission-mode", "acceptEdits",
                           "--allowedTools", "Read,Edit,Write,Glob,Grep,Bash", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}'],
                          cwd=folder, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=err, text=True, encoding="utf-8", errors="replace", start_new_session=True)
 
@@ -405,7 +450,7 @@ def save(out, state):
 
 def quotas(state, a):
     """How many rounds each unfinished stage may use: the time that is left, divided by their shares."""
-    rounds, stage = max(1, int((a.ends - time.time()) / 60 / (a.round_min + 10))), state["stage"]
+    rounds, stage = max(1, a.last - len(state["rounds"]) if a.rounds else int((a.ends - time.time()) / 60 / (a.round_min + 10))), state["stage"]
     left = SHARES[stage:]
     return {stage + i: max(1, round(rounds * x / sum(left))) for i, x in enumerate(left)}
 
@@ -583,6 +628,9 @@ def main():
         ap.add_argument(f"--{v}", type=Path, help=f"bradley: a photograph from the {v}")
     ap.add_argument("--extra", type=Path, nargs="+", default=[], help="bradley: more photographs")
     ap.add_argument("--fixes", type=Path, help="a list of faults for the next round, instead of the reviewer")
+    ap.add_argument("--rounds", type=int, help="stop after this many rounds, whatever the time")
+    ap.add_argument("--claude", metavar="MODEL", help="use the Claude account of this computer with this model, not a local server")
+    ap.add_argument("--effort", default="medium", help="with --claude: low, medium, high ... (default medium)")
     ap.add_argument("--url", default=os.environ.get("LOOP_URL") or "http://127.0.0.1:8080")
     ap.add_argument("--grade", metavar="LABEL")
     a = ap.parse_args()
@@ -606,11 +654,11 @@ def main():
             ap.error(f"no such file: {f}")
     if not shutil.which("claude"):
         sys.exit("The command claude is not on PATH")
-    begin, server = time.time(), Server(a.url)
+    begin, server = time.time(), Account(a.claude, a.effort) if a.claude else Server(a.url)
     a.ends = begin + a.hours * 3600
     if name == "bradley" and not (os.environ.get("BLENDER") or shutil.which("blender")):
         sys.exit("The command blender is not on PATH: set BLENDER")
-    print(f"Task {name}, model {server.model}, folder {out}, about {a.hours:g} hours")
+    print(f"Task {name}, model {server.model}, folder {out}, " + (f"{a.rounds} rounds" if a.rounds else f"about {a.hours:g} hours"))
     if (out / "state.json").exists():
         state = json.loads((out / "state.json").read_text(encoding="utf-8"))
         if not (out / "best").exists() and (out / "best.new").exists():
@@ -633,6 +681,7 @@ def main():
     for k, v in {"stage": 0, "stage_rounds": 0, "lost_in_a_row": 0, "faults": [], "measured_tries": {}, "history": []}.items():
         state.setdefault(k, v)  # a loop that began before there were stages goes on with stage 1
     state["stage_rounds"] = 0
+    a.last = len(state["rounds"]) + (a.rounds or 0)
     a.quotas = quotas(state, a)
     print("Rounds planned: " + (", ".join(f"{T['stages'][i][0]} {q}" for i, q in a.quotas.items()) or "only the whole picture") + ", then the whole picture")
     (out / "photos").mkdir(exist_ok=True)
@@ -647,7 +696,7 @@ def main():
         shutil.copy(a.fixes, out / "next_fixes.md")
     rng, bad = random.Random(), 0
     try:
-        while (time.time() - begin) / 60 + a.round_min <= a.hours * 60:
+        while len(state["rounds"]) < a.last if a.rounds else (time.time() - begin) / 60 + a.round_min <= a.hours * 60:
             t0 = time.time()
             try:
                 one_round(out, state, server, a, rng)
