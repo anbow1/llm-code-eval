@@ -106,6 +106,18 @@ def side_top():
     return low
 
 
+def front_hole():
+    """Looking from the side between the nose and the turret: the share of points where one looks deep into the vehicle, past the side."""
+    dg, seen, deep = bpy.context.evaluated_depsgraph_get(), 0, 0
+    for side in (1, -1):
+        for z in (1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7):
+            for i in range(14):
+                hit = bpy.context.scene.ray_cast(dg, Vector((2.9 - i * 0.1, 4 * side, z)), Vector((0, -side, 0)))
+                if hit[0]:
+                    seen, deep = seen + 1, deep + (hit[1].y * side < 1.0)
+    return deep / max(1, seen)
+
+
 def image_color(socket):
     """The image that feeds a socket: its median colour (0-1) and the share of it where green is not below red, or None."""
     todo, seen = [l.from_node for l in socket.links], set()
@@ -160,6 +172,7 @@ def measure():
             rec["turned"] = box(points(fam, r))
         data["objects"][o.name] = rec
     data["side_top"] = side_top()
+    data["front_hole"] = front_hole()
     for m in bpy.data.materials:
         b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m.node_tree else None
         if b:

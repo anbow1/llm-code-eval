@@ -186,7 +186,7 @@ def goal_list(m):
     pic = next((p["image"] for p in paint if p.get("image")), None)
     return [("paint, wheels and tracks use images", bool(paint) and all(p["textured"] for p in paint) and
             all(any(M[x]["textured"] for x in O[n]["materials"] if x in M) for n in ("wheel_L1", "track_L"))),
-           ("the gun ends near the front of the hull", front - 1.2 <= box("gun_barrel")[1][0] <= front + 0.3),
+           (f"the gun ends 0.5 to 1.5 m behind the front of the hull (now {front - box('gun_barrel')[1][0]:.2f})", 0.5 <= front - box("gun_barrel")[1][0] <= 1.5),
            ("headlights low, just above the mudguards", 1.3 <= (box("headlight_L")[0][2] + box("headlight_L")[1][2]) / 2 <= 1.85),
            ("no part reaches more than 5 cm past 6.55 m of length", m["box"][1][0] - m["box"][0][0] <= 6.65),
            ("the paint is a dark olive green, not sand: in the image, green is not below red in at least 40% of the pixels and the median "
@@ -208,7 +208,10 @@ def goal_list(m):
            ("rear_box_L and rear_box_R beside the ramp, standing out at least 0.2 m",
             here("rear_box_L", "rear_box_R") and all(size(n)[0] >= 0.2 for n in ("rear_box_L", "rear_box_R"))),
            ("at least 1000 small pieces", sum(o["pieces"] for n, o in O.items() if not n.startswith("track")) >= 1000),
-           ("at least 80,000 triangles", sum(o["tris"] for o in O.values()) >= 80000)]
+           ("at least 80,000 triangles", sum(o["tris"] for o in O.values()) >= 80000),
+           (f"no open hole in the side between the nose and the turret: seen from the side, at most 5% of it lies deep inside (now {m['front_hole'] * 100:.0f}%)", m["front_hole"] <= 0.05),
+           (f"the launcher is 1.0 to 1.5 m long and 0.40 to 0.62 m high, and not higher than the sights and hatches of the turret (now {size('launcher')[0]:.2f} x {size('launcher')[2]:.2f} m)",
+            1.0 <= size("launcher")[0] <= 1.5 and 0.40 <= size("launcher")[2] <= 0.62 and box("launcher")[1][2] <= O["turret"]["own_box"][1][2] + 0.05)]
 
 
 def goals(kit, m, passed):

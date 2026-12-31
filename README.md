@@ -562,10 +562,11 @@ python make_game_kit.py --grade G:\runs\bwp-1214 --label <Model>-<quant>-<harnes
 
 The time comes from the clock of `check.py`; work after minute 60 is not graded. The token counts are optional.
 
-`night_loop.py` goes on from a finished scene for hours, with the local model alone. In every round a new conversation that sees only the
-pictures scores the faults from 1 to 10, a new Claude Code session corrects the 3 largest, the program runs the checks and takes the pictures, and a judge
-compares old and new in both orders without knowing which is which. A version is kept only if no check is lost and it wins more than half
-of the 8 votes. The work goes from large to small: overall shape, main parts, small parts, then paint and light, and at the end the whole
+`night_loop.py` goes on from a finished scene for hours, with the local model alone. In every round three new conversations that see only the
+pictures score the faults from 1 to 10 (a new fault counts when two of them name it), a new Claude Code session corrects the 3 largest, the
+program runs the checks and takes the pictures, and a judge compares old and new for four moments in both orders without knowing which is
+which. A moment counts only when both orders give the same answer. A version is kept only if no check is lost and it wins at least two moments
+and more than the old one. The work goes from large to small: overall shape, main parts, small parts, then paint and light, and at the end the whole
 picture; the first three stages are reviewed and judged in black and white. `LOG.md` shows the points of all faults after every round:
 
 ```
@@ -615,7 +616,8 @@ least 8 rounds of finding and fixing the 5 biggest differences, and goals for pa
 that side (label `-hq2`); `--extra` adds photos to look at only. The model gets all photos but the main one in black and white, so that another vehicle's paint does not change the colour. `--start-from FOLDER` goes on from an earlier model instead of from nothing (label `-hq2-cont`); with `--fixes FILE` (a list of faults, for example [this one](prompts/game/FIXES.bradley-hq2.md)) and `--paint-from FOLDER` (an earlier model with better paint) it takes 75 minutes (label `-hq2-cont2`). `check.py` says `READY` only then. The 27 checks are the same; end the label with `-hq`.
 
 `night_loop.py --task bradley` runs the same rounds as for the swimming BWP: the reviewer and the judge also see the photographs, the open goals
-that were measured go into the builder's list, and a version that meets fewer of them is thrown away:
+that were measured go into the builder's list, a version that meets fewer of them is thrown away, and one that meets more needs only as many
+moments as the old one:
 
 ```
 python night_loop.py ~/runs/bradley-loop --task bradley --start answers_model3d/<run>/m1_bradley.py --photo ~/ref/bradley.webp --side ... --front ... --rear ...

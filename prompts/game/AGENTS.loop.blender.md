@@ -15,5 +15,9 @@ is which. Your version is kept only if it looks more like the photograph and eve
    Everything that `FIXES.md` does not name stays as it is.
 5. The last 8 minutes: `python check.py`. Every check and every goal that was met before must be met. Then stop. No new features at the end.
 
+`reference.png` decides what belongs to the vehicle. The other photos show other vehicles of the same type: use them for sizes, and for the sides that
+`reference.png` does not show. Never add a part that `reference.png` would show and does not, such as a large louvred grille or a brown panel in the
+side armour, and never remove one that it shows, such as the rows of armour tiles on the front plate.
+
 If the paint has no images yet and `FIXES.md` is about the surface, making them is the whole round.
 
