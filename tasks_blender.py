@@ -9,11 +9,14 @@ The script runs in Blender (set BLENDER to its path if `blender` is not found); 
 vehicle.glb and renders four fixed views in one light, on the CPU. Likeness and realism are rated by eye from those.
 The reference photo is not in the repository (its licence is unknown).
 """
+import contextlib
 import json
 import math
 import os
 import shutil
 import subprocess
+import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -31,13 +34,84 @@ KEYS = ["script_runs", "same_every_time", "parts_named", "length", "width", "hei
         "materials"]
 
 
+MAX_GB = float(os.environ.get("BLENDER_MAX_GB") or 16)  # of RAM; a good script needs 1 to 4
+
+
+def _last_resort():
+    """In the new process, Linux: ends together with this program, and is the first that the kernel ends when RAM runs out."""
+    try:
+        import ctypes
+        ctypes.CDLL(None).prctl(1, 9)
+        Path("/proc/self/oom_score_adj").write_text("1000")
+    except (OSError, AttributeError):
+        pass
+
+
+def ram_gb(group):
+    """RAM in use by all processes of a process group (Linux)."""
+    total = 0
+    for f in Path("/proc").glob("[0-9]*/stat"):
+        try:
+            if int(f.read_text().rsplit(")", 1)[1].split()[2]) == group:
+                total += int((f.parent / "statm").read_text().split()[1])
+        except (OSError, ValueError, IndexError):
+            continue
+    return total * os.sysconf("SC_PAGE_SIZE") / 2 ** 30
+
+
+@contextlib.contextmanager
+def one_at_a_time():
+    """Two Blenders at once take twice the RAM and are not faster: the second one waits."""
+    try:
+        import fcntl
+    except ImportError:
+        yield
+        return
+    with open(Path(tempfile.gettempdir()) / f"llm-code-eval-blender-{os.getuid()}.lock", "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
 def blender(script, *args, cwd=None, timeout=240):
     exe = os.environ.get("BLENDER") or shutil.which("blender")
     if not exe:
         raise RuntimeError("Blender not found: put `blender` on PATH or set BLENDER to its full path")
-    p = subprocess.run([exe, "--background", "--factory-startup", "--python-exit-code", "1", "--python", str(script), "--",
-                        *map(str, args)], cwd=cwd, capture_output=True, text=True, timeout=timeout, errors="replace")
-    return p.returncode, (p.stdout + "\n" + p.stderr)
+    return limited([exe, "--background", "--factory-startup", "--python-exit-code", "1", "--python", str(script), "--", *map(str, args)], cwd, timeout)
+
+
+def limited(cmd, cwd=None, timeout=240):
+    """Run Blender with a limit for time and RAM; returns the exit code and what it printed."""
+    linux = sys.platform.startswith("linux")
+    with one_at_a_time(), tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace") as log:
+        p = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, start_new_session=linux, preexec_fn=_last_resort if linux else None)
+
+        def stop():
+            if linux:
+                try:
+                    os.killpg(p.pid, 9)
+                except ProcessLookupError:
+                    pass
+            else:
+                p.kill()
+            p.wait()
+        end, too_big = time.time() + timeout, 0.0
+        try:
+            while p.poll() is None:
+                if time.time() > end:
+                    raise subprocess.TimeoutExpired(cmd, timeout)
+                if linux and (gb := ram_gb(p.pid)) > MAX_GB:
+                    too_big = gb
+                    break
+                time.sleep(0.25)
+        finally:
+            if p.returncode is None:
+                stop()
+        log.seek(0)
+        text = log.read()
+    if too_big:
+        return 1, (f"stopped: Blender used {too_big:.0f} GB of RAM, the limit is {MAX_GB:.0f} GB. Usual reasons: a subdivision, bevel or array on a mesh that is already "
+                   "dense, copies made in a loop that never ends, or images larger than 2048 pixels")
+    return p.returncode, text
 
 
 def error_lines(log):
@@ -277,3 +351,13 @@ Quality
 - At least five different materials: paint, rubber, bare metal, glass, orange lens.""",
     },
 ]
+
+
+if __name__ == "__main__":  # python tasks_blender.py --run <blender arguments>: what `blender` means in the folders of night_loop.py
+    if sys.argv[1:2] == ["--run"]:
+        try:
+            code, text = limited([os.environ["BLENDER"], *sys.argv[2:]], timeout=600)
+        except subprocess.TimeoutExpired:
+            code, text = 1, "stopped after 600 s"
+        print(text)
+        sys.exit(code)

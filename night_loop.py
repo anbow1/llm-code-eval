@@ -31,6 +31,7 @@ import json
 import os
 import random
 import re
+import shlex
 import shutil
 import signal
 import subprocess
@@ -127,6 +128,12 @@ class Server:
         except (OSError, ValueError, LookupError) as e:
             sys.exit(f"No model at {url}: start the server first ({e})")
 
+    def alive(self):
+        try:
+            return bool(json.load(urllib.request.urlopen(self.url + "/v1/models", timeout=20))["data"])
+        except (OSError, ValueError, LookupError):
+            return False
+
     def ask(self, text, pictures, max_tokens):
         """A new conversation with pictures; returns the JSON object in the answer, or the plain text."""
         content = [{"type": "text", "text": text}]
@@ -148,6 +155,7 @@ class Server:
             except (OSError, ValueError, LookupError) as e:
                 print(f"  no answer from the server: {e}")
                 answer = ""
+                wait_for(self)
             time.sleep(20 * (attempt + 1))
         return parsed(answer)
 
@@ -180,6 +188,9 @@ class Account:
     def command(self, env):
         # only the settings of the folder: hooks and plugins of the user do not belong to the test
         return ["--model", self.model, "--effort", self.effort, "--setting-sources", "project", "--disable-slash-commands"]
+
+    def alive(self):
+        return True
 
     def ask(self, text, pictures, max_tokens):
         with tempfile.TemporaryDirectory() as d:
@@ -358,11 +369,41 @@ def make_round(folder, code, faults, best, photos, minutes):
         img.save(folder / f"photo_{i}.png")
 
 
+def leftovers(folder):
+    """End what the builder's session left running in its folder: a Blender that nobody waits for can fill the RAM (Linux)."""
+    for f in Path("/proc").glob("[0-9]*/cwd"):
+        try:
+            if int(f.parent.name) != os.getpid() and Path(os.readlink(f)).is_relative_to(folder):
+                os.kill(int(f.parent.name), signal.SIGKILL)
+        except (OSError, ValueError):
+            continue
+
+
+def wait_for(server):
+    """Until the server answers; after a crash of the server the loop goes on by itself when it is back."""
+    told = False
+    while not server.alive():
+        if not told:
+            print(f"\n!!! {time.strftime('%H:%M')} The model server does not answer. Start it again; the loop waits and goes on by itself.", flush=True)
+            told = True
+        time.sleep(15)
+    if told:
+        print(f"{time.strftime('%H:%M')} The server is back.", flush=True)
+    return told
+
+
 def build(server, folder, minutes):
     """One Claude Code session on the local server. Returns its output tokens."""
     from dsh_run import short
     env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE"}
     extra = server.command(env)
+    real = os.environ.get("BLENDER") or shutil.which("blender")
+    if T["suite"] == "model3d" and os.name == "posix" and real:  # a `blender` that the builder starts itself gets the same limits as in check.py
+        bins = folder / ".check" / "bin"
+        bins.mkdir(parents=True, exist_ok=True)
+        (bins / "blender").write_text(f'#!/bin/sh\nexec {shlex.quote(sys.executable)} {shlex.quote(str(HERE / "tasks_blender.py"))} --run "$@"\n', encoding="utf-8")
+        (bins / "blender").chmod(0o755)
+        env.update({"BLENDER": os.path.abspath(real), "PATH": f"{bins}{os.pathsep}{env.get('PATH', '')}"})
     env.update({"DISABLE_AUTOUPDATER": "1", "BASH_DEFAULT_TIMEOUT_MS": "600000", "BASH_MAX_TIMEOUT_MS": "600000"})
     err = open(folder / ".check" / "claude.err", "w") if (folder / ".check").mkdir(exist_ok=True) is None else None
     p = subprocess.Popen(["claude", "-p", PROMPT, *extra, "--output-format", "stream-json", "--verbose", "--permission-mode", "acceptEdits",
@@ -409,6 +450,7 @@ def build(server, folder, minutes):
         raise
     finally:
         timer.cancel()
+        leftovers(folder)
     if "all" not in tokens:  # stopped by the time limit: the stream lacks the totals, Claude Code's own transcript has them
         for f in (Path.home() / ".claude" / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(folder))).glob("**/*.jsonl"):
             for line in open(f, encoding="utf-8", errors="replace"):
@@ -608,6 +650,8 @@ def one_round(out, state, server, a, rng):
     given.unlink(missing_ok=True)
     met, still_open = goals_of(best)
     tokens = build(server, folder, a.round_min)
+    if wait_for(server):
+        raise RuntimeError("the server stopped while the builder was working: the round is done again")
     kept, result, why = False, "the builder changed nothing", []
     for new in candidates(folder, code):
         wd = folder / "result"
@@ -754,6 +798,7 @@ def main():
     rng, bad = random.Random(), 0
     try:
         while len(state["rounds"]) < a.last if a.rounds else (time.time() - begin) / 60 + a.round_min <= a.hours * 60:
+            wait_for(server)
             t0 = time.time()
             try:
                 one_round(out, state, server, a, rng)
