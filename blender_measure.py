@@ -118,6 +118,48 @@ def front_hole():
     return deep / max(1, seen)
 
 
+def outlines():
+    """The model without its antennas, seen from the side without perspective: rows of cells of 5 cm from the top (z 3.2) down, x from 3.5 back to
+    -3.5; g gun, l launcher, t turret, h the rest. And the heights of the hull and of the turret roof along the middle, by rays from above."""
+    from mathutils.bvhtree import BVHTree
+    dg = bpy.context.evaluated_depsgraph_get()
+    groups = {"g": [], "l": [], "t": [], "h": []}
+    for o in bpy.context.scene.objects:
+        if o.type != "MESH" or not o.data.polygons or "antenna" in o.name.lower():
+            continue
+        up, p = [o.name], o.parent
+        while p:
+            up.append(p.name)
+            p = p.parent
+        groups["g" if "gun_barrel" in up else "l" if "launcher" in up else "t" if "turret" in up else "h"].append(o)
+    trees = {}
+    for k, objs in groups.items():
+        vs, fs = [], []
+        for o in objs:
+            n, m = len(vs), o.matrix_world
+            vs += [m @ v.co for v in o.data.vertices]
+            fs += [[n + i for i in p.vertices] for p in o.data.polygons]
+        if fs:
+            trees[k] = BVHTree.FromPolygons(vs, fs)
+    # a thin rod (an antenna inside another object) is not part of the turret: a cell of the turret above 3.05 m does not count
+    cell = lambda x, z: next((k for k in "gthl" if k in trees and not (k == "t" and z > 3.05) and trees[k].ray_cast(Vector((x, -5, z)), Vector((0, 1, 0)))[0]), ".")
+    side = ["".join(cell(3.475 - 0.05 * i, 3.175 - 0.05 * j) for i in range(140)) for j in range(64)]
+
+    def top(k, x, ys):
+        hits = [trees[k].ray_cast(Vector((x, y, 5)), Vector((0, 0, -1)))[0] for y in ys] if k in trees else []
+        zs = sorted(h.z for h in hits if h)
+        return zs[len(zs) // 2] if zs else None
+    xs = [3.1 - 0.1 * i for i in range(62)]
+    flank = {}
+    for z in (1.35, 1.75):  # how far out the side stands, the median of both sides
+        row = []
+        for x in xs:
+            hits = [trees["h"].ray_cast(Vector((x, 5 * s, z)), Vector((0, -s, 0)))[0] for s in (1, -1)] if "h" in trees else []
+            row.append(min((abs(h.y) for h in hits if h), default=None))
+        flank[str(z)] = row
+    return {"side": side, "x": xs, "hull_top": [top("h", x, (-0.8, -0.6, -0.4, -0.2, 0.0)) for x in xs], "turret_top": [top("t", x, (-0.8, -0.6, -0.45, -0.3, -0.15)) for x in xs], "flank": flank}
+
+
 def image_color(socket):
     """The image that feeds a socket: its median colour (0-1) and the share of it where green is not below red, or None."""
     todo, seen = [l.from_node for l in socket.links], set()
@@ -173,6 +215,7 @@ def measure():
         data["objects"][o.name] = rec
     data["side_top"] = side_top()
     data["front_hole"] = front_hole()
+    data["outline"] = outlines()
     for m in bpy.data.materials:
         b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m.node_tree else None
         if b:

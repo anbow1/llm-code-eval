@@ -216,6 +216,15 @@ def goal_list(m):
 
 def goals(kit, m, passed):
     """Printed for the agent, not part of the score."""
+    if info(kit).get("dims"):  # night_loop.py: the shape against the numbers of the drawing
+        import bradley_shape as B
+        off = sorted((d for d in B.deviations(m) if d["off"] > d["tol"]), key=lambda d: d["tol"] - d["off"])
+        print(f"SHAPE against DIMENSIONS.md: {B.error(m):.2f} m off in total, {len(off)} measures out of tolerance, the largest first")
+        for d in off:
+            print(f"  off by {d['off']:.2f}: {d['text']}")
+        (kit / "shots").mkdir(exist_ok=True)
+        B.picture(m, kit / "shots" / "outline.png")
+        print("wrote shots/outline.png: your model from the side in grey, the drawing as coloured lines")
     out = goal_list(m)
     for text, ok in out:
         print(f"{'goal met ' if ok else 'GOAL OPEN'} {text}")

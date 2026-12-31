@@ -243,6 +243,9 @@ def evaluate_here(code, wd):
         res, notes = TB.run_blender_task(TB.BLENDER_TASKS[0], code, wd, shots=True, say=data.__setitem__)
         try:
             (wd / "goals.json").write_text(json.dumps(K.goal_list(data["_data"])), encoding="utf-8")
+            import bradley_shape as B
+            (wd / "shape.json").write_text(json.dumps({"error": B.error(data["_data"]), "off": B.deviations(data["_data"])}), encoding="utf-8")
+            B.picture(data["_data"], wd / "outline.png")
         except (KeyError, IndexError, TypeError):
             pass
         for d in ("build1", "build2"):
@@ -281,6 +284,15 @@ def goals_of(wd):
     f = wd / "goals.json"
     g = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
     return sum(bool(ok) for _t, ok in g), [t for t, ok in g if not ok]
+
+
+def shape_of(wd):
+    """(all deviations from the drawing together in metres, the list), or (None, []) without the numbers of a drawing."""
+    f = wd / "shape.json"
+    if not T.get("dims") or not f.exists():
+        return None, []
+    d = json.loads(f.read_text(encoding="utf-8"))
+    return d["error"], [x for x in d["off"] if x["off"] > x["tol"]]
 
 
 def review_pictures(wd, photos):
@@ -354,13 +366,26 @@ def make_round(folder, code, faults, best, photos, minutes):
     for n in ("AGENTS.md", "CLAUDE.md"):
         (folder / n).write_text(rules, encoding="utf-8")
     info = json.loads((folder / "kit.json").read_text(encoding="utf-8"))
-    (folder / "kit.json").write_text(json.dumps({**info, "limit": minutes, "loop": True}, indent=1), encoding="utf-8")
+    (folder / "kit.json").write_text(json.dumps({**info, "limit": minutes, "loop": True, "dims": bool(T.get("dims"))}, indent=1), encoding="utf-8")
     (folder / T["file"]).write_text(code, encoding="utf-8")
     (folder / "FIXES.md").write_text(faults, encoding="utf-8")
     (folder / "before").mkdir()
     for s in T["shots"]:
         shutil.copy(best / s, folder / "before" / s)
     if bradley:
+        if T.get("dims"):
+            import bradley_shape as B
+            (folder / "DIMENSIONS.md").write_text(B.table(), encoding="utf-8")
+            if (best / "outline.png").exists():
+                shutil.copy(best / "outline.png", folder / "before" / "outline.png")
+            if (best.parent / "drawing.png").exists():
+                shutil.copy(best.parent / "drawing.png", folder / "reference_drawing.png")
+            more = ("\n## Shape and sizes: `DIMENSIONS.md` decides\n\n`DIMENSIONS.md` holds the corners of all outlines in metres, read from a drawing of this vehicle. For shapes, sizes and places it comes "
+                    "before every photo. Take the numbers over into the script as constants or as lists of corners and build the shape from them. When a part is far off, write its function again from these corners instead "
+                    f"of moving old corners. `{K.python_cmd()} check.py` prints what is still off in metres, the largest first, and draws `shots/outline.png`: look at it after every change of a shape. Parts that are "
+                    "fixed to a moved part (bolts, handles, lights, skirts) move with it.\n")
+            for n in ("AGENTS.md", "CLAUDE.md"):
+                (folder / n).write_text(rules + more, encoding="utf-8")
         return
     from PIL import Image
     for i, p in enumerate(photos, 1):
@@ -523,7 +548,12 @@ def measured_faults(best, stage):
     f = best / "goals.json"
     g = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
     last = len(T["stages"]) - 1
-    return [{"id": f"m{i}", "text": f"**measured, not met yet**: {t}", "score": LARGEST.get(i, MEASURED), "stage": GOAL_STAGE[i]} for i, (t, ok) in enumerate(g) if not ok and stage in (GOAL_STAGE[i], last)]
+    error, off = shape_of(best)
+    # with the drawing, the goals about the gun, the skirt and the launcher would say the same thing twice
+    twice = () if error is None else (1, 7, 16)
+    shape = [{"id": f"s-{d['name']}", "text": f"**measured against the drawing**: {d['text']}", "score": min(10, round(4 + 10 * (d["off"] - d["tol"]))), "stage": d["stage"]}
+             for d in off if stage in (d["stage"], last)]
+    return shape + [{"id": f"m{i}", "text": f"**measured, not met yet**: {t}", "score": LARGEST.get(i, MEASURED), "stage": GOAL_STAGE[i]} for i, (t, ok) in enumerate(g) if not ok and i not in twice and stage in (GOAL_STAGE[i], last)]
 
 
 def review(state, server, best, photos, stage):
@@ -634,7 +664,7 @@ def one_round(out, state, server, a, rng):
                 next_stage(state, a, "two rounds in a row brought nothing")
                 continue
             print(f"\n=== Round {n}, stage {stage + 1} of {last + 1}: {T['stages'][stage][0]} ({state['minutes'] / 60:.1f} h so far) ===", flush=True)
-            read = review(state, server, best, photos, stage)
+            read = stage == 0 and shape_of(best)[0] is not None or review(state, server, best, photos, stage)  # numbers are better than eyes for the outline
             todo = open_faults(state, best, stage)
             if read and stage < last and (not todo or max(f["score"] for f in todo) < GOOD_ENOUGH):
                 next_stage(state, a, f"no fault of {GOOD_ENOUGH} or more is left")
@@ -642,7 +672,7 @@ def one_round(out, state, server, a, rng):
             break
         focus, detail, leave = T["stages"][stage]
         total = sum(f["score"] for f in todo)
-        chosen = todo[:3]
+        chosen = todo[:4 if shape_of(best)[0] is not None and stage < 2 else 3]
         print(f"Open faults: {len(todo)}, together {total} points\n" + "\n".join(f"  {f['score']:2}  {f['text'][:150]}" + (f"  (tried {f['tries']}x)" if f["tries"] else "") for f in todo[:10]))
         faults = f"# Round {n}: {focus}\n\nThis round is about {focus}: {detail}." + (f" Do not touch {leave}: other rounds do that." if stage < last else "") + "\n\n"
         if chosen:
@@ -669,14 +699,18 @@ def one_round(out, state, server, a, rng):
             print("  " + result, *notes[:3])
             continue
         now, now_open = goals_of(wd)
-        if now < met:
+        (before, _o), (after, _o) = shape_of(best), shape_of(wd)
+        by_numbers = stage < 2 and before is not None and after is not None and after <= 0.9 * before and now >= met - 1
+        if now < met and not by_numbers:
             result = f"only {now} goals met, {met} before; now open: {'; '.join(t for t in now_open if t not in still_open)[:300]}"
             print("  " + result)
             continue
         print("  checks passed, comparing the pictures ...", flush=True)
         wins, losses, why = judge(server, best, wd, photos, stage if chosen else last, rng)
         kept = wins >= 2 and wins > losses or now > met and wins >= losses
-        result = f"new better in {wins}, old in {losses} of {len(T['shots'])} pictures" + (f", goals met: {now} ({met} before)" if now else "")
+        if stage < 2 and before is not None and after is not None:  # the numbers decide about the shape, the judge can only stop what looks broken
+            kept = by_numbers and losses - wins < 3 or kept and after <= before + 0.05
+        result = f"new better in {wins}, old in {losses} of {len(T['shots'])} pictures" + (f", goals met: {now} ({met} before)" if now else "") + (f", off the drawing: {after:.2f} m ({before:.2f} before)" if before is not None and after is not None else "")
         if kept:
             state["checks"] = {k: bool(v) for k, v in res.items()}
             tmp = out / "best.new"
@@ -728,6 +762,8 @@ def main():
     for v in VIEWS:
         ap.add_argument(f"--{v}", type=Path, help=f"bradley: a photograph from the {v}")
     ap.add_argument("--extra", type=Path, nargs="+", default=[], help="bradley: more photographs")
+    ap.add_argument("--no-dimensions", action="store_true", help="bradley: without the numbers read from a drawing (bradley_dimensions.json)")
+    ap.add_argument("--drawing", type=Path, help="bradley: the drawing itself, for the builder to look at; optional")
     ap.add_argument("--fixes", type=Path, help="a list of faults for the next round, instead of the reviewer")
     ap.add_argument("--rounds", type=int, help="stop after this many rounds, whatever the time")
     ap.add_argument("--claude", metavar="MODEL", help="use the Claude account of this computer with this model, not a local server")
@@ -741,6 +777,7 @@ def main():
     if old and a.task and a.task != name:
         ap.error(f"{out} holds a loop for {name}")
     T = TASKS[name]
+    T["dims"] = name == "bradley" and (old.get("dims", False) if old else not a.no_dimensions)
     a.round_min = a.round_min or T["minutes"]
     given = {"reference": a.photo, **{f"reference_{v}": getattr(a, v) for v in VIEWS}, **{f"reference_extra{i}": f for i, f in enumerate(a.extra, 1)}}
     given = {k: f for k, f in given.items() if f}
@@ -750,7 +787,7 @@ def main():
         ap.error("bradley needs --photo")
     if a.grade:
         sys.exit(grade(out, a.grade))
-    for f in [*a.photos, *given.values(), *([a.start] if a.start else []), *([a.fixes] if a.fixes else [])]:
+    for f in [*a.photos, *given.values(), *([a.drawing] if a.drawing else []), *([a.start] if a.start else []), *([a.fixes] if a.fixes else [])]:
         if not f.is_file():
             ap.error(f"no such file: {f}")
     if not shutil.which("claude"):
@@ -776,7 +813,7 @@ def main():
             sys.exit(f"The first version makes no pictures: {notes}")
         shutil.copytree(out / "rounds" / "00" / "result", out / "best", dirs_exist_ok=True)
         (out / "best" / T["file"]).write_text(code, encoding="utf-8")
-        state = {"task": name, "model": server.model, "checks": {k: bool(v) for k, v in res.items()}, "rounds": [], "minutes": 0, "tokens": 0, "stage": 0, "stage_rounds": 0, "lost_in_a_row": 0, "faults": [], "measured_tries": {}, "history": []}
+        state = {"task": name, "dims": T["dims"], "model": server.model, "checks": {k: bool(v) for k, v in res.items()}, "rounds": [], "minutes": 0, "tokens": 0, "stage": 0, "stage_rounds": 0, "lost_in_a_row": 0, "faults": [], "measured_tries": {}, "history": []}
         print(f"{sum(state['checks'].values())}/{len(state['checks'])} checks passed")
         save(out, state)
     for k, v in {"stage": 0, "stage_rounds": 0, "lost_in_a_row": 0, "faults": [], "measured_tries": {}, "history": []}.items():
@@ -794,6 +831,11 @@ def main():
     (out / "photos").mkdir(exist_ok=True)
     for i, p in enumerate(a.photos, 1):
         shutil.copy(p, out / "photos" / f"{i:02d}{p.suffix}")
+    if a.drawing:
+        from PIL import Image
+        img = Image.open(a.drawing).convert("RGB")
+        img.thumbnail((2000, 2000))
+        img.save(out / "drawing.png")
     for k, p in given.items():  # only the main photograph keeps its colour: another vehicle can have another paint
         from PIL import Image
         img = Image.open(p).convert("RGB" if k == "reference" else "L")
