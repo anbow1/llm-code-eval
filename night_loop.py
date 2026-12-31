@@ -9,7 +9,7 @@
 The work goes from large to small, in stages: 1. overall shape, 2. main parts, 3. small parts, 4. paint and light, 5. the whole picture. Every round:
   1. three reviewers (new conversations that see only the pictures, black and white before stage 4) give every known fault of this stage a new
      score from 0 (gone) to 10 (seen at first glance) and add new ones. The middle score counts, and a new fault only if two of them name it.
-     Measured faults (the goals of check.py) have a fixed score of 7.
+     Measured faults (the goals of check.py) have a fixed score: 7, the open hole in the side 10.
   2. a builder (a new Claude Code session on the same server) gets only the 3 largest faults, in a folder of its own, at most --round-min minutes
   3. this program runs the checks and takes the pictures itself; a version that fails a check it passed before is thrown away
   4. a judge (new conversations) sees old and new for four moments, in both orders, without knowing which is which, and looks only at what the
@@ -56,6 +56,7 @@ STAGES = [
 GREY_UNTIL = 3  # before this stage the reviewer and the judge see black and white pictures: colour must not decide about shapes
 SHARES = (0.30, 0.25, 0.15, 0.30)
 REVIEWERS = 3
+LARGEST = {15: 10}  # goals that weigh more than the others: the open hole in the side
 GOOD_ENOUGH, MEASURED = 4, 7  # a stage ends when every fault scores less; the score of an open goal
 GOAL_STAGE = (3, 0, 1, 0, 3, 3, 0, 0, 1, 1, 2, 1, 1, 2, 2, 0, 0)  # the stage of each goal of make_game_kit.goal_list, in its order
 REVIEW = """You review pictures of a 3D scene that should look like photographs of a real BMP-1 (BWP-1) tracked vehicle that drives into a river, swims
@@ -474,7 +475,7 @@ def measured_faults(best, stage):
     f = best / "goals.json"
     g = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
     last = len(T["stages"]) - 1
-    return [{"id": f"m{i}", "text": f"**measured, not met yet**: {t}", "score": MEASURED, "stage": GOAL_STAGE[i]} for i, (t, ok) in enumerate(g) if not ok and stage in (GOAL_STAGE[i], last)]
+    return [{"id": f"m{i}", "text": f"**measured, not met yet**: {t}", "score": LARGEST.get(i, MEASURED), "stage": GOAL_STAGE[i]} for i, (t, ok) in enumerate(g) if not ok and stage in (GOAL_STAGE[i], last)]
 
 
 def review(state, server, best, photos, stage):
@@ -520,7 +521,7 @@ def review(state, server, best, photos, stage):
             if now < f["score"]:
                 f["tries"] = 0  # it gets better: go on with it
             f["score"] = now
-    added = agreed(server, known, items) if readable > 1 else [(s, t) for _w, s, t in items]
+    added = agreed(server, known + measured_faults(best, stage), items) if readable > 1 else [(s, t) for _w, s, t in items]
     print(f"  {readable} reviewers named {len(items)} new faults; {len(added)} count because two of them agree" if readable > 1 else f"  one reviewer, {len(added)} new faults")
     for s, t in added:
         state["faults"].append({"id": len(state["faults"]) + 1, "stage": stage, "tries": 0, "score": s, "text": t})
