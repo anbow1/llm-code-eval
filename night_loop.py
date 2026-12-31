@@ -434,6 +434,8 @@ def build(server, folder, minutes):
                 msg = e.get("message") if isinstance(e.get("message"), dict) else {}
                 if e.get("type") == "result" and (e.get("usage") or {}).get("output_tokens"):
                     tokens = {"all": e["usage"]["output_tokens"]}
+                if e.get("type") == "result":  # do not wait for the end of the stream: a process left in the background can keep it open
+                    break
                 if e.get("type") != "assistant":
                     continue
                 tokens[msg.get("id")] = max(tokens.get(msg.get("id"), 0), (msg.get("usage") or {}).get("output_tokens") or 0)
@@ -444,7 +446,11 @@ def build(server, folder, minutes):
                         print(f"{at} {b.get('name')}: {short(i.get('command') or i.get('file_path') or i.get('pattern') or '', 120)}", flush=True)
                     elif b.get("type") == "text":
                         print(f"{at} {short(b.get('text'), 200)}", flush=True)
-        p.wait()
+        try:
+            p.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            stop(signal.SIGKILL)
+            p.wait()
     except KeyboardInterrupt:
         stop()
         raise
