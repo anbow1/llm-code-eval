@@ -104,7 +104,7 @@ Metres. X forward (0 = middle of the vehicle), Y left, Z up from the ground. The
 | Place | Value |
 |---|---|
 | axles of the road wheels, x | {", ".join(f"{x:g}" for x in D["wheels_x"])}; the gap between wheel 3 and 4 is larger |
-| sprocket (front) and idler (rear), axle (x, z) | ({D["sprocket"][0]:g}, {D["sprocket"][1]:g}) and ({D["idler"][0]:g}, {D["idler"][1]:g}) |
+| sprocket (toothed, drives the track, at the front) and idler (open wheel with spokes, at the rear), axle (x, z) | ({D["sprocket"][0]:g}, {D["sprocket"][1]:g}) and ({D["idler"][0]:g}, {D["idler"][1]:g}) |
 | turret, from right to left, y | -1.33 to 0.72 at its base, its right side leans in towards the roof |
 | launcher, y | 0.82 to 1.20 |
 | gun, y | -0.2 |

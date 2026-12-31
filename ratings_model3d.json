@@ -82,5 +82,12 @@
     "materials": 7,
     "overall": 6.5,
     "note": "7 rounds of night_loop.py from the 2.75 bpw DeepSeek Harness model, 5 kept, a little worse than the start; the best paint of the three local loops: dull olive with a ragged band of dried mud, a lower hull. Wrong: the turret grew into a tall box with an even larger launcher, the triangular hole behind the front plate is still there, wheels like plain mud-coloured discs, a floating rail on the roof, a grille from another photo"
+  },
+  "20261231-193421_Hy4.1-Flash-STQ-4.00bpw-24k-basalt-claude-code-loop2-M3D": {
+    "likeness": 7.5,
+    "detail": 7.5,
+    "materials": 7.5,
+    "overall": 7.5,
+    "note": "7 rounds of night_loop.py with three reviewers and a stricter judge, 6 kept, all 17 goals met; no hole behind the front plate any more, tiles in relief, four shackles, rear boxes, an oval door with a cable ring, a calm olive paint with some mud. Wrong: the shape is still far off the drawing (4.7 m in total): the front plate is 0.5 m too low at the nose, the side armour stands at full height up to the front instead of in two steps, the lower skirt is short and slanted, sprocket and idler changed places, a plain box turret with a small odd launcher"
   }
 }

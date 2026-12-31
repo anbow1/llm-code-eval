@@ -92,7 +92,8 @@ the front left, the side, the rear right and close to the turret, then enlarged 
 
 The front left photograph decides what belongs to the vehicle. The others show other vehicles of the same type: use them for sizes, and for the sides that the
 first one does not show. Never ask for a part that the front left photograph would show and does not, such as a large louvred grille or a brown panel in
-the side armour, and never ask to remove one that it shows, such as the rows of armour tiles on the front plate.
+the side armour, and never ask to remove one that it shows, such as the rows of armour tiles on the front plate. The toothed sprocket is at the front, the
+open wheel with spokes at the rear is the idler: that is right.
 
 Compare the model with the photographs. Look only at {focus}: {detail}. Leave out: {leave}.
 

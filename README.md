@@ -600,6 +600,7 @@ First runs (28 Dec 2026, Claude Code on basalt, RTX 5090 + RTX 4080; table: [RES
 | the model above continued with a list of faults and the paint of the first `-hq` run (`-hq2-cont2`) | **27 / 27** | **9** | +26 min | +55k |
 | **Reference**: a commercial cloud model, 7 rounds of `night_loop.py` from the DeepSeek Harness model below (`-loop`) | **27 / 27** | **9** | 50 min | 167k |
 | Hy4.1-Flash STQ 4.00 bpw, the same loop from the same start | **27 / 27** | 7.5 | 137 min | 560k |
+| the same with three reviewers and a stricter judge (`-loop2`) | **27 / 27** | 7.5 | 212 min | 896k |
 | DeepSeek-V4.1-Flash 1214 STQ 2.75 bpw, the same loop | **27 / 27** | 7 | 231 min | 506k |
 | DeepSeek-V4.1-Flash 1214 STQ 2.25 bpw, the same loop | **27 / 27** | 6.5 | 164 min | 514k |
 | Hy4.1-Flash STQ 4.00 bpw, thinking limit 24k | **27 / 27** | 7.5 | **16 min** | 57k |
