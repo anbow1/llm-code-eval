@@ -62,7 +62,7 @@ def deviations(m):
     add("gun muzzle", 0, g and g[1][0], pts("gun_side", 0, max), 0.25, "muzzle x of the gun")
     add("gun height", 1, g and (g[0][2] + g[1][2]) / 2, 2.51, 0.10, "height z of the gun")
     k = O.get("skirt_L", {}).get("box")
-    add("skirt bottom", 0, k and k[0][2], 0.69, 0.08, "lower edge z of the lower skirt")
+    several("skirt", 0, {"front x": (k and k[1][0], 3.18), "rear x": (k and k[0][0], -2.80), "bottom z": (k and k[0][2], 0.69)}, 0.10, "ends of the lower skirt (skirt_L)")
     low, high = (dict(zip([round(x, 1) for x in S["x"]], S["flank"][z])) for z in ("1.35", "1.75"))
     plane = sorted(v for x, v in low.items() if v and -2.5 <= x <= 1.0)
     plane = plane[len(plane) // 2] if plane else None

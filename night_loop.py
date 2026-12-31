@@ -56,6 +56,7 @@ STAGES = [
 ]
 GREY_UNTIL = 3  # before this stage the reviewer and the judge see black and white pictures: colour must not decide about shapes
 SHARES = (0.30, 0.25, 0.15, 0.30)
+SHARES_DIMS = (0.40, 0.25, 0.10, 0.25)  # with the numbers of a drawing there is more to correct in the shape
 REVIEWERS = 3
 LARGEST = {15: 10}  # goals that weigh more than the others: the open hole in the side
 GOOD_ENOUGH, MEASURED = 4, 7  # a stage ends when every fault scores less; the score of an open goal
@@ -540,7 +541,7 @@ def save(out, state):
 def quotas(state, a):
     """How many rounds each unfinished stage may use: the time that is left, divided by their shares."""
     rounds, stage = max(1, a.last - len(state["rounds"]) if a.rounds else int((a.ends - time.time()) / 60 / (a.round_min + 10))), state["stage"]
-    left = SHARES[stage:]
+    left = (SHARES_DIMS if T.get("dims") else SHARES)[stage:]
     return {stage + i: max(1, round(rounds * x / sum(left))) for i, x in enumerate(left)}
 
 
