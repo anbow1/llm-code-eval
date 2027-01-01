@@ -123,7 +123,7 @@ def outlines():
     -3.5; g gun, l launcher, t turret, h the rest. And the heights of the hull and of the turret roof along the middle, by rays from above."""
     from mathutils.bvhtree import BVHTree
     dg = bpy.context.evaluated_depsgraph_get()
-    groups = {"g": [], "l": [], "t": [], "h": []}
+    groups = {"g": [], "l": [], "t": [], "h": [], "k": []}
     for o in bpy.context.scene.objects:
         if o.type != "MESH" or not o.data.polygons or "antenna" in o.name.lower():
             continue
@@ -131,7 +131,7 @@ def outlines():
         while p:
             up.append(p.name)
             p = p.parent
-        groups["g" if "gun_barrel" in up else "l" if "launcher" in up else "t" if "turret" in up else "h"].append(o)
+        groups["g" if "gun_barrel" in up else "l" if "launcher" in up else "t" if "turret" in up else "k" if o.name.startswith(("track_", "sprocket_", "wheel_", "idler_")) else "h"].append(o)
     trees = {}
     for k, objs in groups.items():
         vs, fs = [], []
@@ -142,7 +142,7 @@ def outlines():
         if fs:
             trees[k] = BVHTree.FromPolygons(vs, fs)
     # a thin rod (an antenna inside another object) is not part of the turret: a cell of the turret above 3.05 m does not count
-    cell = lambda x, z: next((k for k in "gthl" if k in trees and not (k == "t" and z > 3.05) and trees[k].ray_cast(Vector((x, -5, z)), Vector((0, 1, 0)))[0]), ".")
+    cell = lambda x, z: next((k for k in "gthkl" if k in trees and not (k == "t" and z > 3.05) and trees[k].ray_cast(Vector((x, -5, z)), Vector((0, 1, 0)))[0]), ".")
     side = ["".join(cell(3.475 - 0.05 * i, 3.175 - 0.05 * j) for i in range(140)) for j in range(64)]
 
     def top(k, x, ys):
@@ -157,7 +157,21 @@ def outlines():
             hits = [trees["h"].ray_cast(Vector((x, 5 * s, z)), Vector((0, -s, 0)))[0] for s in (1, -1)] if "h" in trees else []
             row.append(min((abs(h.y) for h in hits if h), default=None))
         flank[str(z)] = row
-    return {"side": side, "x": xs, "hull_top": [top("h", x, (-0.8, -0.6, -0.4, -0.2, 0.0)) for x in xs], "turret_top": [top("t", x, (-0.8, -0.6, -0.45, -0.3, -0.15)) for x in xs], "flank": flank}
+    # from the front: y from 2.0 (left side of the vehicle) to -2.0, what stands nearest to the viewer
+    def nearest(y, z):
+        hits = [(trees[k].ray_cast(Vector((6, y, z)), Vector((-1, 0, 0)))[3], k) for k in trees if not (k == "t" and z > 3.05)]
+        hits = [h for h in hits if h[0] is not None]
+        return min(hits)[1] if hits else "."
+    front = ["".join(nearest(1.975 - 0.05 * i, 3.175 - 0.05 * j) for i in range(80)) for j in range(64)]
+    # the track from the front above the lower edge of the mudguards; the mantlet around the gun
+    cover = [nearest(s * y, z) == "k" for s in (1, -1) for y in (1.05, 1.15, 1.25, 1.35) for z in (1.0, 1.05, 1.1, 1.15, 1.2)]
+    gun = bpy.data.objects.get("gun_barrel")
+    collar = None
+    if gun and "t" in trees:
+        c = gun.matrix_world.translation
+        at = [trees["t"].ray_cast(Vector((6, c.y + dy, c.z + dz)), Vector((-1, 0, 0)))[0] for dy, dz in ((0.08, 0), (-0.08, 0), (0, 0.08), (0, -0.08))]
+        collar = sorted(h.x for h in at if h)[len([h for h in at if h]) // 2] if any(at) else None
+    return {"front": front, "track_bare": sum(cover) / len(cover), "collar": collar, "side": side, "x": xs, "hull_top": [top("h", x, (-0.8, -0.6, -0.4, -0.2, 0.0)) for x in xs], "turret_top": [top("t", x, (-0.8, -0.6, -0.45, -0.3, -0.15)) for x in xs], "flank": flank}
 
 
 def image_color(socket):

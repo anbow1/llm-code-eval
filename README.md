@@ -629,7 +629,7 @@ python night_loop.py ~/runs/bradley-loop --grade <Model>-<quant>-<harness>-loop
 The shape is not left to the eye there: [bradley_dimensions.json](bradley_dimensions.json) holds the outlines of the hull, side armour, turret, launcher, gun
 and wheels in metres, read by hand from a four-view drawing (the drawing itself is not in the repository; `--drawing FILE` lets the builder see
 yours). [bradley_shape.py](bradley_shape.py) measures how far a model is off, `shots/outline.png` shows it over the lines, and in the first two stages a version
-is kept when it comes at least 10% closer. `--no-dimensions` leaves all of this out. Off the drawing in total: the reference 1.1 m, the start of the loops 2.7 m.
+is kept when it comes at least 10% closer. `--no-dimensions` leaves all of this out. 24 measures (side, front and rear): off the drawing in total, the start of the loops 4.8 m, the reference 1.5 m, `-loop3` 1.0 m. In these two stages at most one reviewer looks and the judge compares half of the pictures.
 
 The photo is not in this repository, because its licence is unknown: use your own photo of an M2A2 from the front left. Without
 `--photo` the agent works from the description alone; add `-nophoto` to the label. `blender` must be on PATH, or set `BLENDER`.

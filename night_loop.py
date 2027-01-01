@@ -336,13 +336,14 @@ def judge(server, old, new, photos, stage, rng):
         text = text.replace("Answer only", f"This time only {name} decides: {detail}. " + ("The pictures are black and white on purpose. " if stage < GREY_UNTIL else "") + "Answer only")
     show = lambda f: Image.open(f).convert("L" if stage < GREY_UNTIL else "RGB")
     wins, losses, why = 0, 0, []
-    for s in T["shots"]:
+    numbers = stage < 2 and T.get("dims")  # there the judge can only stop what looks broken: two moments are enough
+    for s in T["shots"][::2] if numbers else T["shots"]:
         ref = photo_for(s, photos) if T["suite"] == "model3d" else None
         seen = [("Photograph:", show(ref))] if ref else []
         first, votes = rng.random() < 0.5, []
         for new_is_a in (first, not first):
             a, b = (new, old) if new_is_a else (old, new)
-            r = server.ask(text, [*seen, ("Picture A:", show(a / s)), ("Picture B:", show(b / s))], 12000)
+            r = server.ask(text, [*seen, ("Picture A:", show(a / s)), ("Picture B:", show(b / s))], 8000)
             w = str(r.get("winner", "")).strip().upper() if isinstance(r, dict) else ""
             if w in ("A", "B"):
                 votes.append((w == "A") == new_is_a)
@@ -580,7 +581,8 @@ def review(state, server, best, photos, stage):
             return 5
     again, items = {}, []  # new scores of the known faults; new faults: (reviewer, score, text)
     readable = 0
-    for who in range(REVIEWERS):
+    reviewers = 1 if stage == 1 and shape_of(best)[0] is not None else REVIEWERS  # where the numbers say most, one pair of eyes is enough
+    for who in range(reviewers):
         r = server.ask(ask, pictures, 24000)
         if not isinstance(r, dict):
             print(f"  reviewer {who + 1} gave no list that can be read")
@@ -711,8 +713,10 @@ def one_round(out, state, server, a, rng):
         wins, losses, why = judge(server, best, wd, photos, stage if chosen else last, rng)
         kept = wins >= 2 and wins > losses or now > met and wins >= losses
         if stage < 2 and before is not None and after is not None:  # the numbers decide about the shape, the judge can only stop what looks broken
-            kept = by_numbers and losses - wins < 3 or kept and after <= before + 0.05
-        result = f"new better in {wins}, old in {losses} of {len(T['shots'])} pictures" + (f", goals met: {now} ({met} before)" if now else "") + (f", off the drawing: {after:.2f} m ({before:.2f} before)" if before is not None and after is not None else "")
+            kept = by_numbers and losses - wins < 2 or kept and after <= before + 0.05
+        if stage >= 2 and before is not None and after is not None and after > before + 0.3:
+            kept = False  # a shape that was right must not be lost to paint or small parts
+        result = f"new better in {wins}, old in {losses} of {2 if stage < 2 and before is not None and chosen else len(T['shots'])} pictures" + (f", goals met: {now} ({met} before)" if now else "") + (f", off the drawing: {after:.2f} m ({before:.2f} before)" if before is not None and after is not None else "")
         if kept:
             state["checks"] = {k: bool(v) for k, v in res.items()}
             tmp = out / "best.new"

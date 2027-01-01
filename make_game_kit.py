@@ -224,7 +224,7 @@ def goals(kit, m, passed):
             print(f"  off by {d['off']:.2f}: {d['text']}")
         (kit / "shots").mkdir(exist_ok=True)
         B.picture(m, kit / "shots" / "outline.png")
-        print("wrote shots/outline.png: your model from the side in grey, the drawing as coloured lines")
+        print("wrote shots/outline.png: your model from the side and from the front in grey, the drawing as coloured lines")
     out = goal_list(m)
     for text, ok in out:
         print(f"{'goal met ' if ok else 'GOAL OPEN'} {text}")
