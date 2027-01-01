@@ -297,6 +297,19 @@ def shape_of(wd):
     return d["error"], [x for x in d["off"] if x["off"] > x["tol"]]
 
 
+def all_measures(wd):
+    """{name: deviation} of every measure, also the ones within their tolerance."""
+    f = wd / "shape.json"
+    return {d["name"]: d for d in json.loads(f.read_text(encoding="utf-8"))["off"]} if T.get("dims") and f.exists() else {}
+
+
+def spoiled(old, new):
+    """Measures that got much worse: one broken part must not hide behind many small improvements."""
+    extra = lambda d: max(0.0, d["off"] - d["tol"])
+    old, new = all_measures(old), all_measures(new)
+    return [d["text"] for k, d in new.items() if k in old and extra(d) > extra(old[k]) + 0.15]
+
+
 def review_pictures(wd, photos):
     from PIL import Image
     if T["suite"] == "model3d":
@@ -572,6 +585,9 @@ def review(state, server, best, photos, stage):
                              photos=f"The first {len(photos)} pictures are photographs: they show how it should look. " if photos else "")
     if stage < GREY_UNTIL:
         ask += "\nThe pictures are black and white on purpose."
+    if measures := all_measures(best):
+        ask += ("\nThe size and the position of these parts were measured against a drawing. The drawing decides, so do not report them as too long, too short, too high, too low, "
+                "too large, too small or in the wrong place, however it looks in the pictures: " + ", ".join(measures) + ".")
     pictures = [(n, p.convert("L") if stage < GREY_UNTIL else p) for n, p in review_pictures(best, photos)]
 
     def score(x):
@@ -684,6 +700,10 @@ def one_round(out, state, server, a, rng):
                        + "\n".join(f"{i}. ({f['score']} points) {f['text']}" for i, f in enumerate(chosen, 1)) + "\n")
         else:
             faults += "The reviewer gave no list. Compare the pictures in `before/` with the photographs yourself and correct the largest fault of this kind.\n"
+        if T.get("dims"):
+            faults += "\nA reviewer judges by eye: where a fault contradicts `DIMENSIONS.md`, the numbers are right. A version that moves a part away from them by more than 0.15 m is thrown away.\n"
+        if state.get("spoiled"):
+            faults += "The last version was thrown away for that reason: " + "; ".join(state["spoiled"]) + "\n"
     stage = state["stage"]
     code = (best / T["file"]).read_text(encoding="utf-8")
     make_round(folder, code, faults, best, photos, a.round_min)
@@ -716,7 +736,12 @@ def one_round(out, state, server, a, rng):
             kept = by_numbers and losses - wins < 2 or kept and after <= before + 0.05
         if stage >= 2 and before is not None and after is not None and after > before + 0.3:
             kept = False  # a shape that was right must not be lost to paint or small parts
+        state["spoiled"] = spoiled(best, wd)
+        if state["spoiled"]:
+            kept = False
         result = f"new better in {wins}, old in {losses} of {2 if stage < 2 and before is not None and chosen else len(T['shots'])} pictures" + (f", goals met: {now} ({met} before)" if now else "") + (f", off the drawing: {after:.2f} m ({before:.2f} before)" if before is not None and after is not None else "")
+        if state["spoiled"]:
+            result += f"; moved away from the drawing: {'; '.join(state['spoiled'])}"
         if kept:
             state["checks"] = {k: bool(v) for k, v in res.items()}
             tmp = out / "best.new"
