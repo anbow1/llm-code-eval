@@ -1,8 +1,8 @@
-# Hy4.1-Flash-STQ-4.00bpw-24k-basalt-claude-code-loop3-M3D
+# DeepSeek-V4.1-Flash-1214-STQ-2.25bpw-24k-basalt-claude-code-loop3-M3D
 
 - Date: 2027-01-01 05:08
 - Model: local
-- External answers: graded from /home/ab/llm-code-eval/answers_model3d/Hy4.1-Flash-STQ-4.00bpw-24k-basalt-claude-code-loop3 (made outside this harness; time and tokens as given in the optional <task_id>.json)
+- External answers: graded from /home/ab/llm-code-eval/answers_model3d/DeepSeek-V4.1-Flash-1214-STQ-2.25bpw-24k-basalt-claude-code-loop3 (made outside this harness; time and tokens as given in the optional <task_id>.json)
 - Endpoint: http://localhost:8080/v1 (preset none, temperature 1.0, max_tokens 131072, think default)
 - Total time: 0.6 min (generation 408.0 min)
 - Tokens: 1280959 total, 0 of them thinking

@@ -739,6 +739,10 @@ def one_round(out, state, server, a, rng):
 
 def grade(out, label):
     state = json.loads((out / "state.json").read_text(encoding="utf-8"))
+    made, said = state["model"].lower(), label.lower()
+    bpw = [re.search(r"(\d\.\d+)\s*bpw", x) for x in (made, said)]
+    if any((w in made) != (w in said) for w in ("hy4", "deepseek", "qwen", "ernie")) or all(bpw) and float(bpw[0][1]) != float(bpw[1][1]):
+        sys.exit(f"The label does not fit: this loop was made by {state['model']}, the label says {label}")
     dest = HERE / f"answers_{T['suite']}" / label
     dest.mkdir(parents=True, exist_ok=True)
     shutil.copy(out / "best" / T["file"], dest / (T["id"] + Path(T["file"]).suffix))

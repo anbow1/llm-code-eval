@@ -603,6 +603,7 @@ First runs (28 Dec 2026, Claude Code on basalt, RTX 5090 + RTX 4080; table: [RES
 | the same with three reviewers and a stricter judge (`-loop2`) | **27 / 27** | 7.5 | 212 min | 896k |
 | DeepSeek-V4.1-Flash 1214 STQ 2.75 bpw, the same loop | **27 / 27** | 7 | 231 min | 506k |
 | DeepSeek-V4.1-Flash 1214 STQ 2.25 bpw, the same loop | **27 / 27** | 6.5 | 164 min | 514k |
+| the same model, 10 rounds with the outlines of a drawing in numbers (`-loop3`) | **27 / 27** | **8** | 408 min | 1281k |
 | Hy4.1-Flash STQ 4.00 bpw, thinking limit 24k | **27 / 27** | 7.5 | **16 min** | 57k |
 | the same model in DeepSeek Harness instead of Claude Code (`-dsh`) | **27 / 27** | 7 | 21 min | 88k |
 | DeepSeek-V4.1-Flash 1214 STQ 2.75 bpw, thinking limit 24k | **27 / 27** | 6.5 | 34 min | 92k |

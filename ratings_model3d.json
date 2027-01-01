@@ -89,5 +89,12 @@
     "materials": 7.5,
     "overall": 7.5,
     "note": "7 rounds of night_loop.py with three reviewers and a stricter judge, 6 kept, all 17 goals met; no hole behind the front plate any more, tiles in relief, four shackles, rear boxes, an oval door with a cable ring, a calm olive paint with some mud. Wrong: the shape is still far off the drawing (4.7 m in total): the front plate is 0.5 m too low at the nose, the side armour stands at full height up to the front instead of in two steps, the lower skirt is short and slanted, sprocket and idler changed places, a plain box turret with a small odd launcher"
+  },
+  "20270101-050737_DeepSeek-V4.1-Flash-1214-STQ-2.25bpw-24k-basalt-claude-code-loop3-M3D": {
+    "likeness": 8.5,
+    "detail": 7.5,
+    "materials": 7.5,
+    "overall": 8,
+    "note": "10 rounds of night_loop.py with the outlines of a drawing in numbers, 7 kept; the outline from the side is on the lines of the drawing everywhere (0.0 m beyond tolerance, 3.6 m at the start): a low front, side armour in two stepped rows, a full-length skirt, wheels in two groups of three, a turret with its box. Dull olive paint with a ragged band of mud. Wrong: no mudguards, so the front of the tracks stands bare, bolts that stick out like nails, square frames instead of shackles, no mantlet at the gun, a tall odd cupola, two black holes in the launcher, a large plain block at the rear end of the skirt"
   }
 }
