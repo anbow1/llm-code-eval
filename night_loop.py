@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Improves the BWP scene or the Bradley model round by round, for hours, with a local model: review, build, check, compare, keep the better version.
+"""Improves the BWP scene, the Bradley model or a model of any object round by round, for hours, with a local model: review, build, check, compare, keep the better version.
 
     python3 night_loop.py OUT --start answers_game/<run>/g1_amphibious.ts [--hours 7] [--photos FILE ...] [--fixes FILE]
     python3 night_loop.py OUT --task bradley --start answers_model3d/<run>/m1_bradley.py --photo FILE [--side FILE --front FILE --rear FILE --extra FILE ...]
+    python3 night_loop.py OUT --object FOLDER [--start build_vehicle.py]     any object, described in a folder by object_model.py; without --start it is first built from nothing
     python3 night_loop.py OUT                     go on with a loop that was stopped
     python3 night_loop.py OUT --grade LABEL       grade the best version (end the label with -loop)
 
@@ -111,15 +112,38 @@ small parts. Leave out the background, crew and baggage; the photograph can be b
 show another vehicle of the same type: a brown panel or a large grille in its side armour does not count. Holes through which one looks into the vehicle, floating or broken parts and
 artificial patterns count heavily against a picture. More detail is better only if it looks natural.
 Answer only with JSON: {"winner": "A" or "B", "why": "one sentence"}"""
+STAGES_OBJECT = [
+    ("the overall shape", "proportions, outline and angles of the large bodies: heights, lengths, widths, curves, holes and gaps", "small parts, colour, dirt"),
+    ("the main parts", "every part that one sees at once, and everything that turns or opens: its shape, size and place, and how it is joined to the rest", "bolts and other small parts, colour, dirt"),
+    ("the small parts", "seams, bolts, rivets, handles, hinges, grilles, lamps, pipes, cables, treads, bevels", "the overall shape, colour, dirt"),
+    ("paint and surface", "colours, gloss, glass, dust, dirt, wear; what is too clean or too dirty against the photograph, too even or has a visible pattern", "the shape of anything"),
+    ("the whole picture", "whatever tells you first that this is not the real object", "nothing"),
+]
+REVIEW_OBJECT = """You review pictures of a 3D model that should look like a photograph of a real object: NAME. WHAT
+{photos}The other pictures are renders of the model: at an angle from the front, from the side, from behind and from the front, then enlarged parts.
+
+The main photograph, if there is one, decides what belongs to the object and its colour. Other photographs can show another one of the same type: use them for sizes, and for the
+sides that the first one does not show. Never ask to remove a part that the main photograph shows, or to add one that it would show and does not.
+
+Look only at {focus}: {detail}. Leave out: {leave}.
+""" + REVIEW_BRADLEY[REVIEW_BRADLEY.index("\n{known}List"):].replace("The hatches are meant to be closed. Leave out crew, nets, ropes and bags, the ground and the background.", "Leave out people, loads, loose equipment, the ground and the background.").replace("the vehicle", "the object")
+JUDGE_OBJECT = """You see two versions of a 3D model of this object, from the same side: NAME. If there is a photograph of the real one, it comes first. Then comes picture A, then picture B.
+Which one looks more like a photograph of the real object? Look at the outline and the proportions, the shape of the parts, the surfaces and the small parts. Leave out the background, people
+and loads; the photograph can be black and white and can show another one of the same type. Holes through which one looks inside, floating or broken parts and
+artificial patterns count heavily against a picture. More detail is better only if it looks natural.
+Answer only with JSON: {"winner": "A" or "B", "why": "one sentence"}"""
 # per task: file of the work, id, suite, pictures that are judged, words for the reviewer and the judge, minutes of a round, rules for the builder
 TASKS = {
     "bwp": {"file": "main.ts", "id": "g1_amphibious", "suite": "game", "shots": SHOTS, "stages": STAGES, "review": REVIEW, "judge": JUDGE, "minutes": 35, "rules": "AGENTS.loop.md"},
     "bradley": {"file": "build_vehicle.py", "id": "m1_bradley", "suite": "model3d", "shots": ("photo.png", "side.png", "rear.png", "detail.png"), "stages": STAGES_BRADLEY,
                 "review": REVIEW_BRADLEY, "judge": JUDGE_BRADLEY, "minutes": 45, "rules": "AGENTS.loop.blender.md"},
+    "object": {"file": "build_vehicle.py", "id": "object", "suite": "model3d", "shots": ("photo.png", "side.png", "rear.png", "front.png"), "stages": STAGES_OBJECT,
+               "review": REVIEW_OBJECT, "judge": JUDGE_OBJECT, "minutes": 45, "rules": "AGENTS.loop.object.md"},
 }
 VIEWS = ("side", "front", "rear")
 T = TASKS["bwp"]  # set in main()
 PROMPT = "Read AGENTS.md, TASK.md and FIXES.md, then do the round."
+PROMPT_FIRST = "Read AGENTS.md, TASK.md and DIMENSIONS.md, then build the first version."
 
 
 class Server:
@@ -217,13 +241,31 @@ class Account:
         return ""
 
 
+def about_object(folder):
+    """The object of this loop: its object.json, and its name in the words for the reviewer and the judge."""
+    import object_model as OM
+    s = OM.load(folder / "object.json")
+    T["object"], T["dims"] = folder / "object.json", True
+    T["review"] = REVIEW_OBJECT.replace("NAME", s["name"].translate({123: 40, 125: 41})).replace("WHAT", s["what"].translate({123: 40, 125: 41}))
+    T["judge"] = JUDGE_OBJECT.replace("NAME", s["name"])
+    return s
+
+
+def far(e):
+    """An error against the drawing, for people."""
+    if T.get("object"):
+        import object_model as OM
+        return OM.percent(e)
+    return f"{e:.2f} m"
+
+
 def evaluate(code, wd):
     """The checks and the pictures of a version: {check: passed}, notes. In a process of its own: a scene can hang the browser."""
     shutil.rmtree(wd, ignore_errors=True)
     wd.mkdir(parents=True)
     src = wd.with_name(wd.name + Path(T["file"]).suffix)
     src.write_text(code, encoding="utf-8")
-    p = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "--evaluate", T["id"], str(src), str(wd)], start_new_session=True)
+    p = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "--evaluate", T["id"], str(src), str(wd), *([str(T["object"])] if T.get("object") else [])], start_new_session=True)
     try:
         p.wait(timeout=1200)
     except subprocess.TimeoutExpired:
@@ -238,6 +280,20 @@ def evaluate(code, wd):
 
 def evaluate_here(code, wd):
     """Pictures of twice the size lie in wd/big (bwp); the goals that are measured lie in wd/goals.json (bradley)."""
+    if T.get("object"):
+        import object_model as OM
+        data = {}
+        res, notes = OM.run(T["object"], code, wd, shots=True, say=data.__setitem__)
+        if m := data.get("_data"):
+            s = OM.load(T["object"])
+            (wd / "goals.json").write_text(json.dumps(OM.goal_list(s, m)), encoding="utf-8")
+            (wd / "shape.json").write_text(json.dumps({"error": OM.error(s, m), "off": OM.deviations(s, m)}), encoding="utf-8")
+            OM.picture(s, m, wd / "outline.png")
+        if (wd / "vehicle.glb").exists():
+            from view_model import make_view
+            make_view(wd / "vehicle.glb", wd / "view.html", OM.load(T["object"])["name"])
+        (wd / "result.json").write_text(json.dumps([{k: bool(v) for k, v in res.items()}, notes]), encoding="utf-8")
+        return
     if T["suite"] == "model3d":
         import make_game_kit as K
         import tasks_blender as TB
@@ -315,7 +371,8 @@ def review_pictures(wd, photos):
     if T["suite"] == "model3d":
         out = [(f"Photograph, {p.stem.replace('reference_', '').replace('reference', 'front left, the one that decides the colour')}:", Image.open(p)) for p in photos]
         out += [(f"Model, {s[:-4]}:", Image.open(wd / s)) for s in T["shots"]]
-        for s, box, name in (("photo.png", (0, 0.35, 0.6, 1), "nose and front"), ("photo.png", (0.4, 0.2, 1, 0.85), "side armour and wheels"), ("side.png", (0, 0.45, 0.6, 0.9), "running gear")):
+        halves = [("photo.png", (0.02, 0.1, 0.52, 0.95), "left half"), ("photo.png", (0.48, 0.1, 0.98, 0.95), "right half")]
+        for s, box, name in halves if T.get("object") else (("photo.png", (0, 0.35, 0.6, 1), "nose and front"), ("photo.png", (0.4, 0.2, 1, 0.85), "side armour and wheels"), ("side.png", (0, 0.45, 0.6, 0.9), "running gear")):
             img = Image.open(wd / s)
             w, h = img.size
             part = img.crop((int(box[0] * w), int(box[1] * h), int(box[2] * w), int(box[3] * h)))
@@ -368,7 +425,52 @@ def judge(server, old, new, photos, stage, rng):
     return wins, losses, why
 
 
+def make_object_round(folder, code, faults, best, photos, minutes):
+    """The builder's folder for any object; without best it is the first version, from nothing."""
+    import make_game_kit as K
+    import object_model as OM
+    s = OM.load(T["object"])
+    folder.mkdir(parents=True)
+    read = lambda n: (HERE / "prompts" / "game" / n).read_text(encoding="utf-8")
+    rules = (read(T["rules"]) if best else read("AGENTS.first.object.md")) + read("AGENTS.surface.object.md")
+    rules = rules.replace("LIMIT", str(minutes)).replace("python check.py", f"{K.python_cmd()} check.py")
+    texts = {"AGENTS.md": rules, "CLAUDE.md": rules, "TASK.md": OM.task_text(s), "DIMENSIONS.md": OM.table(s), "check.py": K.CHECK_PY, ".gitignore": ".check/\nshots/\n__pycache__/\n",
+             "kit.json": json.dumps({"repo": str(HERE), "task": "object", "limit": minutes, "rounds": 0, "loop": True, "object": str(T["object"])}, indent=1)}
+    if best:
+        texts.update({T["file"]: code, "FIXES.md": faults})
+    for n, text in texts.items():
+        (folder / n).write_text(text, encoding="utf-8")
+    for p in photos:
+        shutil.copy(p, folder / p.name)
+    if (T["object"].parent / "drawing.png").exists():
+        shutil.copy(T["object"].parent / "drawing.png", folder / "reference_drawing.png")
+    if best:
+        (folder / "before").mkdir()
+        for n in (*T["shots"], "outline.png"):
+            if (best / n).exists():
+                shutil.copy(best / n, folder / "before" / n)
+
+
+def first_version(server, out, photos, minutes):
+    """Builds the object from nothing; the last version that makes pictures. Returns the code, minutes and tokens."""
+    for attempt in range(3):
+        wait_for(server)
+        folder, t0 = out / "rounds" / "first", time.time()
+        shutil.rmtree(folder, ignore_errors=True)
+        make_object_round(folder, "", "", None, photos, minutes)
+        print(f"Building the first version from nothing, at most {minutes} minutes ...", flush=True)
+        tokens = build(server, folder, minutes, PROMPT_FIRST)
+        for code in candidates(folder, ""):
+            evaluate(code, out / "rounds" / "00" / "result")
+            if all((out / "rounds" / "00" / "result" / s).exists() for s in T["shots"]):
+                return code, (time.time() - t0) / 60, tokens
+        print("  no version that makes pictures; again")
+    sys.exit("No first version after three attempts. See .check/claude.err in rounds/first")
+
+
 def make_round(folder, code, faults, best, photos, minutes):
+    if T.get("object"):
+        return make_object_round(folder, code, faults, best, photos, minutes)
     import make_game_kit as K
     named = {p.stem.replace("reference_", ""): p for p in photos if p.stem != "reference"}
     bradley = T["suite"] == "model3d"
@@ -433,7 +535,7 @@ def wait_for(server):
     return told
 
 
-def build(server, folder, minutes):
+def build(server, folder, minutes, prompt=None):
     """One Claude Code session on the local server. Returns its output tokens."""
     from dsh_run import short
     env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE"}
@@ -447,7 +549,7 @@ def build(server, folder, minutes):
         env.update({"BLENDER": os.path.abspath(real), "PATH": f"{bins}{os.pathsep}{env.get('PATH', '')}"})
     env.update({"DISABLE_AUTOUPDATER": "1", "BASH_DEFAULT_TIMEOUT_MS": "600000", "BASH_MAX_TIMEOUT_MS": "600000"})
     err = open(folder / ".check" / "claude.err", "w") if (folder / ".check").mkdir(exist_ok=True) is None else None
-    p = subprocess.Popen(["claude", "-p", PROMPT, *extra, "--output-format", "stream-json", "--verbose", "--permission-mode", "acceptEdits",
+    p = subprocess.Popen(["claude", "-p", prompt or PROMPT, *extra, "--output-format", "stream-json", "--verbose", "--permission-mode", "acceptEdits",
                           "--allowedTools", "Read,Edit,Write,Glob,Grep,Bash", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}'],
                          cwd=folder, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=err, text=True, encoding="utf-8", errors="replace", start_new_session=True)
 
@@ -566,10 +668,14 @@ def measured_faults(best, stage):
     last = len(T["stages"]) - 1
     error, off = shape_of(best)
     # with the drawing, the goals about the gun, the skirt and the launcher would say the same thing twice
-    twice = () if error is None else (1, 7, 16)
+    twice = () if error is None or T.get("object") else (1, 7, 16)
+    stages, scores = GOAL_STAGE, LARGEST
+    if T.get("object"):
+        from object_model import GOAL_STAGE as stages
+        scores = {}
     shape = [{"id": f"s-{d['name']}", "text": f"**measured against the drawing**: {d['text']}", "score": min(10, round(4 + 10 * (d["off"] - d["tol"]))), "stage": d["stage"]}
              for d in off if stage in (d["stage"], last)]
-    return shape + [{"id": f"m{i}", "text": f"**measured, not met yet**: {t}", "score": LARGEST.get(i, MEASURED), "stage": GOAL_STAGE[i]} for i, (t, ok) in enumerate(g) if not ok and i not in twice and stage in (GOAL_STAGE[i], last)]
+    return shape + [{"id": f"m{i}", "text": f"**measured, not met yet**: {t}", "score": scores.get(i, MEASURED), "stage": stages[i]} for i, (t, ok) in enumerate(g) if not ok and i not in twice and stage in (stages[i], last)]
 
 
 def review(state, server, best, photos, stage):
@@ -701,7 +807,7 @@ def one_round(out, state, server, a, rng):
         else:
             faults += "The reviewer gave no list. Compare the pictures in `before/` with the photographs yourself and correct the largest fault of this kind.\n"
         if T.get("dims"):
-            faults += "\nA reviewer judges by eye: where a fault contradicts `DIMENSIONS.md`, the numbers are right. A version that moves a part away from them by more than 0.15 m is thrown away.\n"
+            faults += "\nA reviewer judges by eye: where a fault contradicts `DIMENSIONS.md`, the numbers are right. A version that moves a part away from them by more than " + ("2% of the length" if T.get("object") else "0.15 m") + " is thrown away.\n"
         if state.get("spoiled"):
             faults += "The last version was thrown away for that reason: " + "; ".join(state["spoiled"]) + "\n"
     stage = state["stage"]
@@ -739,7 +845,7 @@ def one_round(out, state, server, a, rng):
         state["spoiled"] = spoiled(best, wd)
         if state["spoiled"]:
             kept = False
-        result = f"new better in {wins}, old in {losses} of {2 if stage < 2 and before is not None and chosen else len(T['shots'])} pictures" + (f", goals met: {now} ({met} before)" if now else "") + (f", off the drawing: {after:.2f} m ({before:.2f} before)" if before is not None and after is not None else "")
+        result = f"new better in {wins}, old in {losses} of {2 if stage < 2 and before is not None and chosen else len(T['shots'])} pictures" + (f", goals met: {now} ({met} before)" if now else "") + (f", off the drawing: {far(after)} ({far(before)} before)" if before is not None and after is not None else "")
         if state["spoiled"]:
             result += f"; moved away from the drawing: {'; '.join(state['spoiled'])}"
         if kept:
@@ -768,6 +874,8 @@ def one_round(out, state, server, a, rng):
 
 def grade(out, label):
     state = json.loads((out / "state.json").read_text(encoding="utf-8"))
+    if T.get("object"):
+        sys.exit("A loop for an object of your own is not part of the benchmark: there is nothing to grade. Its result is in best/")
     made, said = state["model"].lower(), label.lower()
     bpw = [re.search(r"(\d\.\d+)\s*bpw", x) for x in (made, said)]
     if any((w in made) != (w in said) for w in ("hy4", "deepseek", "qwen", "ernie")) or all(bpw) and float(bpw[0][1]) != float(bpw[1][1]):
@@ -785,11 +893,15 @@ def main():
     global T
     if sys.argv[1:2] == ["--evaluate"]:
         T = next(t for t in TASKS.values() if t["id"] == sys.argv[2])
+        if sys.argv[5:]:
+            T["object"] = Path(sys.argv[5])
         return evaluate_here(Path(sys.argv[3]).read_text(encoding="utf-8"), Path(sys.argv[4]))
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("out", type=Path)
     ap.add_argument("--start", type=Path, help="the main.ts or build_vehicle.py to begin with")
-    ap.add_argument("--task", choices=sorted(TASKS), default=None, help="default bwp; a loop that goes on knows its task")
+    ap.add_argument("--task", choices=["bradley", "bwp"], default=None, help="default bwp; a loop that goes on knows its task")
+    ap.add_argument("--object", type=Path, metavar="FOLDER", help="any object: a folder made by object_model.py, with object.json, its photos and its drawing")
+    ap.add_argument("--first-min", type=int, default=75, help="--object without --start: minutes for the first version (default 75)")
     ap.add_argument("--hours", type=float, default=7, help="no new round starts that could end later (default 7)")
     ap.add_argument("--round-min", type=int, default=None, help="minutes for the builder in a round (default 35, bradley 45)")
     ap.add_argument("--photos", type=Path, nargs="+", default=[], help="bwp: photographs of the real vehicle or place")
@@ -808,12 +920,22 @@ def main():
     a = ap.parse_args()
     out = a.out.expanduser().resolve()
     old = json.loads((out / "state.json").read_text(encoding="utf-8")) if (out / "state.json").exists() else None
-    name = old.get("task", "bwp") if old else a.task or "bwp"
-    if old and a.task and a.task != name:
+    name = old.get("task", "bwp") if old else "object" if a.object else a.task or "bwp"
+    if old and (a.task and a.task != name or a.object and name != "object"):
         ap.error(f"{out} holds a loop for {name}")
     T = TASKS[name]
     T["dims"] = name == "bradley" and (old.get("dims", False) if old else not a.no_dimensions)
     a.round_min = a.round_min or T["minutes"]
+    if name == "object":
+        if a.task or a.photo or a.photos or a.drawing or any(getattr(a, v) for v in VIEWS) or a.extra:
+            ap.error("--object: the photos and the drawing come from its folder (object_model.py new ...)")
+        if not (out / "object" / "object.json").exists():
+            src = a.object.expanduser().resolve() if a.object else out / "object"
+            if not (src / "object.json").exists():
+                ap.error(f"{src} has no object.json: make it with object_model.py new")
+            shutil.copytree(src, out / "object")  # the loop keeps its own copy: the numbers must not change below it
+        if not about_object(out / "object")["parts"]:
+            ap.error("object.json has no parts")
     given = {"reference": a.photo, **{f"reference_{v}": getattr(a, v) for v in VIEWS}, **{f"reference_extra{i}": f for i, f in enumerate(a.extra, 1)}}
     given = {k: f for k, f in given.items() if f}
     if name == "bwp" and given or name == "bradley" and a.photos:
@@ -829,7 +951,7 @@ def main():
         sys.exit("The command claude is not on PATH")
     begin, server = time.time(), Account(a.claude, a.effort) if a.claude else Server(a.url)
     a.ends = begin + a.hours * 3600
-    if name == "bradley" and not (os.environ.get("BLENDER") or shutil.which("blender")):
+    if T["suite"] == "model3d" and not (os.environ.get("BLENDER") or shutil.which("blender")):
         sys.exit("The command blender is not on PATH: set BLENDER")
     print(f"Task {name}, model {server.model}, folder {out}, " + (f"{a.rounds} rounds" if a.rounds else f"about {a.hours:g} hours"))
     if (out / "state.json").exists():
@@ -839,16 +961,23 @@ def main():
         if a.start:
             ap.error(f"{out} already holds a loop: leave out --start to go on with it, or choose a new folder")
     else:
-        if not a.start:
+        if not a.start and name != "object":
             ap.error("a new loop needs --start FILE")
-        code = a.start.read_text(encoding="utf-8")
-        print("Checking the first version ...", flush=True)
-        res, notes = evaluate(code, out / "rounds" / "00" / "result")
+        spent, used = 0, 0
+        if a.start:
+            code = a.start.read_text(encoding="utf-8")
+        else:
+            code, spent, used = first_version(server, out, sorted((out / "object" / "photos").glob("*.png")), a.first_min)
+        if a.start:
+            print("Checking the first version ...", flush=True)
+            res, notes = evaluate(code, out / "rounds" / "00" / "result")
+        else:
+            res, notes = json.loads((out / "rounds" / "00" / "result" / "result.json").read_text(encoding="utf-8"))
         if not all((out / "rounds" / "00" / "result" / s).exists() for s in T["shots"]):
             sys.exit(f"The first version makes no pictures: {notes}")
         shutil.copytree(out / "rounds" / "00" / "result", out / "best", dirs_exist_ok=True)
         (out / "best" / T["file"]).write_text(code, encoding="utf-8")
-        state = {"task": name, "dims": T["dims"], "model": server.model, "checks": {k: bool(v) for k, v in res.items()}, "rounds": [], "minutes": 0, "tokens": 0, "stage": 0, "stage_rounds": 0, "lost_in_a_row": 0, "faults": [], "measured_tries": {}, "history": []}
+        state = {"task": name, "dims": T["dims"], "model": server.model, "checks": {k: bool(v) for k, v in res.items()}, "rounds": [], "minutes": spent, "tokens": used, "stage": 0, "stage_rounds": 0, "lost_in_a_row": 0, "faults": [], "measured_tries": {}, "history": []}
         print(f"{sum(state['checks'].values())}/{len(state['checks'])} checks passed")
         save(out, state)
     for k, v in {"stage": 0, "stage_rounds": 0, "lost_in_a_row": 0, "faults": [], "measured_tries": {}, "history": []}.items():
@@ -864,6 +993,10 @@ def main():
     a.quotas = quotas(state, a)
     print("Rounds planned: " + (", ".join(f"{T['stages'][i][0]} {q}" for i, q in a.quotas.items()) or "only the whole picture") + ", then the whole picture")
     (out / "photos").mkdir(exist_ok=True)
+    if name == "object":
+        from PIL import Image
+        for p in (out / "object" / "photos").glob("*.png"):
+            Image.open(p).convert("RGB" if p.stem == "reference" else "L").save(out / "photos" / p.name)
     for i, p in enumerate(a.photos, 1):
         shutil.copy(p, out / "photos" / f"{i:02d}{p.suffix}")
     if a.drawing:
@@ -897,7 +1030,7 @@ def main():
                 time.sleep(60)
     except KeyboardInterrupt:
         print("\nStopped. The same command without --start goes on.")
-    print(f"\n{sum(r['kept'] for r in state['rounds'])} of {len(state['rounds'])} rounds kept. See {out / 'overview.jpg'} and {out / 'LOG.md'}; to look at: {out / 'best' / ('view.html' if name == 'bradley' else 'index.html')}")
+    print(f"\n{sum(r['kept'] for r in state['rounds'])} of {len(state['rounds'])} rounds kept. See {out / 'overview.jpg'} and {out / 'LOG.md'}; to look at: {out / 'best' / ('view.html' if T['suite'] == 'model3d' else 'index.html')}")
 
 
 if __name__ == "__main__":

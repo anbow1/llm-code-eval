@@ -631,6 +631,24 @@ and wheels in metres, read by hand from a four-view drawing (the drawing itself 
 yours). [bradley_shape.py](bradley_shape.py) measures how far a model is off, `shots/outline.png` shows it over the lines, and in the first two stages a version
 is kept when it comes at least 10% closer. `--no-dimensions` leaves all of this out. 24 measures (side, front and rear): off the drawing in total, the start of the loops 4.8 m, the reference 1.5 m, `-loop3` 1.0 m. In these two stages at most one reviewer looks and the judge compares half of the pictures.
 
+### Any other object: aeroplane, helicopter, tractor, machine, building
+
+[object_model.py](object_model.py) makes the same loop work for an object of your own, from a technical drawing and photographs of the same version:
+
+```
+python object_model.py new ~/objects/NAME --name "what it is, exactly" --length 8.3 --drawing drawing.png --photo front-left.jpg --side side.jpg --rear rear.jpg
+python object_model.py edit ~/objects/NAME      # in the browser: does the dashed frame fit every view of the drawing?
+python object_model.py parts ~/objects/NAME     # the model on the local server lists the parts and reads their outlines
+python object_model.py edit ~/objects/NAME      # drag the corners that are wrong, save
+python night_loop.py ~/runs/NAME --object ~/objects/NAME --rounds 10
+```
+
+`object.json` in that folder holds the size and, for every part, its outline in metres from the side, the front and above, wheels and rotors as circles around their axle. From it come the
+builder's `TASK.md` and `DIMENSIONS.md`, 17 general checks (names, size, place, nothing floats, axles in the middle of what turns, mirrored pairs, closed meshes ...), the deviations of every part and
+`shots/outline.png`. Without `--start` the loop first builds the object from nothing. Look at the outlines before you start it: a small model reads a side view well, but it gets scales and crowded
+front views wrong, and the loop then builds the error faithfully. Outlines describe machines and buildings; they say little about people, animals and plants. `--no-ground` is for things that do not
+stand on the ground. These runs are not part of the benchmark and have no label.
+
 The photo is not in this repository, because its licence is unknown: use your own photo of an M2A2 from the front left. Without
 `--photo` the agent works from the description alone; add `-nophoto` to the label. `blender` must be on PATH, or set `BLENDER`.
 

@@ -35,6 +35,7 @@ HERE = Path(__file__).resolve().parent
 LIMIT_MIN = 60
 TASKS = {"bwp": {"id": "g1_amphibious", "suite": "game", "file": "main.ts", "rules": "AGENTS.md"},
          "bradley": {"id": "m1_bradley", "suite": "model3d", "file": "build_vehicle.py", "rules": "AGENTS.blender.md"}}
+OBJECT = {"id": "object", "suite": "model3d", "file": "build_vehicle.py"}  # any object: only night_loop.py --object makes these folders
 
 CHECK_PY = '''"""python check.py --start | python check.py | python check.py --shots"""
 import json
@@ -62,7 +63,7 @@ def task_text(T):
 
 def task_of(kit):
     tid = json.loads((kit / "kit.json").read_text(encoding="utf-8"))["task"]
-    return next(t for t in TASKS.values() if t["id"] == tid)
+    return next(t for t in (*TASKS.values(), OBJECT) if t["id"] == tid)
 
 
 def info(kit):
@@ -216,7 +217,18 @@ def goal_list(m):
 
 def goals(kit, m, passed):
     """Printed for the agent, not part of the score."""
-    if info(kit).get("dims"):  # night_loop.py: the shape against the numbers of the drawing
+    spec = info(kit).get("object")
+    if spec:  # any object, described by its object.json
+        import object_model as OM
+        s = OM.load(spec)
+        off = sorted((d for d in OM.deviations(s, m) if d["off"] > d["tol"]), key=lambda d: d["tol"] - d["off"])
+        print(f"SHAPE against DIMENSIONS.md: {len(off)} measures out of tolerance, together {OM.percent(OM.error(s, m))}, the largest first")
+        for d in off[:25]:
+            print(f"  {d['text']}")
+        (kit / "shots").mkdir(exist_ok=True)
+        OM.picture(s, m, kit / "shots" / "outline.png")
+        print("wrote shots/outline.png: your parts from the side, from the front and from above in grey, the drawing as coloured lines")
+    elif info(kit).get("dims"):  # night_loop.py: the shape against the numbers of the drawing
         import bradley_shape as B
         off = sorted((d for d in B.deviations(m) if d["off"] > d["tol"]), key=lambda d: d["tol"] - d["off"])
         print(f"SHAPE against DIMENSIONS.md: {B.error(m):.2f} m off in total, {len(off)} measures out of tolerance, the largest first")
@@ -225,7 +237,7 @@ def goals(kit, m, passed):
         (kit / "shots").mkdir(exist_ok=True)
         B.picture(m, kit / "shots" / "outline.png")
         print("wrote shots/outline.png: your model from the side and from the front in grey, the drawing as coloured lines")
-    out = goal_list(m)
+    out = OM.goal_list(s, m) if spec else goal_list(m)
     for text, ok in out:
         print(f"{'goal met ' if ok else 'GOAL OPEN'} {text}")
     if info(kit).get("loop"):  # night_loop.py: the list in FIXES.md and the time decide, not these goals
@@ -241,8 +253,12 @@ def goals(kit, m, passed):
 def check_model(kit, script, shots):
     import tasks_blender as TB
     code, measured = remember(kit, script), {}
-    task = TB.BLENDER_TASKS[0]
-    res, notes = TB.run_blender_task(task, code, kit / ".check" / "run", shots=("draft" if "rounds" in info(kit) else True) if shots else False, checks=not shots, say=measured.__setitem__)
+    spec, quick = info(kit).get("object"), ("draft" if "rounds" in info(kit) else True) if shots else False
+    if spec:
+        import object_model as OM
+        res, notes = OM.run(spec, code, kit / ".check" / "run", shots=quick, checked=not shots, say=measured.__setitem__)
+    else:
+        res, notes = TB.run_blender_task(TB.BLENDER_TASKS[0], code, kit / ".check" / "run", shots=quick, checks=not shots, say=measured.__setitem__)
     if shots:
         res = {"script_runs": res["script_runs"]}
         (kit / "shots").mkdir(exist_ok=True)

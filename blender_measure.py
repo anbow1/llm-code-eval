@@ -291,6 +291,7 @@ def render():
         bpy.ops.render.render(write_still=True)
 
 
-measure()
-if "shots" in REST:
-    render()
+if __name__ == "__main__":  # object_measure.py uses the functions of this file
+    measure()
+    if "shots" in REST:
+        render()

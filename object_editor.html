@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Outlines on the drawing</title>
+<style>
+body{margin:0;font:14px/1.4 system-ui,sans-serif;display:flex;height:100vh;color:#1c2430;background:#e8ebef}
+#left{width:330px;flex:none;overflow:auto;background:#fff;border-right:1px solid #c5ccd6;padding:12px;box-sizing:border-box}
+#right{flex:1;overflow:hidden;position:relative}svg{width:100%;height:100%;cursor:grab;touch-action:none}
+h1{font-size:17px;margin:0 0 6px}h2{font-size:13px;margin:14px 0 4px;color:#556}
+button,select,input{font:inherit}button{padding:4px 9px}button.main{background:#1f6f43;color:#fff;border:0;border-radius:4px;padding:7px 14px}
+.part{display:flex;gap:6px;align-items:center;padding:3px 5px;border-radius:4px;cursor:pointer}.part.on{background:#dfe8f5}
+.dot{width:11px;height:11px;border-radius:50%;flex:none}.has{margin-left:auto;color:#667;font-size:12px}
+textarea{width:100%;box-sizing:border-box;height:58px;font:inherit}input[type=number]{width:78px}
+#msg{white-space:pre-wrap;margin:8px 0;color:#8a2b06}p{margin:5px 0;color:#445}
+</style>
+<div id="left">
+ <h1 id="name"></h1>
+ <button class="main" id="save">Save</button> <button id="undo">Undo</button>
+ <div id="msg"></div>
+ <p>Click a part, then drag its corners. Double click on a line: new corner. Right click on a corner: delete it. Drag inside a shape: move it. Wheel: zoom, drag beside it: move the drawing.</p>
+ <h2>View</h2><select id="view"></select>
+ <span>pixels per metre <input type="number" id="scale" step="0.1"></span>
+ <p>The red cross is the point (0, 0): on the ground, in the middle of the object. Drag it where it belongs; all outlines of the view move with it.</p>
+ <p><b>Check first:</b> the dashed frame is the size of the object at this scale. It must fit the drawing. If it does not: <button id="ruler">Measure a length</button></p>
+ <h2>Parts</h2><div id="parts"></div>
+ <h2>Selected part</h2><div id="one"></div>
+</div>
+<div id="right"><svg id="svg"><g id="all"><image id="img"/><g id="lines"></g></g></svg></div>
+<script>
+const C = /*COLOURS*/[], V = {side: [0, 2], front: [1, 2], top: [0, 1]}, $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+let S, w, sel = null, z = 1, tx = 0, ty = 0, past = [];
+const el = (n, a, up) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); up.append(e); return e; };
+// metres <-> pixels: the same as to_px in object_model.py
+const M = () => { const v = S.drawing.views[w], k = v.scale, n = v.nose;
+  return w === 'front' ? [k, 0, 0, -k] : w === 'side' ? [n === 'right' ? k : -k, 0, 0, -k] : {left: [-k, 0, 0, k], right: [k, 0, 0, -k], up: [0, -k, -k, 0], down: [0, k, k, 0]}[n]; };
+const px = ([u, v]) => { const m = M(), o = S.drawing.views[w].origin; return [o[0] + m[0] * u + m[1] * v, o[1] + m[2] * u + m[3] * v]; };
+const metres = (x, y) => { const m = M(), o = S.drawing.views[w].origin, d = m[0] * m[3] - m[1] * m[2], a = x - o[0], b = y - o[1];
+  return [(m[3] * a - m[1] * b) / d, (m[0] * b - m[2] * a) / d]; };
+const at = e => { const r = $('svg').getBoundingClientRect(); return [(e.clientX - r.left - tx) / z, (e.clientY - r.top - ty) / z]; };
+const keep = () => { past.push(JSON.stringify(S)); if (past.length > 60) past.shift(); };
+const r4 = q => q.map(c => Math.round(c * 1e4) / 1e4);
+const circle = p => p.round && !V[w].includes('xyz'.indexOf(p.round.axis)) && V[w].every(i => p.round.centre[i] != null);
+function drag(e, move) {
+  e.stopPropagation(); e.preventDefault(); let last = at(e);
+  const go = f => { const p = at(f); move(p, [p[0] - last[0], p[1] - last[1]], f); last = at(f); lines(); };
+  const end = () => { removeEventListener('pointermove', go); removeEventListener('pointerup', end); panel(); };
+  addEventListener('pointermove', go); addEventListener('pointerup', end);
+}
+const shift = (q, d) => { const a = metres(0, 0), b = metres(...d); return r4([q[0] + b[0] - a[0], q[1] + b[1] - a[1]]); };
+function lines() {
+  $('all').setAttribute('transform', `translate(${tx} ${ty}) scale(${z})`);
+  const g = $('lines'); g.replaceChildren();
+  const order = S.parts.map((p, i) => [p, i]).sort((a, b) => (a[0] === sel) - (b[0] === sel));
+  for (const [p, i] of order) {
+    const on = p === sel, col = C[i % C.length], look = {fill: on ? col : 'none', 'fill-opacity': .13, stroke: col, 'stroke-width': (on ? 2.5 : 1.5) / z};
+    if (circle(p)) {
+      const c = V[w].map(k => p.round.centre[k]), [x, y] = px(c), k = S.drawing.views[w].scale;
+      const ring = el('circle', {cx: x, cy: y, r: p.round.radius * k, ...look}, g);
+      ring.onpointerdown = e => { if (!on) return pick(e, p); keep(); drag(e, (_q, d) => { const n = shift(V[w].map(k => p.round.centre[k]), d); V[w].forEach((k, j) => p.round.centre[k] = n[j]); }); };
+      if (on) el('circle', {cx: x + p.round.radius * k, cy: y, r: 6 / z, fill: '#fff', stroke: col, 'stroke-width': 2 / z}, g).onpointerdown = e => {
+        keep(); drag(e, q => { const [a, b] = px(V[w].map(k => p.round.centre[k])); p.round.radius = Math.max(.001, Math.round(Math.hypot(q[0] - a, q[1] - b) / k * 1e4) / 1e4); }); };
+    } else if (p[w]) {
+      const pts = p[w].map(px), s = el('polygon', {points: pts.join(' '), ...look}, g);
+      s.onpointerdown = e => { if (!on) return pick(e, p); keep(); drag(e, (_q, d) => p[w] = p[w].map(c => shift(c, d))); };
+      if (on) pts.forEach((a, n) => {
+        const b = pts[(n + 1) % pts.length];
+        el('line', {x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: 'transparent', 'stroke-width': 12 / z}, g).ondblclick = e => { e.stopPropagation(); keep(); p[w].splice(n + 1, 0, r4(metres(...at(e)))); lines(); };
+      });
+      if (on) pts.forEach((a, n) => {
+        const h = el('circle', {cx: a[0], cy: a[1], r: 5.5 / z, fill: '#fff', stroke: col, 'stroke-width': 2 / z, 'data-corner': n}, g);
+        h.onpointerdown = e => { if (e.button) return; keep(); drag(e, q => p[w][n] = r4(metres(...q))); };
+        h.oncontextmenu = e => { e.preventDefault(); if (p[w].length > 3) { keep(); p[w].splice(n, 1); lines(); } };
+      });
+    }
+  }
+  const [L, W, H] = S.size, f = {side: [[-L / 2, 0], [L / 2, 0], [L / 2, H], [-L / 2, H]], front: [[-W / 2, 0], [W / 2, 0], [W / 2, H], [-W / 2, H]], top: [[-L / 2, -W / 2], [L / 2, -W / 2], [L / 2, W / 2], [-L / 2, W / 2]]}[w];
+  el('polygon', {points: f.map(px).join(' '), fill: 'none', stroke: '#d00000', 'stroke-width': 1.2 / z, 'stroke-dasharray': `${7 / z} ${5 / z}`, 'pointer-events': 'none'}, g);
+  const o = S.drawing.views[w].origin, l = 16 / z;
+  const cross = el('path', {d: `M${o[0] - l} ${o[1]}H${o[0] + l}M${o[0]} ${o[1] - l}V${o[1] + l}`, stroke: '#d00000', 'stroke-width': 4 / z, id: 'cross', style: 'cursor:move'}, g);
+  cross.onpointerdown = e => { keep(); drag(e, q => S.drawing.views[w].origin = q.map(c => Math.round(c * 10) / 10)); };
+}
+function pick(e, p) { e.stopPropagation(); sel = p; lines(); panel(); }
+function panel() {
+  $('name').textContent = S.name; $('scale').value = Math.round(S.drawing.views[w].scale * 100) / 100;
+  const box = $('parts'); box.replaceChildren();
+  S.parts.forEach((p, i) => {
+    const d = document.createElement('div'), dot = document.createElement('span'), has = document.createElement('span');
+    d.className = 'part' + (p === sel ? ' on' : ''); dot.className = 'dot'; dot.style.background = C[i % C.length]; has.className = 'has';
+    has.textContent = Object.keys(V).filter(k => p[k]).concat(p.round ? ['round'] : []).join(' ');
+    d.append(dot, p.name + (p.mirror ? ' + R' : ''), has); d.onclick = () => { sel = p; lines(); panel(); }; box.append(d);
+  });
+  const one = $('one'); one.replaceChildren();
+  const button = (t, f) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => { keep(); f(); lines(); panel(); }; one.append(b, ' '); };
+  if (sel) {
+    const t = document.createElement('textarea'); t.value = sel.what || ''; t.onchange = () => { keep(); sel.what = t.value; }; one.append(t);
+    const c = metres(...at({clientX: innerWidth / 2 + 165, clientY: innerHeight / 2})), q = Math.max(...S.size) / 20;
+    if (!sel[w] && !circle(sel)) button('Draw it in this view', () => sel[w] = [[-q, -q], [q, -q], [q, q], [-q, q]].map(a => r4([a[0] + c[0], a[1] + c[1]])));
+    if (sel[w] && !circle(sel)) button('Delete it in this view', () => delete sel[w]);
+    if (!sel.round) button('It turns: draw its circle here', () => { const k = [0, 1, 2].find(i => !V[w].includes(i)), m = [null, null, null]; V[w].forEach((i, j) => m[i] = r4(c)[j]); sel.round = {axis: 'xyz'[k], centre: m, radius: r4([q])[0]}; });
+    else if (circle(sel)) button('It does not turn', () => delete sel.round);
+    button('Delete the part', () => { S.parts = S.parts.filter(p => p !== sel); S.parts.forEach(p => { if (p.parent === sel.name) p.parent = null; }); sel = null; });
+  }
+  const b = document.createElement('button'); b.textContent = 'New part'; one.append(b);
+  b.onclick = () => { const n = prompt('Name (small letters and _; the left one of a pair ends with _L)'); if (!n) return; keep(); sel = {name: n, what: '', stage: 1, mirror: /_L\d*$/.test(n), parent: null}; S.parts.push(sel); lines(); panel(); };
+}
+$('ruler').onclick = () => {
+  let a = null; $('msg').textContent = 'Click the two ends of a length that you know.';
+  const s = $('svg'), click = e => { e.stopPropagation(); e.preventDefault(); const p = at(e);
+    if (!a) { a = p; el('circle', {cx: p[0], cy: p[1], r: 5 / z, fill: '#d00000'}, $('lines')); return; }
+    s.removeEventListener('pointerdown', click, true); const d = Math.hypot(p[0] - a[0], p[1] - a[1]), m = parseFloat((prompt('How many metres is that?') || '').replace(',', '.'));
+    $('msg').textContent = ''; if (m > 0 && d > 2) { keep(); const all = confirm('Use this scale for all views? Cancel: only for this one.'); for (const k in S.drawing.views) if (all || k === w) S.drawing.views[k].scale = Math.round(d / m * 100) / 100; } lines(); panel(); };
+  s.addEventListener('pointerdown', click, true);
+};
+function fit() { const b = S.drawing.views[w].box, r = $('svg').getBoundingClientRect(); z = .88 * Math.min(r.width / (b[2] - b[0]), r.height / (b[3] - b[1])); tx = r.width / 2 - z * (b[0] + b[2]) / 2; ty = r.height / 2 - z * (b[1] + b[3]) / 2; }
+$('svg').onpointerdown = e => { const s = [e.clientX - tx, e.clientY - ty], go = f => { tx = f.clientX - s[0]; ty = f.clientY - s[1]; lines(); }, end = () => { removeEventListener('pointermove', go); removeEventListener('pointerup', end); }; addEventListener('pointermove', go); addEventListener('pointerup', end); };
+$('svg').onwheel = e => { e.preventDefault(); const p = at(e), f = Math.exp(-e.deltaY * .0015); z *= f; const r = $('svg').getBoundingClientRect(); tx = e.clientX - r.left - p[0] * z; ty = e.clientY - r.top - p[1] * z; lines(); };
+$('view').onchange = () => { w = $('view').value; fit(); lines(); panel(); };
+$('scale').onchange = () => { const k = +$('scale').value; if (k > 0) { keep(); S.drawing.views[w].scale = k; lines(); } };
+$('undo').onclick = () => { if (!past.length) return; const n = sel && sel.name; S = JSON.parse(past.pop()); sel = S.parts.find(p => p.name === n) || null; lines(); panel(); };
+$('save').onclick = async () => { let t; try { const r = await fetch('/object.json', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(S)}); const bad = await r.json(); t = (bad.some(b => b.startsWith('not saved')) ? '' : 'Saved. ') + (bad.length ? 'Look at this:\n- ' + bad.join('\n- ') : 'Everything fits together.'); } catch (e) { t = 'Not saved: is the program still running?'; } $('msg').textContent = t; };
+fetch('/object.json').then(r => r.json()).then(s => {
+  S = s; for (const k of Object.keys(S.drawing.views)) $('view').add(new Option({side: 'from the side', front: 'from the front', top: 'from above'}[k], k)); w = $('view').value;
+  const i = new Image(); i.onload = () => { const m = $('img'); m.setAttribute('width', i.width); m.setAttribute('height', i.height); m.setAttribute('href', i.src); fit(); lines(); panel(); }; i.src = '/drawing.png';
+});
+</script>
